@@ -1,0 +1,41 @@
+---
+name: tdd
+description: Red-green test-driven development at seams agreed with the user. Use when building or fixing behaviour test-first, writing a regression test, or deciding where a test belongs.
+license: MIT
+---
+
+# TDD
+
+Make the red-green loop produce tests worth keeping. Read GLOSSARY.md first if it exists, so test names use the project's words.
+
+## Seams
+
+A **seam** is the public boundary where you observe behaviour without reaching inside. Tests live at seams, never against internals.
+
+Agree the seams before writing any test. Propose each one with a line on what it catches and what it misses, and confirm them with the user, or take them from the spec or ticket when it names them. Prefer existing seams, and the highest seam that still reaches the behaviour; the fewer seams the better. Write tests only at agreed seams.
+
+## The loop
+
+1. **Red.** Write one test for one behaviour at an agreed seam. Run it and watch it fail for the reason you expect. A test that passes at once, or fails for another reason, gets fixed before any production code changes.
+2. **Green.** Write only enough code to pass it.
+3. Repeat with the next behaviour. Work in **vertical slices**, one test and one implementation at a time, each a **tracer bullet** that responds to what the last one taught you.
+
+Refactoring belongs to review, after the loop.
+
+## A good test
+
+- Checks behaviour through the public interface, and survives a refactor that keeps the behaviour.
+- Takes its expected value from an independent source: a known literal, a worked example, the spec. An expected value recomputed the way the code computes it passes by construction.
+- Mocks only system boundaries: external APIs, time, randomness, sometimes the database or file system. Your own modules run for real.
+
+Examples, good and bad, and how to design for mocking: [references/tests.md](references/tests.md).
+
+## When a test is impractical
+
+If the only possible test needs broad harness setup, brittle mocks, production-only state or slow end-to-end infrastructure, use the closest executable check instead (a script, a CLI call, a drive through the `verify-<app>` skill) and say why. No test beats a bad test.
+
+Keep every assertion as strong as the intended behaviour. When a test and the code disagree, fix whichever one is wrong about the intended behaviour, and say which.
+
+## Report
+
+Name the test, and paste its failing output before the change and its passing output after. If you could not show the failure, say why and name the check you used instead.

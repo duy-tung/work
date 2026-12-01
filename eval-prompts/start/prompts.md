@@ -1,0 +1,7 @@
+# Prompts
+
+Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, ví dụ `/work:start <prompt>` trên Claude Code.
+
+1. ?
+2. trang checkout trắng xoá khi giỏ hàng rỗng, xem giúp
+3. thêm nút xuất CSV cho bảng đơn hàng

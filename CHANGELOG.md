@@ -1,0 +1,105 @@
+# Changelog
+
+Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. Phiên bản giống nhau trong `package.json` và `.claude-plugin/plugin.json`; `scripts/check.py` kiểm điều này.
+
+## 0.5.5
+
+29/11/2026, sau khi kiểm lại ba nguồn: mattpocock/skills, pstack và tstack.
+
+- `glossary`: một định nghĩa nhắc tới thuật ngữ khác thì in đậm thuật ngữ đó, và câu văn nói rõ hai thứ quan hệ thế nào (theo mattpocock/skills #1485).
+- `tickets` và hai mẫu tracker GitHub, GitLab: dòng `Part of` ghi mã rồi tiêu đề của spec (theo #1495).
+- `grill`: bỏ vế "hoặc cho một subagent đi tra"; agent tự tra sự thật.
+- `docs/WORKFLOW.md`: thêm một dòng về cách pstack 0.15.49 chọn model.
+- `CREDITS.md` và `docs/DECISIONS.md` mục 32: kết quả kiểm lại, cái gì lấy, cái gì để lại.
+
+## 0.5.4
+
+14/11/2026, sau khi đối chiếu với hướng dẫn prompt của Anthropic cho Fable 5.2 và chạy flow sửa bug một lần trên Fable 5.2.
+
+- `docs/WORKFLOW.md`: mục mới "Theo model: Mythos và Fable 5.2".
+- Không skill nào đổi: lần chạy thử không cho thấy hành vi nào cần sửa. `docs/DECISIONS.md` mục 31 ghi lý do.
+
+## 0.5.3
+
+12/11/2026.
+
+- Flow sửa bug: chọn cách sửa là một bước riêng (bước 5), đứng trước bước sửa. Agent nêu cách sửa và cách khác gần nhất; còn cách khác thì nạp `trade-offs`, đưa cho người dùng và chờ. Khi lời dặn này chỉ là một câu trong bước sửa, agent sửa luôn ở cả hai lần chạy.
+- Flow tính năng: trước khi sửa một phát hiện Act on của review, agent cũng nêu cách sửa và cách khác gần nhất, còn cách khác thì hỏi trước.
+- Flow sửa bug: câu trả lời cuối có thêm mục Not asked ở đầu.
+- README: kết quả lần chạy đầu tiên của flow sửa bug, bằng Claude Code thật có subagent.
+
+## 0.5.2
+
+11/11/2026, sau khi chạy lại lượt cuối với 0.5.1, cho một người soát độc lập đối chiếu lần chạy 0.5.0, và chạy review bằng Claude Code thật.
+
+- `trade-offs`: mỗi thẻ kết thúc bằng dòng Pick ("trả lời bằng chữ cái; ok không chọn thẻ"), để luật đi theo thẻ khi phiên bị nén hay mở lại. Lời đồng ý hay giục làm tiếp, như "ok theo đề xuất hết", là một "ok". Câu hai nghĩa như "đủ rồi" thì agent hỏi lại trong một dòng: thôi hỏi hay dừng việc.
+- `code-review`: trục Spec đi từ diff. Người review kê mọi hành vi và lựa chọn, đối chiếu từng mục với dòng đã chốt, và trả về danh sách Unasked (không ai chốt, kèm cách làm khác) cùng danh sách Settled (kèm lời trích) để người xếp kiểm lại. Điều đã chốt trong phiên được đưa nguyên văn. Vị trí là dòng trong tệp, không phải dòng trong diff.
+- Flow tính năng: Not asked lấy từ danh sách Unasked của review rồi tới tên test, mục khó đảo ngược nhất trước, mỗi mục kèm cách làm khác. `away` ghi mỗi mục Unasked vào decision log như một mặc định đã áp dụng.
+- Hướng dẫn: câu thôi hỏi đổi từ `đủ rồi` sang `đừng hỏi nữa, tự chọn đi`.
+
+## 0.5.1
+
+4/11/2026, sau khi chạy lại ca rate limiter với 0.5.0.
+
+- `trade-offs` và `grill`: chỉ lời bảo thôi hỏi hay bảo agent tự chọn mới là dừng hỏi; "ok, làm tiếp đi" chỉ là "ok", nên thẻ vẫn cần chữ cái.
+- Flow tính năng: trước câu trả lời cuối, agent đọc tên từng test đã thêm; hành vi nào một test ghim mà người dùng chưa thấy trước khi build thì vào Not asked.
+- README: kết quả lần chạy lại với 0.5.0.
+
+## 0.5.0
+
+4/11/2026, sau khi đối chiếu với một bài viết về giữ tư duy phản biện khi dùng AI, có đánh giá độc lập của Claude Fable 5.1.
+
+- Câu trả lời cuối của mọi flow đặt bằng chứng trước tóm tắt. Tính năng: Not asked, Evidence, Open, Changed, Choices, Door. Sửa bug: Evidence, Cause, Guard. Điều tra: Evidence, Not checked, Answer. Thay đổi nhỏ: Evidence, Change.
+- `prove`: bằng chứng là output thô, mỗi tệp mang tên commit nó chạy trên, và phải từ commit được báo; dòng kết luận đứng sau bằng chứng và ghi ai kiểm trước. Flow tính năng chứng minh lại sau các commit sửa của review.
+- `trade-offs`: thẻ phương án không nhận "ok", người dùng gõ chữ cái; hệ quả suy ra từ một lựa chọn còn cách hiểu khác là một lựa chọn riêng. `grill` theo cùng luật cho thẻ.
+- Not asked tính cả hành vi suy ra từ một luật đã chốt khi luật còn cách hiểu khác.
+- `docs/WORKFLOW.md`: thói quen hai dòng của bạn, thứ tự đọc kết quả mới, và ví dụ về bằng chứng lệch commit.
+
+## 0.4.0
+
+3/11/2026.
+
+- Đổi tên bộ từ groundwork thành `work`: lệnh `/work:<skill>`, plugin và marketplace `work`, thư mục giải nén `work/`, thư mục trạng thái chạy `.work/`. Tên các skill giữ nguyên. Cách gỡ bản cũ ở README, mục Đổi từ groundwork.
+
+## 0.3.1
+
+2/11/2026.
+
+- `docs/WORKFLOW.md`: hướng dẫn dùng bộ trong quy trình code với AI, theo từng loại việc, kèm cách trả lời agent, ví dụ rate limiter, phần phỏng vấn AI coding và bảng gỡ rối. README trỏ tới nó.
+
+## 0.3.0
+
+31/10/2026, cập nhật theo mattpocock/skills 1.3.2 và pstack 0.15.36.
+
+- Mọi skill có subagent dặn mở subagent với ngữ cảnh mới, không fork cuộc trò chuyện (Matt #1341).
+- Mẫu tracker GitHub và GitLab: chỉ mở issue vào repo của người dùng, kiểm repo đích trước issue đầu tiên của phiên; GitHub có lệnh đếm blocker còn mở. `setup` kiểm repo truy cập được trước khi ghi tracker, và đề nghị đổi tên CONTEXT.md cũ (Matt #1169, #1228).
+- `code-review`: phát hiện của trục Risk phải được chứng minh bằng một lần chạy; điều không chạy được nằm ở Unproven, không cao hơn Consider (pstack `interrogate`).
+- `away`: thử lại worker theo nguyên nhân, bỏ đơn vị sau hai lần; một kết luận chỉ áp cho một commit; báo cáo lấy trạng thái pull request trực tiếp từ forge (pstack `orchestrate`).
+- `start`: câu trả lời đầu nêu mục tiêu bằng lời của agent và thay đổi nhỏ nhất đủ đáp ứng (pstack `in-your-own-words`).
+- `prove`: con số đo được cần số lần chạy, độ dao động, thứ giới hạn nó, và kết quả làm đổi quyết định viết ra trước khi đo (pstack `principle-explain-the-number`).
+
+## 0.2.0
+
+29/10/2026, sau phản hồi khi dùng thật.
+
+- `grill`: vòng 1 chốt hàng rào phạm vi; mỗi vòng tối đa ba câu, câu khó đảo ngược nhất trước, rồi chờ trả lời; điều ngoài hàng rào vào danh sách Parked thay vì bị hỏi; lựa chọn một dòng và sự thật tạm giả định gom vào bản tóm tắt cuối, duyệt một lần bằng "ok"; xong khi mọi quyết định trong hàng rào đã được trả lời hoặc nằm trong bản tóm tắt cuối, thay cho "đi hết mọi nhánh". Sửa lỗi từ vòng 2 hỏi quá nhiều và lan ra ngoài phạm vi.
+- Skill mới `trade-offs` (model-invoked): mọi lựa chọn kỹ thuật có từ hai cách làm được đưa cho người dùng chọn, dạng thẻ có bảng trade-off hoặc một dòng, tối đa ba thẻ và tám dòng mỗi tin nhắn. Sửa lỗi agent tự chọn giải pháp, như Lua script cho rate limiter nhiều pod.
+- `start`: flow tính năng có bước hỏi lựa chọn kỹ thuật trước khi code, và mục Choices trong câu trả lời cuối; flow sửa bug và điều tra nạp `trade-offs` khi có nhiều cách làm; flow thay đổi nhỏ có bước đầu hỏi lựa chọn, và chuyển sang flow tính năng khi gặp lựa chọn cần thẻ.
+- `code-review`: trục Spec tính một lựa chọn kỹ thuật không ai chốt là làm thừa; trong lần chạy vắng mặt, mặc định đã ghi trong decision log được tính là đã chốt.
+- `away`: lựa chọn thấy trước được hỏi lúc viết hợp đồng; lựa chọn gặp giữa chừng đi theo `trade-offs`, và đơn vị bị chặn bởi cửa một chiều bị bỏ khỏi lần chạy thay vì lặp lại; brief của worker có trường CHOICES, dòng báo cáo `choices made`, và mỗi dòng đó vào decision log.
+- `spec`: mục Decisions ghi phương án đã chọn và phương án bị loại.
+- Câu trả lời cuối của flow tính năng có mục Not asked; `glossary` hỏi một lần trước khi tạo GLOSSARY.md hay `docs/adr/` ở repo chưa có.
+- Mỗi skill chỉ-người-gọi mở đầu bằng một câu tự canh, vì Gemini CLI, OpenCode và Amp bỏ qua `disable-model-invocation`; `scripts/check.py` kiểm câu này.
+
+## 0.1.0
+
+Bản đầu, 26/10/2026.
+
+- 15 skill theo luật số 0 và lộ trình 15 bước: 9 lệnh chỉ chạy khi gọi (`setup`, `start`, `create-verify`, `retro`, `spec`, `tickets`, `handoff`, `away`, `formal-verify`) và 6 kỷ luật model-invoked (`grill`, `glossary`, `tdd`, `prove`, `code-review`, `write-skill`).
+- Đóng gói cho Claude Code, Codex và Copilot qua `.claude-plugin/`, cho Pi qua `package.json`, cho các agent khác qua skills.sh. Đã cài thử trên cả năm.
+- `scripts/check.py`: frontmatter đọc chặt như YAML thật, tên trùng thư mục, hai cờ gọi khớp nhau và là chữ trần, link không ra khỏi thư mục skill, link và anchor trong README và docs, skill được nạp phải là model-invoked, bản chép dùng chung không lệch nguồn, giấy phép trong từng skill, manifest đủ skill, phiên bản khớp, mỗi skill một trang docs.
+- `scripts/harness-check.mjs`: nạp bộ bằng Pi và Codex thật, kiểm mỗi harness cho model thấy đúng 6 skill model-invoked.
+- CI chạy hai script trên cùng `claude plugin validate`, với phiên bản harness được ghim.
+- Mỗi skill một trang trong `docs/skills/`, một bộ prompt mẫu trong `eval-prompts/`, và một `LICENSE.md`.
+- An toàn: không skill nào checkout, stash, restore hay reset cây làm việc; lần cố ý làm hỏng để thử một phép kiểm đi theo `references/safe-break.md`. Commit luôn chạy hook.
+- Ticket "xong" (đã commit, VERIFIED, tính cho frontier) tách khỏi "đóng" (khi commit lên nhánh mặc định), để frontier không bị kẹt và không đóng issue cho code chưa merge.

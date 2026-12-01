@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create verify"
+  short_description: "Create or refresh the verify skill for an app"
+policy:
+  allow_implicit_invocation: false

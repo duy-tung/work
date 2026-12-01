@@ -1,0 +1,26 @@
+---
+name: handoff
+description: Write a handoff document so a fresh session, another tool or a colleague can pick up the work.
+license: MIT
+disable-model-invocation: true
+argument-hint: "[what the next session is for]"
+---
+
+# Handoff
+
+Run this skill only when the user asked for it by name, as a command or in words. If you loaded it on your own, stop and tell the user what it does and how to start it.
+
+A handoff turns this session into a file that travels. Use it when the work moves to another harness, another folder or repo, or another person, or to fork off a side task without derailing this one. Staying in the same tool and folder, the cheaper moves come first: continue, clear, or a subagent.
+
+Write `.work/<slug>/handoff.md`, where `<slug>` is a short kebab-case name for the work, such as the branch or ticket. Before the first write there, run `git check-ignore -q .work/`; if it fails, add `.work/` to the file `git rev-parse --git-path info/exclude` names. When the next reader is on another machine or is another person, ask the user where the document should go instead: a ticket comment, a shared doc.
+
+- **Goal**: what the work is for, and done means if it was agreed.
+- **State**: what is done and what is in flight, each with a pointer: branch, commits, ticket, spec, file.
+- **Decisions**: what was decided and why, including approaches tried and rejected, so the next session does not retry them.
+- **Open**: questions not yet settled, and who settles them.
+- **Next**: the next steps, in order.
+- **Skills**: the skills the next session should load or run, by name.
+
+Point at specs, tickets, ADRs, commits and diffs by path or link instead of copying them. Replace secrets, tokens and personal data with `<redacted>`. If the user said what the next session is for, shape the document around that.
+
+Reply with the document's location and a one-line prompt that starts the next session from it.

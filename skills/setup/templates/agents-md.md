@@ -1,0 +1,20 @@
+# AGENTS.md
+
+## Where things are
+- Project words: GLOSSARY.md. Read it before naming anything.
+- Decisions already made: docs/adr/. Reopen one only with new evidence.
+- Coding standards: CODING_STANDARDS.md. The reviewer enforces them.
+- Tracker, review policy and the failure watch list: docs/agents/.
+- Project skills, including verify-<app> for proving a change works: .agents/skills/, with pointer copies in .claude/skills/ for Claude Code.
+
+## Answers
+- Every claim carries its evidence, or a label in the same sentence: measured, inferred or guess.
+- Run every check you can run yourself, and paste the real output, failing then passing.
+
+## Context
+At the end of a phase, in this order: continue if the next phase needs this one verbatim and fits in the room left; clear if nothing here matters any more; hand off if the work moves to another tool, folder or person; send a subagent if the next task can run alone; otherwise compact, with a note on what the next phase needs.
+
+## Rules and what enforces them
+| Rule | Enforced by |
+| --- | --- |
+<!-- One row per rule. A rule with an empty right-hand cell counts as a repeat: build the check. -->

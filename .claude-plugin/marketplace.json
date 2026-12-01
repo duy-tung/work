@@ -1,0 +1,27 @@
+{
+  "name": "work",
+  "owner": {
+    "name": "Pham Duy Tung"
+  },
+  "description": "The work skill set as an installable plugin.",
+  "plugins": [
+    {
+      "name": "work",
+      "source": "./",
+      "description": "Agree before building, prove on the real artifact, review in a separate context, and turn repeated mistakes into checks. A portable skill set for coding agents, merged from Matt Pocock's skills and Lauren Tan's pstack.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "grilling",
+        "trade-offs",
+        "tdd",
+        "verification",
+        "code-review",
+        "tracker",
+        "unattended",
+        "portable"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Prompts
+
+Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, ví dụ `/work:handoff <prompt>` trên Claude Code.
+
+1. handoff để mai làm tiếp trên Codex
+2. viết bàn giao cho đồng nghiệp tiếp phần migration
+3. tách việc phụ này ra phiên khác giúp

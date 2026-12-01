@@ -1,0 +1,50 @@
+---
+name: setup
+description: Set up this repo for the skill set (AGENTS.md, coding standards, issue tracker, review policy). Run once per repo, and again to change a choice.
+license: MIT
+disable-model-invocation: true
+---
+
+# Setup
+
+Run this skill only when the user asked for it by name, as a command or in words. If you loaded it on your own, stop and tell the user what it does and how to start it.
+
+Explore, ask in one round, show drafts, then write. Edit what exists and keep everything the user wrote.
+
+## 1. Explore
+
+Read the repo instead of assuming:
+
+- `git remote -v`: GitHub, GitLab, another host, or none.
+- AGENTS.md and CLAUDE.md at the root, and whether CLAUDE.md already imports AGENTS.md.
+- CODING_STANDARDS.md, CONTRIBUTING.md and any other file that says how code is written.
+- GLOSSARY.md, GLOSSARY-MAP.md and `docs/adr/`, and a legacy CONTEXT.md or CONTEXT-MAP.md from older Matt Pocock skills: offer to `git mv` it to its GLOSSARY name.
+- `docs/agents/`: the output of an earlier run of this skill.
+- The checks that exist: lint, typecheck and test commands, pre-commit hooks, CI workflows, and which of them run automatically.
+- The apps in the repo (web, CLI, API, mobile, library) and how each one starts.
+- `.claude/`, `.agents/`, `.cursor/` and `.pi/`: which agents already work here.
+
+## 2. Ask in one round
+
+Number the questions, give each a recommended answer, and skip any that exploring already settled:
+
+1. **Tracker**: where work is tracked. GitHub Issues if the remote is GitHub, GitLab Issues if it is GitLab, markdown files under `.scratch/` for a solo repo or one without a remote, or another tool the user describes in a paragraph. A GitHub or GitLab tracker needs a reachable repo: when no remote points at that host, get the URL from the user and add it (`git remote add origin <url>`). It is reachable when `gh repo view` or `glab repo view` prints the project from this directory; if neither does, say what is missing before writing the tracker file.
+2. **Agents**: which harnesses work in this repo. Claude Code reads project skills only from `.claude/skills/`; Codex, Pi, Cursor, Gemini CLI, Copilot and most others read `.agents/skills/`.
+3. **Second model for review**: none (recommended), or a named model or CLI from another family, and whether it may see code only, or code and transcripts.
+
+## 3. Show the drafts, then write
+
+Show every file below, let the user edit, then write:
+
+- **AGENTS.md** from [templates/agents-md.md](templates/agents-md.md). If AGENTS.md exists, add only the sections it lacks. In "Where things are", keep the line about project skills to the agents named in question 2. Seed "Rules and what enforces them" with one row per check found in step 1, and one row per written rule that nothing enforces, its right-hand cell left empty.
+- **CLAUDE.md**, only if it already exists: make sure it imports AGENTS.md with an `@AGENTS.md` line. Without a CLAUDE.md, Claude Code reads AGENTS.md directly.
+- **CODING_STANDARDS.md** from [templates/coding-standards.md](templates/coding-standards.md), when no standards file exists. When one exists, point to it from AGENTS.md instead of copying it.
+- **docs/agents/tracker.md** from the matching template, [GitHub](templates/tracker-github.md), [GitLab](templates/tracker-gitlab.md) or [local](templates/tracker-local.md), or written from the user's description.
+- **docs/agents/review.md** from [templates/review.md](templates/review.md), with the answer to question 3.
+- **.gitignore**: add `.work/`, where run state and evidence live.
+
+GLOSSARY.md and `docs/adr/` are created later, by the `glossary` skill, when the first term or decision settles.
+
+## 4. Finish
+
+List the files written. For each app found, tell the user to run `create-verify` for it. If no check runs automatically (no CI job and no pre-commit hook), say so: it is the first gap `retro` will raise.

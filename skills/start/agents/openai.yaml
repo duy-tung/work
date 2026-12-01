@@ -1,0 +1,5 @@
+interface:
+  display_name: "Start"
+  short_description: "Pick the flow that fits the task and run it"
+policy:
+  allow_implicit_invocation: false

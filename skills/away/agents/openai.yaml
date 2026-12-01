@@ -1,0 +1,5 @@
+interface:
+  display_name: "Away"
+  short_description: "Run work unattended under a written contract"
+policy:
+  allow_implicit_invocation: false

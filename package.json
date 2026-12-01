@@ -1,0 +1,29 @@
+{
+  "name": "work",
+  "version": "0.5.5",
+  "private": true,
+  "description": "Agree before building, prove on the real artifact, review in a separate context, and turn repeated mistakes into checks. A portable skill set for coding agents, merged from Matt Pocock's skills and Lauren Tan's pstack.",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "engineering",
+    "skills",
+    "grilling",
+    "trade-offs",
+    "tdd",
+    "verification",
+    "code-review",
+    "tracker",
+    "unattended",
+    "portable"
+  ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  },
+  "scripts": {
+    "check": "python3 scripts/check.py",
+    "check:harness": "node scripts/harness-check.mjs --require"
+  }
+}

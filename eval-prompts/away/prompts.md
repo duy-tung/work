@@ -1,0 +1,7 @@
+# Prompts
+
+Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, ví dụ `/work:away <prompt>` trên Claude Code.
+
+1. mình đi ngủ, migrate hết caller sang parser mới, done là không còn caller cũ và fixture pass
+2. chạy hết frontier của spec #12 khi mình vắng
+3. cứ làm tới khi p95 dưới 200ms, sáng mình xem

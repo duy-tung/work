@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup"
+  short_description: "Set up this repo for the skill set"
+policy:
+  allow_implicit_invocation: false

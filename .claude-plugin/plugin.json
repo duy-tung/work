@@ -1,0 +1,39 @@
+{
+  "name": "work",
+  "version": "0.5.5",
+  "description": "Agree before building, prove on the real artifact, review in a separate context, and turn repeated mistakes into checks. A portable skill set for coding agents, merged from Matt Pocock's skills and Lauren Tan's pstack.",
+  "author": {
+    "name": "Pham Duy Tung"
+  },
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "grilling",
+    "trade-offs",
+    "tdd",
+    "verification",
+    "code-review",
+    "tracker",
+    "unattended",
+    "portable"
+  ],
+  "skills": [
+    "./skills/setup",
+    "./skills/start",
+    "./skills/create-verify",
+    "./skills/retro",
+    "./skills/spec",
+    "./skills/tickets",
+    "./skills/handoff",
+    "./skills/away",
+    "./skills/formal-verify",
+    "./skills/grill",
+    "./skills/trade-offs",
+    "./skills/glossary",
+    "./skills/tdd",
+    "./skills/prove",
+    "./skills/code-review",
+    "./skills/write-skill"
+  ]
+}
