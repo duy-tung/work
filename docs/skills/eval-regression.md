@@ -6,7 +6,7 @@ Chạy golden set trên checkpoint hay config mới, mỗi case K seed, mỗi ou
 
 ## Khi nào dùng
 
-Bạn tự gọi, mỗi khi đổi checkpoint, độ chính xác (BF16, FP8, NVFP4), engine hay tham số sinh. Khác `prove`: prove chứng minh một thay đổi; eval-regression đo phân phối chất lượng trên cả bộ case và nạp prove cho phần bằng chứng.
+Bạn tự gọi, mỗi khi đổi checkpoint, độ chính xác (ví dụ 16-bit xuống 8-bit), engine hay tham số sinh. Khác `prove`: prove chứng minh một thay đổi; eval-regression đo phân phối chất lượng trên cả bộ case và nạp prove cho phần bằng chứng.
 
 ## Câu hỏi thường gặp
 

@@ -18,7 +18,7 @@ Chỉ thêm một skill hay một check khi cùng một lỗi đã xảy ra lầ
 4. **Khi việc vượt một phiên**: `spec`, `tickets`, `handoff`.
 5. **Khi đã đủ tin để vắng mặt**: `away`.
 6. **Ở chỗ lỗi đắt nhất**: `formal-verify`.
-7. **Khi vào một domain lạ hay phải đo model**: `teach`, `research` và `cosmos-explain` tự được nạp khi bạn hỏi; `reframe` để học từ chuyên môn; `physical-ai-test-plan`, `eval-regression`, `interrogate` và `swarm` khi test model sinh ngẫu nhiên. Nhóm này được thêm ở bản 0.6.0 theo yêu cầu, không qua luật số 0: [docs/DECISIONS.md](docs/DECISIONS.md) mục 33.
+7. **Khi vào một domain lạ hay phải đo model**: `teach`, `research` và `explain-term` tự được nạp khi bạn hỏi; `reframe` để học từ chuyên môn; `physical-ai-test-plan`, `eval-regression`, `interrogate` và `swarm` khi test model sinh ngẫu nhiên. Nhóm này được thêm ở bản 0.6.0 theo yêu cầu, không qua luật số 0: [docs/DECISIONS.md](docs/DECISIONS.md) mục 33.
 
 Cách dùng theo từng loại việc, cách trả lời agent cho nhanh, một ví dụ đầy đủ, và cách dùng trong buổi phỏng vấn AI coding: [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
@@ -106,7 +106,7 @@ Mười skill model-invoked thì agent tự dùng khi cần; bạn cũng gọi t
 | `write-skill` | Viết và cắt tỉa skill, AGENTS.md, CLAUDE.md. |
 | `teach` | Giải thích code, khái niệm, thuật ngữ bằng lời thường: how từ code, why từ commit và PR; viết lại khi bạn chưa hiểu. |
 | `research` | Tra nguồn gốc (docs, model card, paper), lưu một tệp có trích dẫn. |
-| `cosmos-explain` | Thuật ngữ physical AI theo bốn phần: nghĩa, so sánh phần mềm, chỗ trong repo, nên test gì. |
+| `explain-term` | Thuật ngữ của domain lạ theo bốn phần: nghĩa, so sánh phần mềm, chỗ trong repo, nên test gì. |
 
 Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, khi nào dùng, câu hỏi thường gặp, và dấu hiệu nó đang chạy đúng.
 
@@ -147,7 +147,7 @@ Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, kh
 
 ## Ngữ cảnh luôn bật
 
-Bảy dòng model-invoked của bản 0.5.5 trong `claude plugin details` cộng lại khoảng 600 token, trong đó `trade-offs` khoảng 130; ba dòng thêm ở 0.6.0 (`teach`, `research`, `cosmos-explain`) khoảng 260 token nữa, ước lượng theo số ký tự. Con số tổng mà lệnh đó in ra còn cộng cả mô tả của các skill chỉ-người-gọi, vốn không vào ngữ cảnh trên Claude Code. AGENTS.md mẫu thêm khoảng 300 token (ước lượng theo số ký tự). Thân skill chỉ nạp khi dùng; tệp trong `references/` và `flows/` chỉ được đọc khi skill trỏ tới.
+Bảy dòng model-invoked của bản 0.5.5 trong `claude plugin details` cộng lại khoảng 600 token, trong đó `trade-offs` khoảng 130; ba dòng thêm ở 0.6.0 (`teach`, `research`, `explain-term`) khoảng 260 token nữa, ước lượng theo số ký tự. Con số tổng mà lệnh đó in ra còn cộng cả mô tả của các skill chỉ-người-gọi, vốn không vào ngữ cảnh trên Claude Code. AGENTS.md mẫu thêm khoảng 300 token (ước lượng theo số ký tự). Thân skill chỉ nạp khi dùng; tệp trong `references/` và `flows/` chỉ được đọc khi skill trỏ tới.
 
 ## Cố ý không có
 
@@ -160,6 +160,8 @@ Bảy dòng model-invoked của bản 0.5.5 trong `claude plugin details` cộng
 Lý do của từng lựa chọn: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Đã kiểm
+
+Bản 0.6.1, ngày 2/12/2026: các check như bản 0.6.0 qua lại sau khi đổi tên skill.
 
 Bản 0.6.0, ngày 2/12/2026: `scripts/check.py` qua với 24 skill (14 chỉ-người-gọi, 10 model-invoked). Harness-check (Pi 1.4.0, Codex 0.164.0: đủ 24 skill, model thấy đúng 10) và `claude plugin validate` (Claude Code 2.1.310) qua. Tám skill mới chưa chạy với model lần nào; prompt mẫu nằm trong `eval-prompts/`.
 
