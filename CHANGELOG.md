@@ -2,6 +2,15 @@
 
 Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. Phiên bản giống nhau trong `package.json` và `.claude-plugin/plugin.json`; `scripts/check.py` kiểm điều này.
 
+## 0.6.0
+
+2/12/2026. Tám skill mới cho việc học một domain lạ và đo model sinh ngẫu nhiên, thêm theo yêu cầu của người dùng (SDET mới vào dự án physical AI với NVIDIA Cosmos), không qua luật số 0. Lý do: `docs/DECISIONS.md` mục 33.
+
+- Model-invoked: `teach` (gộp `teach`, `how`, `why`, `bro` của pstack, `wait-what` và `teach` của mattpocock/skills), `research` (theo `research` của mattpocock/skills), `cosmos-explain` (mới).
+- Chỉ-người-gọi: `reframe` và `interrogate` (theo pstack), `swarm` (gộp `swarm` và `arena` của pstack), `eval-regression` và `physical-ai-test-plan` (mới; `eval-regression/references/perf.md` theo `benchmark-checklist` của pstack).
+- `scripts/check.py`: `test-angles.md` là bản sao chung của `cosmos-explain` và `physical-ai-test-plan`.
+- Trang docs, prompt mẫu trong `eval-prompts/`, README, `docs/WORKFLOW.md` mục "Học domain mới và đo model", `CREDITS.md`.
+
 ## 0.5.5
 
 29/11/2026, sau khi kiểm lại ba nguồn: mattpocock/skills, pstack và tstack.

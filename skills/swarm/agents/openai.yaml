@@ -1,0 +1,5 @@
+interface:
+  display_name: "Swarm"
+  short_description: "Parallel workers for coverage, races or competing drafts"
+policy:
+  allow_implicit_invocation: false
