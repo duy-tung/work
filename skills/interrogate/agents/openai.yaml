@@ -1,0 +1,5 @@
+interface:
+  display_name: "Interrogate"
+  short_description: "Adversaries try to break it; only proven findings stay"
+policy:
+  allow_implicit_invocation: false

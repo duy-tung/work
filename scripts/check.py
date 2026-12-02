@@ -26,6 +26,7 @@ SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 SHARED_COPIES = {
     "tracker-local.md": SKILLS / "setup" / "templates" / "tracker-local.md",
     "safe-break.md": SKILLS / "prove" / "references" / "safe-break.md",
+    "test-angles.md": SKILLS / "cosmos-explain" / "references" / "test-angles.md",
 }
 LICENSE_HOLDERS = ("Pham Duy Tung", "Matt Pocock", "Lauren Tan")
 

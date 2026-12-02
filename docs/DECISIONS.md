@@ -235,6 +235,18 @@ Bỏ một vế câu trong `grill`: "hoặc cho một subagent ngữ cảnh mớ
 
 Không lấy: việc rút gọn hàng loạt, vì mỗi câu thêm ở 0.5.x sinh ra từ một lỗi đã thấy và muốn xoá thì phải chạy thử lại; nguyên tắc "việc đảo được thì đừng hỏi người", vì ngược với ngưỡng người dùng đã chọn ở mục 23; Lean 4 trong `/statechart`. Dòng `skip:` thì giữ, dù upstream vừa bỏ nó: nó cho người dùng thấy bước nào bị bỏ qua. Ba chỗ chữ đổi ở bản này chưa chạy với model.
 
+## 33. Tám skill cho domain lạ và model sinh ngẫu nhiên, ngoài luật số 0
+
+Ngày 2/12/2026, người dùng vào một dự án physical AI với NVIDIA Cosmos ở vai trò SDET, gốc SWE, và yêu cầu thêm các skill học và đo lường vào bộ. Đây là ngoại lệ của luật số 0: không skill nào trong tám skill sinh ra từ một lỗi đã thấy hai lần. Người dùng chọn điều đó; các skill được đánh dấu như vậy trong CHANGELOG và README để lần `retro` sau biết chúng chưa có bằng chứng hành vi.
+
+- **Gộp để giữ bộ gọn.** `teach` gộp bốn skill của pstack (`teach`, `how`, `why`, `bro`) với `wait-what` và `teach` của mattpocock/skills thành một skill model-invoked; phần học nhiều buổi nằm sau con trỏ. `swarm` nhận `arena` như một dạng. `principle-explain-the-number` không thành skill riêng vì `prove` đã có đoạn về con số; `benchmark-checklist` thành một tệp tham chiếu của `eval-regression`.
+- **Ba skill model-invoked** (`teach`, `research`, `cosmos-explain`) vì agent phải tự với tới khi người dùng hỏi một từ lạ, và skill khác nạp chúng. Chúng thêm khoảng 260 token mô tả vào mọi phiên. `cosmos-explain` mang tên domain vì người dùng làm Cosmos; repo khác không dùng tới thì tắt nó.
+- **`interrogate` khác trục Risk.** Risk chỉ chạy cho thay đổi code khó đảo ngược; `interrogate` nhận cả test plan, báo cáo eval và con số, nơi SDET cần phản biện nhất.
+- **`/reframe` mang về.** Mục 32 để nó lại vì người dùng chưa quyết; điều kiện "bạn hay phải mô tả một việc mà chưa gọi được tên nó" giờ đúng.
+- **`swarm` chỉ khi gọi.** Dòng "Hội đồng và swarm cho mọi PR" ở bảng dưới vẫn giữ: không chạy tự động cho PR.
+
+Chưa chạy với model. Khi dùng thật, `retro` sẽ cho biết skill nào cần sửa hay xoá.
+
 ## Để lại, và điều kiện để mang theo
 
 | Thứ để lại | Vì sao | Mang khi |
@@ -247,5 +259,4 @@ Không lấy: việc rút gọn hàng loạt, vì mỗi câu thêm ở 0.5.x sin
 | Tên lệnh và mẫu tracker cụ thể | Đổi tên nhiều lần | Giữ ý tưởng: spec, cạnh chặn, frontier |
 | Gu, model và số liệu của một người | Đổi nhanh, tự báo | Đã ghim phiên bản và tự đo trên repo của bạn |
 | Luật cho agent con của pstack (`worker.md`) | `away` chưa chạy với model lần nào | `away` chạy thật mà worker tự thêm vòng kiểm hoặc tự chặn việc |
-| `/reframe` của pstack | Người dùng chưa quyết | Bạn hay phải mô tả một việc mà chưa gọi được tên nó |
 | Rút gọn hàng loạt như pstack 0.15.43 | Xoá câu nào cũng phải chạy thử lại | Đã dùng 5.2 thật một thời gian; tỉa theo phép thử no-op của `write-skill` |

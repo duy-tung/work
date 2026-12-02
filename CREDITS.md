@@ -22,6 +22,8 @@ Matt Pocock, MIT. Bản 1.3.1, commit `5beb35b` (19/10/2026); cập nhật theo 
 | `setup` và mẫu tracker | `setup-matt-pocock-skills` và các mẫu tracker; 1.3.2: chỉ mở issue vào repo của người dùng, repo phải truy cập được, đổi tên CONTEXT.md |
 | Subagent mở với ngữ cảnh mới (`prove`, `code-review`, `away`, `create-verify`, `write-skill`) | 1.3.2, #1341 |
 | `docs/skills/` | `.agents/writing-docs.md`: cấu trúc trang cho từng skill |
+| `teach` (bước viết lại khi chưa hiểu), `teach/references/workspace.md` | `wait-what`; `teach`: MISSION, RESOURCES, bài học, ghi chép, luyện nhớ (2/12/2026, commit `fe3b143`, 30/11/2026) |
+| `research` | `research` |
 
 ## pstack
 
@@ -36,6 +38,11 @@ Lauren Tan, MIT. Trong `cursor/plugins`, commit `99b609a` (24/10/2026), pstack 0
 | `start` | `poteto-mode`: câu lập trường, chép bước vào todo, dòng `skip:`, khuôn Reply; `in-your-own-words`: nêu mục tiêu bằng lời của agent |
 | `formal-verify` | `create-formal-verification-skill`, `maintain-formal-verification-skill` |
 | `write-skill/references/blind-eval.md` | playbook `eval` |
+| `teach` | `teach`, `how`, `why`, `bro` (2/12/2026, `cursor/plugins` commit `398a438`, pstack 0.15.50; cùng commit cho các dòng dưới) |
+| `reframe` | `reframe` |
+| `interrogate` | `interrogate`, mở rộng sang test plan và kết quả eval |
+| `swarm` | `swarm`, `arena` (làm dạng arena) |
+| `eval-regression/references/perf.md` | `benchmark-checklist` |
 
 ## tstack
 

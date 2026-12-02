@@ -1,0 +1,5 @@
+interface:
+  display_name: "Eval regression"
+  short_description: "Golden set, many seeds, many judges, one verdict"
+policy:
+  allow_implicit_invocation: false

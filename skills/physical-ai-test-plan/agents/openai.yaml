@@ -1,0 +1,5 @@
+interface:
+  display_name: "Physical AI test plan"
+  short_description: "Six-layer test plan from data to robot"
+policy:
+  allow_implicit_invocation: false
