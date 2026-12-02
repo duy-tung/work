@@ -1,6 +1,6 @@
 {
   "name": "work",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Agree before building, prove on the real artifact, review in a separate context, and turn repeated mistakes into checks. A portable skill set for coding agents, merged from Matt Pocock's skills and Lauren Tan's pstack.",
   "author": {
     "name": "Pham Duy Tung"
@@ -42,6 +42,6 @@
     "./skills/write-skill",
     "./skills/teach",
     "./skills/research",
-    "./skills/cosmos-explain"
+    "./skills/explain-term"
   ]
 }
