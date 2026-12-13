@@ -7,7 +7,7 @@ Phỏng vấn bạn theo từng vòng ngắn tới khi hai bên hiểu như nhau
 - **Vòng đầu chốt hàng rào**: mục tiêu trong một câu, cái gì trong phạm vi, cái gì ngoài.
 - **Mỗi vòng tối đa ba câu**, kể cả vòng đầu, câu khó đảo ngược nhất trước, rồi chờ bạn trả lời. Câu nào cũng có đề xuất, và "yes" là đồng ý, trừ thẻ phương án: thẻ cần bạn gõ chữ cái. Một sự thật chỉ bạn biết cũng tính là một câu, trừ khi có giá trị mặc định an toàn.
 - **Ngoài hàng rào thì không hỏi**: mỗi điều một dòng trong danh sách Parked có đánh số.
-- **Lựa chọn kỹ thuật cũng là quyết định của bạn**, kể cả khi agent chắc chắn về câu trả lời: grill nạp `trade-offs`. Lựa chọn cần thẻ là một trong ba câu của vòng; lựa chọn một dòng không được hỏi trong vòng.
+- **Lựa chọn quan trọng** theo quy tắc của `trade-offs`. Agent dùng tiền lệ cho chi tiết dễ đảo ngược, không hỏi lại điều đã chốt.
 - **Bản tóm tắt cuối** gom các quyết định, các lựa chọn một dòng và những sự thật agent tạm giả định (mỗi mục một đề xuất), Done means và danh sách Parked, để bạn duyệt một lần bằng "ok".
 
 Agent tra các dữ kiện có thể kiểm được và đợi kết quả trước vòng hỏi tiếp theo. Nếu một nguồn bị thiếu có thể làm thay đổi kế hoạch hoặc tiêu chí đạt, agent chỉ rõ điểm bị chặn trước khi chốt. Câu nào nói chuyện không ra (trông thế nào, chạy ra sao) thì agent làm một prototype dùng một lần. grill xong khi mọi quyết định trong hàng rào đã được trả lời hoặc nằm trong bản tóm tắt cuối, Done means kiểm được, và bạn trả lời "ok".

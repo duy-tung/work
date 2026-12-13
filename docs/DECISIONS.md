@@ -268,3 +268,11 @@ Khi một ticket có spec cha, `start` và `away` đọc quyết định cùng p
 | Gu, model và số liệu của một người | Đổi nhanh, tự báo | Đã ghim phiên bản và tự đo trên repo của bạn |
 | Luật cho agent con của pstack (`worker.md`) | `away` chưa chạy với model lần nào | `away` chạy thật mà worker tự thêm vòng kiểm hoặc tự chặn việc |
 | Rút gọn hàng loạt như pstack 0.15.43 | Xoá câu nào cũng phải chạy thử lại | Đã dùng 5.2 thật một thời gian; tỉa theo phép thử no-op của `write-skill` |
+
+## 35. Giảm bước lặp, giữ quyết định và bằng chứng
+
+Ngày 13/12/2026, bản 0.7.0 đối chiếu [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) với các ca ở mục 27–31. Giữ điểm dừng trước thay đổi hành vi, yêu cầu chọn rõ trên thẻ và kiểm trên trạng thái cuối. Dùng mức rủi ro để quyết định số người review. Giữ kiểm độc lập cho việc khó đảo ngược và khi chạy vắng mặt.
+
+Tách yêu cầu đầu ra khỏi cách làm. Câu hỏi ngắn có thể tra ngay trong phiên. Một phép thử phân biệt tốt có thể xác định được nguyên nhân. Việc cần chạy song song phải tôn trọng khả năng thật của môi trường. Chi phí, thời gian và độ chính xác trong dự án thật cần đo riêng. Không suy ra mức tiết kiệm từ ví dụ trong bài viết.
+
+Xem [kết quả 54 lượt thử trên Astra 6.3](ASTRA-0.7.0.md).

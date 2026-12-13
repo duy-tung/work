@@ -18,7 +18,7 @@ The **frontier** is every open decision whose prerequisites are settled. Sort it
 
 1. **Park** each decision outside the fence: one numbered line in the round's Parked list, never asked. The user can pull one in.
 2. **Ask** the rest, at most three per round, the hardest to reverse first, then wait for the answers. The others wait for a later round. A fact only the user can supply counts as one of the three, unless a safe default exists: then take the default and keep it for the closing summary.
-3. A **technical choice** (how it is built, not what it does) is a decision too: load the `trade-offs` skill. A choice that needs a card is one of the round's three questions. A one-line choice is never asked in a round; keep it for the closing summary.
+3. Load the `trade-offs` skill to identify technical choices that need the user. Follow settled precedent for routine details. A choice that needs a card is one of the round's three questions. A one-line choice is never asked in a round; keep it for the closing summary.
 
 ```
 **Q1. <title>**: <the question>
@@ -33,7 +33,7 @@ When the user says to stop asking (the `trade-offs` skill says which words count
 
 ## Facts are yours, decisions are theirs
 
-Look up every fact the code, docs, history or tools can answer instead of asking. Finish pending lookups before the next round so you can remove questions the evidence settles. Name any source you cannot access and what remains unknown. A technical choice stays a decision even when you are sure of the answer.
+Look up every fact the code, docs, history or tools can answer instead of asking. Finish pending lookups before the next round so you can remove questions the evidence settles. Name any source you cannot access and what remains unknown. Confidence alone cannot settle a consequential choice.
 
 ## Record words and decisions as they settle
 

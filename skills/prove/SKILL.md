@@ -1,6 +1,6 @@
 ---
 name: prove
-description: Prove a change works on the real artifact, with evidence before and after and a VERIFIED, NOT VERIFIED or INCONCLUSIVE verdict. Use before saying anything is done, fixed or working, and whenever asked for evidence.
+description: Verify a change on the real artifact when asked for proof, when the outcome is uncertain, or for user-facing or high-risk behaviour. Report evidence and a verdict.
 license: MIT
 ---
 
@@ -26,11 +26,11 @@ Behaviour a user can see needs rung 5. Use the repo's `verify-<app>` skill to la
 
 ## 3. Capture before and after
 
-Run the check against the old behaviour, then the new. Take the old behaviour from output captured before the change, or from a separate worktree at the commit before it (`git worktree add <temp dir> <commit>`, removed afterwards with `git worktree remove`). The user's working tree is never checked out, stashed or reset for this.
+For a changed behaviour, compare the old and new results. Reuse an existing check if it covers the same claim, inputs, environment and final state. Rerun if any of those changed or cannot be confirmed. Take the old behaviour from output captured before the change, or from a separate worktree at the commit before it (`git worktree add <temp dir> <commit>`, removed afterwards with `git worktree remove`). The user's working tree is never checked out, stashed or reset for this.
 
-Paste the real output, failing then passing, or save screenshots, recordings and response bodies where the verify skill says, by default `.work/<slug>/evidence/`, where `<slug>` is a short kebab-case name for the work, such as the branch or ticket. Before the first write there, run `git check-ignore -q .work/`; if it fails, add `.work/` to the file `git rev-parse --git-path info/exclude` names. Check side effects too: the row written, the file saved, the message sent.
+After redaction, paste the failing and passing output or save the relevant captures where the verify skill says, by default `.work/<slug>/evidence/`, where `<slug>` is a short kebab-case name for the work, such as the branch or ticket. Before the first write there, run `git check-ignore -q .work/`; if it fails, add `.work/` to the file `git rev-parse --git-path info/exclude` names. Check side effects too: the row written, the file saved, the message sent.
 
-Save the raw output, not a summary of it: the command, its full output, and for an HTTP call the status, headers and body. Name each evidence file after the commit it ran on. The verdict covers one commit, so every piece of evidence you cite comes from the commit you report; rerun anything that ran before a later commit.
+Before writing, pasting or forwarding any evidence, redact credentials, cookies, tokens, personal data and sensitive content, including in screenshots. Retain only relevant, sanitized output, the reproducible command and HTTP status where applicable. Record the tested commit and any working-tree changes by diff digest and relevant untracked inputs. Never attribute a dirty run to a clean commit. For a new revision recheck the final artifact, including after a review fix.
 
 When a check passes too easily, suspect the check before the system. A check you have never seen fail proves nothing: break the change on purpose once, as [references/safe-break.md](references/safe-break.md) describes, and watch the check catch it.
 
@@ -38,7 +38,7 @@ A number needs more than one run. Before you measure a speedup, a latency, a thr
 
 ## 4. Keep the author out of the verdict
 
-For behaviour a user can see, or a change that is hard to reverse, run steps 2 and 3 in a subagent started with a fresh context window, not a fork of this conversation, that gets only the claim, the change and the verify skill, never your reasoning. Without subagents, use a separate non-interactive session of the agent's CLI (such as `claude -p`, `codex exec` or `pi -p`); without either, the verdict is self-checked.
+For hard-to-reverse changes, unattended runs or an explicit independence requirement, have a fresh agent verify steps 2 and 3 with only the claim, change and verify instructions. Use an authorized separate session if needed. For lower-risk work the author may check directly. State who actually checked. If required independence is unavailable, report INCONCLUSIVE and the gap. A fresh reader of the author's output alone does not establish independent execution.
 
 ## 5. Give the verdict
 
@@ -46,7 +46,7 @@ For behaviour a user can see, or a change that is hard to reverse, run steps 2 a
 - **NOT VERIFIED**: it ran and failed.
 - **INCONCLUSIVE**: it could not run, ran on the wrong surface, or the result is ambiguous. Behaviour a user can see that was checked below rung 5 is inconclusive. Inconclusive is not a pass.
 
-Run every check you can run yourself; hand the user only what needs their access or judgement.
+Run missing checks that can change the verdict. Hand the user only what needs their access or judgement.
 
 ## Reply
 

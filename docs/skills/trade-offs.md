@@ -2,14 +2,16 @@
 
 ## Nó làm gì
 
-Đưa cho bạn chọn mọi lựa chọn kỹ thuật có từ hai cách làm trở lên, để bạn không bao giờ gặp một lựa chọn lần đầu trong diff. Lựa chọn gồm:
+Hỏi trước lựa chọn ảnh hưởng đến hành vi, bảo mật, chi phí, dữ liệu, phụ thuộc hay khả năng khôi phục. Nếu chi tiết chỉ ảnh hưởng nội bộ, dễ đảo ngược và đã có tiền lệ rõ thì agent tự làm theo.
 
-- thuật toán;
+Những quyết định có thể cần bạn chọn gồm
+
+- thuật toán ảnh hưởng độ chính xác hoặc hiệu năng,
 - trạng thái nằm đâu, và các instance chia nhau thế nào;
 - làm gì khi một phụ thuộc lỗi;
 - thư viện, dịch vụ hay kho dữ liệu;
 - schema, API, định dạng dữ liệu, mã lỗi;
-- cấu hình nằm đâu, code đặt đâu;
+- cấu hình dùng chung hoặc kiến trúc ảnh hưởng nhiều module,
 - tên mà người khác sẽ thấy: key, endpoint, event, cột.
 
 Không tính cách code đọc bên trong một module (format, tên biến cục bộ, hàm private), vì chuẩn code đã quyết. Lựa chọn bạn đã chốt trong cuộc trò chuyện, spec, ticket hay ADR thì không bị hỏi lại.
@@ -36,9 +38,9 @@ Mỗi tin nhắn có tối đa ba thẻ và tám dòng; trong một vòng của 
 > Recommended: A, vì Redis đã có và chặn brute force không cần chặt ở ranh giới. B nếu ngưỡng phải chặt tuyệt đối.  
 > Pick: trả lời bằng chữ cái; "ok" không chọn thẻ.
 >
-> C1. Mã khi bị chặn: 429 kèm Retry-After (hoặc 423, 503): chuẩn cho giới hạn tần suất  
-> C2. Ngưỡng: biến môi trường (hoặc tệp config): theo `.env.example`  
-> C3. Chỗ đặt middleware: src/middleware/rate-limit.ts (hoặc trong routes/auth.ts): cạnh auth.ts và error.ts
+> Nếu mã trả về khi bị chặn chưa chốt, gửi thẻ riêng vì đây là hợp đồng API.
+> Khi dự án đã quy định chỗ đặt ngưỡng, làm theo quy định đó.
+> Agent đặt middleware cạnh auth.ts theo tiền lệ khi cách đặt không thay đổi thứ tự xử lý.
 
 Redis sập thì cho qua hay chặn hết cũng là một lựa chọn, nhưng hai phương án khác nhau về bảo mật, nên nó được một thẻ riêng chứ không phải một dòng.
 
@@ -49,7 +51,7 @@ Agent tự dùng trước khi viết code chốt một cách làm, khi kế ho�
 ## Câu hỏi thường gặp
 
 **Hỏi nhiều quá?**
-Đây là ngưỡng đã chọn: mọi lựa chọn có từ hai cách. Thấy nặng thì hạ ngưỡng trong `skills/trade-offs/SKILL.md` xuống chỉ lựa chọn cỡ thẻ: lựa chọn một dòng khi đó agent tự theo cách repo đang làm và liệt kê lại cho bạn. Lý do và điều kiện đổi nằm trong [DECISIONS](../DECISIONS.md#23-mọi-lựa-chọn-kỹ-thuật-thuộc-về-người-dùng).
+Nêu rõ quyết định bạn muốn tự chọn. Agent vẫn chờ khi lựa chọn khó đảo ngược. Việc không phụ thuộc vào câu trả lời có thể tiếp tục.
 
 **Khi chạy vắng mặt (`away`) thì sao?**
 Trước khi bạn nói "go", away hỏi những lựa chọn đã thấy trước và ghi vào chỉ thị thường trực. Trong lúc chạy, lựa chọn cửa hai chiều lấy đề xuất và ghi một dòng vào decision log, kèm từ để đảo lại. Lựa chọn cửa một chiều chặn phần việc phụ thuộc nó: away bỏ phần đó khỏi lần chạy, làm tiếp phần còn lại, và để thẻ trong báo cáo.
@@ -67,4 +69,4 @@ Trục Spec của `code-review`, ở flow tính năng và trong `away`: người
 
 ## Nằm ở đâu
 
-Trong `grill`, ở bước 3 của flow tính năng, trong flow sửa bug và flow thay đổi nhỏ khi có nhiều cách làm, trong flow điều tra khi câu hỏi là "X hay Y", và trong `away`. Lựa chọn cửa một chiều được ghi thành ADR qua `glossary`.
+Trong `grill`, ở bước 3 của flow tính năng, khi sửa bug có quyết định quan trọng, trong flow điều tra khi câu hỏi là "X hay Y", và trong `away`. Lựa chọn cửa một chiều được ghi thành ADR qua `glossary`.

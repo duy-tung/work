@@ -2,6 +2,17 @@
 
 Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. Từ 0.6.2, `scripts/check.py` đối chiếu phiên bản trong `package.json` với cả hai tệp ở `.claude-plugin/`.
 
+## 0.7.0
+
+13/12/2026. Giữ nguyên 22 skill và cách gọi.
+
+- `start` theo dõi kết quả cần đạt. Sửa lỗi theo bằng chứng, không ấn định số giả thuyết.
+- `trade-offs`, `grill` và `tdd` dùng tiền lệ cho chi tiết cục bộ, vẫn hỏi trước khi thay đổi hành vi, rủi ro hay phạm vi kiểm thử.
+- `research` và `teach` cho phép tra cứu trực tiếp. Người có quyền ghi lưu ghi chú khi cần.
+- `prove` yêu cầu lọc dữ liệu nhạy cảm và chỉ dùng lại bằng chứng khớp trạng thái cuối. `code-review` điều chỉnh số người theo rủi ro và giữ các trục riêng.
+- `away` truyền ngân sách còn lại, ghi nhận vấn đề ngoài phạm vi và dừng đúng giới hạn. `swarm` chia đợt theo khả năng của môi trường, giữ điều kiện xuất phát công bằng khi tính thời gian.
+- Cập nhật mẫu `setup`, `create-verify` và tiêu chí đánh giá. Dự án đã chạy setup giữ chính sách cũ cho đến khi chủ dự án duyệt thay đổi.
+
 ## 0.6.2
 
 13/12/2026. Bộ dùng chung có 22 skill, gồm 12 lệnh gọi tay và 10 skill agent có thể tự nạp.

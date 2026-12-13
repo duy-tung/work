@@ -2,7 +2,7 @@
 
 ## Nó làm gì
 
-Tra một câu hỏi từ nguồn gốc (tài liệu chính thức, tiêu chuẩn, bài báo, mã nguồn, đặc tả) và lưu kết quả có trích dẫn thành một tệp Markdown trong repo. Ràng buộc chính: không trả lời từ trí nhớ; mỗi khẳng định phải có link đã được mở và nói đúng điều đó, và chỗ các nguồn mâu thuẫn được ghi riêng.
+Tra cứu tài liệu gốc, tiêu chuẩn hoặc mã nguồn, ghi rõ phiên bản hay thời điểm. Câu hỏi ngắn có thể tự tra. Khi cần đọc nhiều hướng độc lập, giao phần đọc cho researcher và nhận lại kết luận có nguồn.
 
 ## Khi nào dùng
 
@@ -11,7 +11,7 @@ Agent tự dùng khi bạn cần kiểm tra thông tin bên ngoài repo, chẳng
 ## Câu hỏi thường gặp
 
 **Tệp lưu ở đâu?**
-Chỗ repo đã để ghi chú; chưa có thì `docs/research/<ngày>-<slug>.md`.
+Mặc định trả lời trong chat. Khi bạn yêu cầu lưu hoặc dự án quy định, một người có quyền ghi lưu vào chỗ repo quy ước hoặc `docs/research/<ngày>-<slug>.md`. Với yêu cầu chỉ đọc, trả nội dung trong phiên và báo phần chưa lưu.
 
 **Sao phải ghi phiên bản hay ngày?**
 Thư viện và tài liệu có thể thay đổi. Một con số không có ngày thì không biết còn đúng không.
@@ -20,7 +20,7 @@ Thư viện và tài liệu có thể thay đổi. Một con số không có ng�
 
 - Mỗi dòng Findings có link và phiên bản.
 - Có mục Not found khi nguồn không trả lời.
-- Câu trả lời trong chat chỉ hai ba câu, chi tiết nằm trong tệp.
+- Chat có nguồn kiểm được. Nếu lưu hoặc dùng lại ghi chú, trả cả đường dẫn.
 
 ## Nằm ở đâu
 

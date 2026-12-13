@@ -2,18 +2,18 @@
 
 You own the repro. The fix comes after it.
 
-1. Build one command that goes **red** on this bug: it drives the real code path and asserts the user's exact symptom. Make it **tight**: deterministic, and seconds rather than minutes. Run it and paste the output. Form theories only once this command exists; if you cannot build one, stop and ask the user for access, a captured artifact or permission to add instrumentation.
-2. Shrink the repro until every remaining part is needed to keep it red.
-3. List 3 to 5 falsifiable hypotheses, most likely first, each with the prediction that would confirm it. Show the list, then test one at a time, changing one thing per probe. Tag every debug log with one unique prefix.
-4. Load the `tdd` skill. Turn the repro into a regression test at a seam that reaches the real bug, and watch it fail. If no seam reaches the bug, record that as a finding instead of writing a shallow test.
-5. Name the fix you would make and the nearest other way to fix it, with what a caller or a user would see differently. When that other way is viable, the fix is a choice: load the `trade-offs` skill, put it to the user, and wait for the pick before you change the code.
-6. Fix the root cause, watch the test pass, and rerun the step 1 command.
+1. Reproduce the exact symptom on the real code path. Capture a failing check. For intermittent failures, narrow the conditions with logs, a trace or repeated runs. If evidence is still missing, report the gap and request only what is needed to reproduce it. Do not claim a fix without a failing case.
+2. Reduce the case as needed to isolate the failure without losing the symptom.
+3. Test the most likely cause with a probe that could disprove it. One confirmed cause is enough when it explains the evidence. If several causes fit, choose a probe that distinguishes them. Track any temporary logging for cleanup.
+4. Load the `tdd` skill. Reuse the failing check as the regression test if it reaches the bug and can stay in the suite. Otherwise add a test and watch it fail, or record why no suitable boundary exists.
+5. Before the fix, load the `trade-offs` skill when viable alternatives remain. Wait for a pick on consequential differences such as HTTP status or failure behaviour. Use established precedent for reversible local details.
+6. Fix the cause and show the regression test passing. Rerun the original check if it covers a distinct path.
 7. If users can see the bug, load the `prove` skill.
-8. Remove every tagged log and throwaway file. Commit the regression test and the fix, naming the confirmed hypothesis and pasting the red output in the message. Where the repo's hooks and CI accept a failing commit, commit the test first and the fix on top. Let every hook run; never pass `--no-verify`.
+8. Remove temporary diagnostics. Commit when authorized, keeping hooks enabled. Report the confirmed cause and regression evidence against the final state.
 
 Reply, evidence before summary:
 
 - **Not asked**: every choice the fix made without the user's pick, each with the other way it could go, or "none".
-- **Evidence**: the red output before and the green output after, both raw, the green from the final commit.
+- **Evidence**: the red output before and the green output after, with sensitive values removed, tied to the final revision or tested working tree.
 - **Cause**: the root cause, and the hypothesis that confirmed it.
 - **Guard**: the test that now catches it, or why no seam could.

@@ -20,7 +20,7 @@ description: Prove a change to <app> works by launching it, driving it the way a
 <The harness recipe with this repo's real commands and selectors. Prefer stable handles: ARIA roles and names, data attributes, prompt strings, routes.>
 
 ## Evidence
-<What to capture. Save it under $EVIDENCE_DIR, the folder the caller names, or .work/<current branch>/evidence/ when none is named. Exercise the real user path, never test-only endpoints. Capture the action and the resulting state, not only the final screen. Check side effects: rows, files, messages. Mocks only where production already isolates the external system.>
+<Redact secrets and personal data before saving or sharing evidence, including screenshots and HTTP payloads. What to capture. Save it under $EVIDENCE_DIR, the folder the caller names, or .work/<current branch>/evidence/ when none is named. Exercise the real user path, never test-only endpoints. Capture the action and the resulting state, not only the final screen. Check side effects: rows, files, messages. Mocks only where production already isolates the external system.>
 
 ## Cleanup
 <How to stop what this run started, by its PID or session, never by process name. Cleanup removes instances and scratch data and keeps the evidence.>

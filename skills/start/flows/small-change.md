@@ -2,7 +2,7 @@
 
 You own the edit. It stays small only while it raises no design question.
 
-1. If the edit can be made more than one way, load the `trade-offs` skill and let the user pick. A choice that needs a card, or a question about behaviour, switches to the feature flow.
+1. Follow clear local precedent for reversible details. If a choice could change behaviour or have wider impact, switch to the feature flow and use `trade-offs`.
 2. Make the edit.
 3. Run the narrowest real check that would catch it going wrong (the test, the command, the page) and paste the output.
 

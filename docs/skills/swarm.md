@@ -2,7 +2,7 @@
 
 ## Nó làm gì
 
-Chạy N worker song song theo ba dạng: coverage (chia lát, lát nào cũng phải có kết quả), race (cùng một brief, luật chọn khai trước) và arena (N bản nháp cùng một thứ, chấm theo rubric viết trước, chọn bản gốc rồi ghép phần tốt của các bản thua). Kết quả gộp được kiểm bằng `prove`.
+Chia việc theo coverage, race hoặc arena. Tôn trọng số tác vụ thực tế, quyền ghi và chế độ chạy của từng vai. Có thể chia đợt khi xét độ bao phủ hoặc chấm các bản nháp. Khi chọn theo tốc độ, nếu không thể xuất phát ngang nhau thì chốt lại số lượng hoặc luật chọn trước.
 
 ## Khi nào dùng
 
@@ -11,7 +11,7 @@ Bạn tự gọi, khi token rẻ hơn thời gian: quét nhiều kịch bản bi
 ## Câu hỏi thường gặp
 
 **Sao không chạy cho mọi PR?**
-Token cộng dồn và thời gian gấp đôi; `docs/DECISIONS.md` giữ lựa chọn đó. swarm chỉ chạy khi bạn gọi.
+Số lượt gọi tăng theo số nhánh. Dùng khi độ bao phủ hoặc chất lượng bản ghép xứng đáng với chi phí.
 
 **Arena ra các bản khác hẳn nhau?**
 Nghĩa là đề bài mơ hồ. Nó viết lại đề và chạy lại, không lấy trung bình.
@@ -19,7 +19,7 @@ Nghĩa là đề bài mơ hồ. Nó viết lại đề và chạy lại, không 
 ## Thấy nó chạy khi
 
 - Có bảng kết quả theo lát hoặc nhánh. Không còn tác vụ chạy ngầm khi báo cáo hoàn tất.
-- Worker thiếu SHA hay phương pháp bị chạy lại một lần, lần hai thì ghi là gap.
+- Khi thiếu SHA hoặc phương pháp, thử lại một lần nếu còn ngân sách. Ghi rõ phần thiếu.
 
 ## Nằm ở đâu
 

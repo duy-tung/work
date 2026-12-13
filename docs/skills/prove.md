@@ -6,26 +6,26 @@ Chứng minh một thay đổi chạy đúng trên artifact thật trước khi 
 
 ## Khi nào dùng
 
-Agent tự dùng trước khi nói đã xong, đã sửa, đã chạy, và khi bạn đòi bằng chứng. Flow tính năng luôn nạp nó; flow sửa bug nạp nó khi người dùng nhìn thấy được bug.
+Dùng khi bạn cần bằng chứng, còn nghi ngờ kết quả hoặc thay đổi ảnh hưởng người dùng hay có rủi ro cao. Tái dùng kết quả nếu cùng mục tiêu, đầu vào, môi trường và trạng thái cuối.
 
 ## Ai kiểm
 
-Với thay đổi người dùng thấy hoặc khó đảo ngược, việc kiểm chạy trong một subagent mở với ngữ cảnh mới, không phải bản fork của cuộc trò chuyện, nên không biết lập luận của tác giả. Harness không có subagent thì dùng một phiên CLI không tương tác riêng (`claude -p`, `codex exec`, `pi -p`). Không làm được cả hai thì kết luận ghi `self-checked`: người viết tự chấm, nên tin ở mức đó.
+Việc ít rủi ro có thể tự kiểm và ghi `self-checked`. Việc khó đảo ngược, chạy vắng mặt hoặc được yêu cầu kiểm độc lập cần một người khác thực sự chạy phép kiểm. Nếu thiếu, ghi INCONCLUSIVE. Chỉ đọc lại báo cáo của tác giả chưa đủ.
 
 ## Câu trả lời trông thế nào
 
 Bằng chứng đứng trước kết luận, và ai kiểm đứng trước điều họ kết luận:
 
 ```text
-Before: <output thô hỏng, hoặc đường dẫn ảnh, và commit nó chạy trên>
-After: <output thô đạt, hoặc đường dẫn ảnh, và commit nó chạy trên>
+Before: <đầu ra đã lọc hoặc ảnh an toàn, kèm trạng thái trước>
+After: <đầu ra đã lọc hoặc ảnh an toàn, kèm trạng thái sau>
 Not checked: <điều chưa kiểm, và vì sao>
 Safe because: <sự thật duy nhất mà độ an toàn dựa vào, và cách đã chứng minh>
 Door: two-way; blast radius: <những gì khác có thể hỏng>
 Verdict: independent, rung 5: VERIFIED
 ```
 
-Kết luận là VERIFIED, NOT VERIFIED hoặc INCONCLUSIVE; inconclusive không phải là pass. Bằng chứng là output thô (lệnh, toàn bộ output, với HTTP thì cả status, header và body), mỗi tệp mang tên commit nó chạy trên. Kết luận chỉ áp cho một commit, nên mọi bằng chứng được trích phải từ commit được báo; có commit mới thì chạy lại.
+Chỉ báo VERIFIED khi đã chứng minh trên đúng sản phẩm. Phép kiểm trượt cho kết luận NOT VERIFIED. Khi còn thiếu bằng chứng hoặc thiếu người kiểm độc lập bắt buộc, ghi INCONCLUSIVE. Trước khi lưu hoặc gửi, che token, cookie, thông tin cá nhân và nội dung nhạy cảm, kể cả trong ảnh. Ghi commit và dấu vết thay đổi chưa commit. Kiểm lại phần bị ảnh hưởng nếu trạng thái thay đổi.
 
 ## Câu hỏi thường gặp
 

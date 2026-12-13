@@ -30,16 +30,16 @@ away điền hợp đồng, đọc lại cho bạn, và chỉ bắt đầu khi b
 
 ## Harness không có subagent
 
-Worker và người đọc thứ hai chạy trong một phiên CLI không tương tác riêng (`claude -p`, `codex exec`, `pi -p`). Không làm được vậy thì agent tự làm và báo cáo ghi rõ điều đó, vì khi ấy người viết và người chấm là một.
+Chỉ dùng phiên riêng nếu môi trường cho phép. Nếu thiếu người kiểm độc lập bắt buộc, báo INCONCLUSIVE và không chấp nhận kết quả đó.
 
 ## Worker hỏng hay đứng
 
-away thử lại theo nguyên nhân: thu hẹp phạm vi khi hết ngữ cảnh hay bộ nhớ, giữ nguyên brief khi rớt kết nối, đổi model khi công cụ lỗi. Sau hai lần thử lại, đơn vị bị bỏ, ghi log, và lần chạy đi tiếp quanh nó. Một kết luận chỉ áp cho một commit: đơn vị nhận thêm commit sau review thì được chứng minh lại. Báo cáo lấy trạng thái pull request trực tiếp từ forge (`gh pr view`, `gh pr checks`), không từ lời báo của worker.
+Thử lại tối đa hai lần trong ngân sách. Thu hẹp việc khi hết ngữ cảnh, giữ brief khi mất kết nối. Khi công cụ bị lỗi, báo trở ngại và giữ model cùng quyền hiện có. Giao rõ hạn giờ kèm múi giờ hoặc số đơn vị hay lần thử còn lại. Ghi vào nhật ký các lỗi ngoài hợp đồng để xét sau, không tự sửa.
 
 ## Câu hỏi thường gặp
 
 **Cho chạy 4 tiếng được không?**
-Thời lượng không phải điều kiện xong; nó chỉ là ngân sách. Hãy cho một phép kiểm đạt hoặc trượt.
+Được. Hợp đồng cần cả mốc kết thúc kèm múi giờ và điều kiện đạt. Dừng khi hết ngân sách dù chưa đạt, ghi phần còn mở và đường dẫn bằng chứng.
 
 **Có tốn token không?**
 Có. Một vòng lặp chưa đáng tin chỉ đốt token nhanh hơn, vì vậy có bước kiểm bốn điều kiện trước khi chạy.

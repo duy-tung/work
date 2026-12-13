@@ -9,10 +9,10 @@
 
 ## Answers
 - Every claim carries its evidence, or a label in the same sentence: measured, inferred or guess.
-- Run every check you can run yourself, and paste the real output, failing then passing.
+- Verify the outcome on the final state. Reuse matching evidence and redact secrets and personal data before saving or sharing output.
 
 ## Context
-At the end of a phase, in this order: continue if the next phase needs this one verbatim and fits in the room left; clear if nothing here matters any more; hand off if the work moves to another tool, folder or person; send a subagent if the next task can run alone; otherwise compact, with a note on what the next phase needs.
+At the end of a phase, in this order: continue if the next phase needs this one verbatim and fits in the room left; clear if nothing here matters any more; hand off if the work moves to another tool, folder or person; delegate when independent work justifies the handoff; otherwise compact, with a note on what the next phase needs.
 
 ## Rules and what enforces them
 | Rule | Enforced by |

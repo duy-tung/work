@@ -25,12 +25,12 @@ Cách dùng theo từng loại việc, cách trả lời agent cho nhanh, một 
 
 ## Cài đặt
 
-Gói phát hành `work-0.6.2.zip` đã chứa sẵn thư mục `work/`. Giải nén vào thư mục cha.
+Với gói ZIP đã đóng gói có thư mục `work/`, giải nén vào thư mục cha. Thay số phiên bản trong ví dụ bằng bản bạn tải.
 
 **Nâng cấp từ bản cũ.** Nếu cài bằng ZIP, hãy sao lưu và chuyển thư mục cũ sang chỗ khác trước khi giải nén. Giải nén đè sẽ giữ lại các skill đã bỏ. Nếu cài từng skill riêng, xem [thay đổi 0.6.2](CHANGELOG.md#062) để gỡ các bản cũ sau khi lưu phần bạn đã chỉnh.
 
 ```sh
-unzip work-0.6.2.zip -d ~/skills
+unzip work-0.7.0.zip -d ~/skills
 ls ~/skills/work/.claude-plugin    # phải thấy plugin.json và marketplace.json
 ```
 
@@ -82,7 +82,7 @@ Mười skill model-invoked thì agent tự dùng khi cần; bạn cũng gọi t
 | Skill | Việc |
 |---|---|
 | `setup` | Một lần mỗi repo: AGENTS.md, CODING_STANDARDS.md, tracker, chính sách review. |
-| `start` | Lối vào: chọn flow điều tra, sửa bug, thay đổi nhỏ hay tính năng, chép bước vào todo. `start ?` nói nên chạy gì tiếp. |
+| `start` | Chọn luồng điều tra, sửa lỗi, thay đổi nhỏ hoặc tính năng. Với việc nhiều bước, theo dõi kết quả cần đạt. `start ?` gợi ý bước tiếp. |
 | `create-verify` | Tạo hoặc làm mới `verify-<app>`: lái app như người dùng và lưu bằng chứng. |
 | `retro` | Đọc transcript, đề xuất cách sửa môi trường rẻ nhất cho mỗi lỗi lặp lại. |
 | `spec` | Gom cuộc trò chuyện thành spec có Done means; đăng lên tracker khi bạn đồng ý. |
@@ -92,21 +92,21 @@ Mười skill model-invoked thì agent tự dùng khi cần; bạn cũng gọi t
 | `formal-verify` | Kiểm chứng hình thức một thuộc tính quan trọng, kèm sync commit. |
 | `reframe` | Từ chuyên môn cho thứ bạn đang làm, mượn từ lĩnh vực lân cận, viết lại mô tả của bạn. |
 | `interrogate` | Ba người phản biện cùng xem một thiết kế, kế hoạch kiểm thử, số đo hay thay đổi. Chỉ giữ lỗi tái hiện được. |
-| `swarm` | N worker song song: coverage, race, hoặc arena (nhiều bản nháp, chọn bản gốc rồi ghép). |
+| `swarm` | Chạy coverage, race hoặc arena theo số tác vụ máy cho phép, mỗi tác vụ có đầu ra riêng. |
 
 **Kỷ luật**: model-invoked, agent và skill khác tự nạp được.
 
 | Skill | Việc |
 |---|---|
 | `grill` | Hỏi theo vòng ngắn trong hàng rào phạm vi chốt ở vòng đầu, tối đa ba câu mỗi vòng, kết bằng Done means kiểm được. |
-| `trade-offs` | Mọi lựa chọn kỹ thuật có từ hai cách làm: thẻ phương án hoặc một dòng, kèm đề xuất, rồi chờ bạn chọn. |
+| `trade-offs` | Hỏi trước quyết định có hệ quả. Tự xử lý chi tiết cục bộ dễ đảo ngược theo tiền lệ rõ ràng. |
 | `glossary` | GLOSSARY.md và ADR, cập nhật ngay khi từ ngữ hay quyết định chốt. |
-| `tdd` | Đỏ rồi xanh, ở seam đã thống nhất. |
-| `prove` | Chứng minh trên artifact thật; VERIFIED, NOT VERIFIED hoặc INCONCLUSIVE. |
-| `code-review` | Hai trục Standards và Spec trong hai subagent; thêm trục Risk cho cửa một chiều. |
+| `tdd` | Đỏ rồi xanh tại biên kiểm thử phù hợp. Xác nhận khi biên mới làm đổi độ bao phủ. |
+| `prove` | Kiểm trên sản phẩm thật, dùng lại bằng chứng còn đúng, che dữ liệu nhạy cảm và ghi rõ ai đã kiểm. |
+| `code-review` | Một reviewer có thể xét Standards và Spec riêng cho việc ít rủi ro. Với rủi ro cao, tách các trục và thêm Risk. |
 | `write-skill` | Viết và cắt tỉa skill, AGENTS.md, CLAUDE.md. |
 | `teach` | Giải thích code, khái niệm, thuật ngữ bằng lời thường: how từ code, why từ commit và PR; viết lại khi bạn chưa hiểu. |
-| `research` | Đọc tài liệu gốc và lưu kết quả có trích dẫn, kèm phiên bản hoặc ngày kiểm tra. |
+| `research` | Tra nguồn gốc, dẫn phiên bản hoặc ngày. Lưu ghi chú khi người dùng yêu cầu hoặc dự án quy định và có quyền ghi. |
 | `explain-term` | Thuật ngữ của domain lạ theo bốn phần: nghĩa, so sánh phần mềm, chỗ trong repo, nên test gì. |
 
 Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, khi nào dùng, câu hỏi thường gặp, và dấu hiệu nó đang chạy đúng.
@@ -120,7 +120,7 @@ Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, kh
 | 2. Một ngôn ngữ chung | `glossary` |
 | 3. Một cách chứng minh hành vi cho mỗi app | `create-verify`, `tdd`, lệnh tái hiện bug (chạy ra đỏ) trong flow sửa bug |
 | 4. Đòi bằng chứng | `prove`, mục Answers trong AGENTS.md |
-| 5. Người viết không tự chấm | `code-review`, `prove` chạy trong subagent mới |
+| 5. Đánh giá độc lập | `code-review` tách người viết khỏi người review. `prove` cần kiểm độc lập cho việc khó đảo ngược, chạy vắng mặt hoặc khi có yêu cầu. |
 | 6. Lỗi lặp lại thành cấu trúc | `retro`, bảng luật trong AGENTS.md |
 | 7. Mặc định chỉ chạy khi gọi | 12 trên 22 skill; hai cờ của Claude Code và Codex khớp nhau, do `scripts/check.py` và `scripts/harness-check.mjs` kiểm |
 | 8. Một lối vào và vài flow nhỏ | `start` với bốn flow |
@@ -155,13 +155,15 @@ Trên Pi và Codex đã kiểm, model thấy 10 mô tả ngay từ đầu. 12 l�
 
 - **Hook, status line, settings.** Chúng gắn với từng harness. Việc cưỡng chế thuộc về repo của bạn: `retro` đề xuất check theo stack của repo. Cần bản đầy đủ cho Claude Code thì dùng tstack.
 - **Gửi code tới một hãng model thứ hai khi chưa được phép.** Chỉ khi `docs/agents/review.md` cho phép.
-- **Hội đồng nhiều model cho mọi PR.** Trục Risk chỉ chạy cho cửa một chiều.
-- **Định nghĩa subagent riêng.** Skill dùng subagent mặc định của harness. Harness không có subagent (Pi khi chưa cài extension) thì skill chạy một phiên CLI không tương tác riêng (`pi -p`, `codex exec`, `claude -p`); không làm được thì kết quả mang nhãn `self-checked` hoặc `self-reviewed`, và bước 5 (người viết không tự chấm) yếu đi ở đó.
+- **Hội đồng nhiều model cho mọi PR.** Trục Risk dành cho rủi ro cao hoặc khi được yêu cầu.
+- **Định nghĩa subagent riêng.** Skill dùng subagent mặc định của harness. Chỉ dùng phiên khác khi được phép. Nếu thiếu kiểm độc lập bắt buộc, báo phần chưa đạt.
 - **Tải lên claude.ai.** Trình tải ở đó từ chối khoá `disable-model-invocation`, và các skill này cần repo cùng shell.
 
 Lý do của từng lựa chọn: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Đã kiểm
+
+Bản 0.7.0, ngày 13/12/2026. Pi 1.10.0 và Codex 0.177.4 nhận đủ 22 skill và đưa 10 mô tả vào prompt. [Đánh giá trên GPT-6.3 Astra](docs/ASTRA-0.7.0.md) so sánh quyết định trong 9 tình huống với bản 0.6.2.
 
 Bản 0.6.2, ngày 13/12/2026. `scripts/check.py` qua. Pi 1.7.0 và Codex 0.177.4 nạp đủ 22 skill, mỗi bên đưa đúng 10 mô tả vào prompt. Claude Code 2.1.331 nhận 22 skill và chấp nhận plugin, có cảnh báo thiếu biểu tượng cho danh mục. Chưa có kết quả đánh giá mù hành vi bản này với model.
 

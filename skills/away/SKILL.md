@@ -44,29 +44,29 @@ Keep going without asking for confirmation: the contract already answers what yo
 
 Run one unit at a time in the run worktree. Units that share no files may run in parallel only when each worker has its own worktree branched from the run branch, merged back one at a time.
 
-1. **Brief a subagent with a fresh context window** for the unit with [references/brief.md](references/brief.md). A new unit always gets a new worker. Without subagents, use a separate non-interactive session of the agent's CLI (such as `claude -p`, `codex exec` or `pi -p`), or do the unit yourself and say so in the report.
-2. **Read the diff yourself.** A worker's "done" is a claim; judge it by its commits and checks, not its status text. Retry a worker that stalls, loops or dies, by cause: a smaller scope after a context or memory limit, the same brief after a dropped connection, another model after a tool error. After two retries, drop the unit, log it, and plan around it.
+1. **Brief a subagent with a fresh context window** for the unit with [references/brief.md](references/brief.md). A new unit always gets a new worker. Use a separate session only when authorized. If the parent implements, still require independent verification.
+2. **Read the diff yourself.** Inspect the commits and checks. Retry only within the remaining budget. Narrow the scope after a context limit or replay the brief after a dropped connection. Report tool or permission failures without switching model or escalating privileges. After two retries at most, log and defer the unit.
 3. **Prove it independently.** Load the `prove` skill, and run its check in a subagent with a fresh context window, never the worker, giving it the unit's absolute evidence path.
 4. **Review.** Load the `code-review` skill on the unit's commits. Act-on findings go to a new worker with a full brief, and the unit is proved again: a verdict covers one commit. Each item on the review's Unasked list is a default you applied: log it.
 5. **Keep or discard.** Keep the unit when its own check is VERIFIED and the done check is no worse than before; otherwise revert it. A change that "might help" stays only once a check proves it.
 6. **Log** one row per unit, per pivot and per default you applied, each `choices made` line of a worker's report included: `<this skill's folder>/scripts/log.sh <absolute path to decisions.tsv> <phase> <decision> <why> <evidence> <result>`. Each cell is one plain line, and evidence is a pointer (a commit, a path, a `file:line`), never a paragraph. The log is append-only; a wrong call gets a new row that supersedes it.
 7. **Finish the ticket** the way the tracker doc says: commit SHAs, verdict and evidence paths, never the evidence itself. A local ticket becomes `done`; on GitHub or GitLab, comment only if the contract grants tracker comments. A ticket finished in this run counts as done for the run's frontier. Issues close when the run's commits reach the default branch: the run's pull request, if the contract grants one, carries `Closes #<n>` for each; otherwise the report lists them. Then recompute the frontier.
 
-Problems found on the way (a flaky test, a broken tool, a related bug) are yours: fix each as its own unit, log it, and return to the done check. For a technical choice nobody made, load the `trade-offs` skill and follow its Nobody to ask section. A unit blocked on a one-way choice is logged and dropped from this run's frontier with the units that depend on it; its card goes in the report, and the run goes on with the rest. Any other call only the user can make gets your recommended default, a log row, and a line in the report with the word that reverses it. Anything on the contract's always-stop list waits for the user.
+Fix only work covered by the contract. Log unrelated problems with evidence and impact. Defer them even if easy to fix. For a technical choice nobody made, load the `trade-offs` skill and follow its Nobody to ask section. Defer blocked units and dependants. Put open decisions in the report. An always-stop action needs the user.
 
-Stop starting new units at about 70% of the budget, so the run ends cleanly.
+Before dispatch and retry, check the actual budget, including outstanding work. For time limits compare the clock to the deadline and reserve time for verification and reporting. For count limits reserve each unit or attempt before starting it. Never start work beyond the limit. Pass the remaining allowance to each worker and collect or cancel pending work on stop.
 
 ## 5. Stop
 
 - **The done check passes**: load the `prove` skill and prove the whole against the contract on the real artifact.
-- **The escape hatch fires**: stop and write up why, with what you tried.
+- **Budget exhausted, escape hatch triggered or no eligible work left**: stop and report progress, evidence, remaining work and the reason. An unmet or unverified goal stays open.
 
 A plateau is a reason to change approach, not to stop. The done check stays exactly as the contract wrote it.
 
 ## 6. Report
 
 1. **Audit the log against the transcript.** Every row maps to something that happened, and every evidence pointer resolves and shows what the row claims. A missing fork or pivot gets a new row; a wrong row gets a superseding one.
-2. **Second reader.** A subagent with a fresh context window, or a separate non-interactive session, reads the log against the transcript and lists what the user should look at first: weak evidence, skipped checks, risky calls, anything a skim would miss. Run it on another model family only if `docs/agents/review.md` allows that model to see transcripts. Without either, do the reading yourself and say so.
+2. **Second reader.** A fresh subagent or an authorized separate session reads the log against the transcript and lists what the user should look at first: weak evidence, skipped checks, risky calls, anything a skim would miss. Run it on another model family only if `docs/agents/review.md` allows that model to see transcripts. Without either, do the reading yourself and say so.
 3. **Write `<main checkout>/.work/<slug>/report.md`** and reply with it:
    - the contract, and the done check's final state;
    - units verified, not verified, inconclusive and blocked, each with its evidence path;

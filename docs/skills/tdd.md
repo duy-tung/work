@@ -2,7 +2,7 @@
 
 ## Nó làm gì
 
-Vòng đỏ rồi xanh: một test hỏng, rồi vừa đủ code để qua, từng lát dọc một. Test chỉ được viết ở những seam đã thống nhất với bạn trước, càng ít seam càng tốt, và giá trị mong đợi phải lấy từ một nguồn độc lập với code.
+Viết test cho từng hành vi và xác nhận nó đỏ đúng lý do trước khi sửa. Tái dùng biên kiểm thử công khai đã chứng minh cùng hành vi. Khi biên mới thay đổi độ bao phủ, thống nhất trước phần cần kiểm. Lấy giá trị kỳ vọng từ nguồn độc lập.
 
 Một mock có thể khác hẳn dịch vụ thật dù test vẫn xanh. Để tránh lỗi này (mock drift), đối chiếu mã trả về, dữ liệu và tác dụng phụ với hợp đồng API, một phản hồi thật đã che thông tin nhạy cảm hoặc bài kiểm thử hợp đồng.
 
@@ -19,8 +19,8 @@ Nếu test duy nhất có thể viết cần harness lớn, mock giòn, trạng 
 **Refactor nằm ở đâu?**
 Ở bước review, sau vòng đỏ-xanh, không nằm trong vòng.
 
-**Sao phải thống nhất seam trước?**
-Không test được mọi thứ. Chốt seam trước là cách dồn công test vào đường chính và logic khó, thay vì vào mọi ngóc ngách.
+**Khi nào cần thống nhất seam mới?**
+Nếu biên hiện tại chưa bắt được hành vi cần kiểm, nêu biên mới sẽ bắt được gì và bỏ sót gì trước khi đổi.
 
 ## Thấy nó chạy khi
 

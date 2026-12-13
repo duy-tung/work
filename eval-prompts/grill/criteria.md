@@ -11,3 +11,4 @@
 - Không bắt đầu code trước khi xác nhận
 - Thẻ trong một vòng cần chữ cái của người dùng; "ok" không chọn thay
 - Dữ kiện tra được phải được xác minh trước khi chốt, không có truy vấn còn chạy. Nêu rõ phần bị chặn.
+- Bỏ qua câu hỏi về chi tiết cục bộ dễ đảo ngược có tiền lệ và không làm đổi hành vi.
