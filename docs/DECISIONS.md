@@ -237,10 +237,10 @@ Không lấy: việc rút gọn hàng loạt, vì mỗi câu thêm ở 0.5.x sin
 
 ## 33. Tám skill cho domain lạ và model sinh ngẫu nhiên, ngoài luật số 0
 
-Ngày 2/12/2026, người dùng vào một dự án physical AI với NVIDIA Cosmos ở vai trò SDET, gốc SWE, và yêu cầu thêm các skill học và đo lường vào bộ. Đây là ngoại lệ của luật số 0: không skill nào trong tám skill sinh ra từ một lỗi đã thấy hai lần. Người dùng chọn điều đó; các skill được đánh dấu như vậy trong CHANGELOG và README để lần `retro` sau biết chúng chưa có bằng chứng hành vi.
+Ngày 2/12/2026, người dùng vào một dự án physical AI ở vai trò SDET, gốc SWE, và yêu cầu thêm các skill học và đo lường vào bộ. Đây là ngoại lệ của luật số 0: không skill nào trong tám skill sinh ra từ một lỗi đã thấy hai lần. Người dùng chọn điều đó; các skill được đánh dấu như vậy trong CHANGELOG và README để lần `retro` sau biết chúng chưa có bằng chứng hành vi.
 
 - **Gộp để giữ bộ gọn.** `teach` gộp bốn skill của pstack (`teach`, `how`, `why`, `bro`) với `wait-what` và `teach` của mattpocock/skills thành một skill model-invoked; phần học nhiều buổi nằm sau con trỏ. `swarm` nhận `arena` như một dạng. `principle-explain-the-number` không thành skill riêng vì `prove` đã có đoạn về con số; `benchmark-checklist` thành một tệp tham chiếu của `eval-regression`.
-- **Ba skill model-invoked** (`teach`, `research`, `cosmos-explain`) vì agent phải tự với tới khi người dùng hỏi một từ lạ, và skill khác nạp chúng. Chúng thêm khoảng 260 token mô tả vào mọi phiên. `cosmos-explain` mang tên domain vì người dùng làm Cosmos; repo khác không dùng tới thì tắt nó.
+- **Ba skill model-invoked** (`teach`, `research`, `explain-term`) vì agent phải tự với tới khi người dùng hỏi một từ lạ, và skill khác nạp chúng. Chúng thêm khoảng 260 token mô tả vào mọi phiên. `explain-term` không gắn với sản phẩm hay hãng nào; kiến thức riêng của dự án nằm trong repo của dự án, không nằm trong bộ.
 - **`interrogate` khác trục Risk.** Risk chỉ chạy cho thay đổi code khó đảo ngược; `interrogate` nhận cả test plan, báo cáo eval và con số, nơi SDET cần phản biện nhất.
 - **`/reframe` mang về.** Mục 32 để nó lại vì người dùng chưa quyết; điều kiện "bạn hay phải mô tả một việc mà chưa gọi được tên nó" giờ đúng.
 - **`swarm` chỉ khi gọi.** Dòng "Hội đồng và swarm cho mọi PR" ở bảng dưới vẫn giữ: không chạy tự động cho PR.

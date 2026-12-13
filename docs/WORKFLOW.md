@@ -238,15 +238,15 @@ Mười skill này agent tự dùng khi cần; bạn cũng gọi tay được.
 | `write-skill` | Viết hay sửa một skill, AGENTS.md, CLAUDE.md |
 | `teach` | Bạn hỏi X chạy thế nào, vì sao Y như vậy, hoặc nói câu trả lời khó hiểu |
 | `research` | Cần sự thật về thứ ngoài repo: model, thư viện, paper, benchmark |
-| `cosmos-explain` | Một thuật ngữ physical AI xuất hiện mà chưa được giải thích |
+| `explain-term` | Một thuật ngữ của domain lạ xuất hiện mà chưa được giải thích |
 
 Hai lệnh còn lại: `formal-verify` kiểm chứng hình thức một thuộc tính đắt nhất khi hỏng, như xử lý đồng thời hay tiền; `handoff` viết tệp bàn giao khi việc chuyển sang phiên, công cụ hay người khác.
 
 ## Học domain mới và đo model
 
-Khi vào một dự án có nhiều thuật ngữ lạ, ví dụ physical AI với NVIDIA Cosmos:
+Khi vào một dự án có nhiều thuật ngữ lạ, ví dụ physical AI:
 
-1. Gặp từ lạ thì hỏi thẳng ("sim2real gap là gì?"). `cosmos-explain` trả lời bốn phần và kết bằng nên test gì; câu hỏi chung về code thì `teach` trả lời. Nói "chưa hiểu" để nó viết lại kèm ví dụ thật. Nói "lưu" để ghi vào GLOSSARY.md.
+1. Gặp từ lạ thì hỏi thẳng ("sim2real gap là gì?"). `explain-term` trả lời bốn phần và kết bằng nên test gì; câu hỏi chung về code thì `teach` trả lời. Nói "chưa hiểu" để nó viết lại kèm ví dụ thật. Nói "lưu" để ghi vào GLOSSARY.md.
 2. Mô tả được việc mà chưa biết lĩnh vực gọi nó là gì: `reframe`.
 3. Nhận việc cần test: `physical-ai-test-plan`, rồi `interrogate` trên kế hoạch trước khi đưa team.
 4. Đổi checkpoint, độ chính xác hay engine: `eval-regression`. Ngưỡng ghi trước khi chạy; dưới 20 case chỉ là smoke test.

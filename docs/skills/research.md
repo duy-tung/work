@@ -6,7 +6,7 @@ Tra một câu hỏi từ nguồn gốc (docs chính thức, model card, paper, 
 
 ## Khi nào dùng
 
-Agent tự dùng khi cần sự thật về thứ ngoài repo: phiên bản model, tham số API, kết quả benchmark. `teach`, `cosmos-explain` và `physical-ai-test-plan` nạp nó. Có subagent thì việc đọc chạy nền.
+Agent tự dùng khi cần sự thật về thứ ngoài repo: phiên bản model, tham số API, kết quả benchmark. `teach`, `explain-term` và `physical-ai-test-plan` nạp nó. Có subagent thì việc đọc chạy nền.
 
 ## Câu hỏi thường gặp
 
@@ -24,4 +24,4 @@ Model và docs đổi nhanh. Một con số không có ngày thì không biết 
 
 ## Nằm ở đâu
 
-Đứng dưới `teach`, `cosmos-explain` và `physical-ai-test-plan`.
+Đứng dưới `teach`, `explain-term` và `physical-ai-test-plan`.

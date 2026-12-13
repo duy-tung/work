@@ -24,4 +24,4 @@ Nói "chưa hiểu". Nó viết lại ngắn hơn, không jargon, kèm một ví
 
 ## Nằm ở đâu
 
-Nạp `research` cho chủ đề ngoài repo, `glossary` để ghi từ. `cosmos-explain` là bản chuyên cho thuật ngữ physical AI.
+Nạp `research` cho chủ đề ngoài repo, `glossary` để ghi từ. `explain-term` là bản có khuôn cố định cho thuật ngữ của domain lạ.
