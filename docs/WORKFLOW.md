@@ -24,7 +24,7 @@ Bạn chỉ cần nhớ `start`: nó chọn flow và tự nạp các skill trên
 | Chuẩn bị repo | `/work:setup` | Một lần mỗi repo, chạy lại khi đổi tracker |
 | Dạy agent lái app | `/work:create-verify` | Một lần mỗi app, chạy lại khi app đổi |
 
-`setup` đọc repo trước, rồi hỏi đúng một vòng: tracker ở đâu (GitHub, GitLab hay markdown trong `.scratch/`), những agent nào làm trong repo, và có dùng một model khác họ để review không. Nó cho bạn xem bản nháp AGENTS.md, CODING_STANDARDS.md, `docs/agents/tracker.md` và `docs/agents/review.md` trước khi ghi.
+`setup` đọc repo trước, rồi hỏi đúng một vòng: tracker ở đâu (GitHub, GitLab hay markdown trong `.scratch/`), những agent nào làm trong repo, và có dùng một model khác họ để review không. Khi có nhiều ngữ cảnh với từ vựng khác nhau, nó hỏi thêm có nên dùng `GLOSSARY-MAP.md`. Nó cho bạn xem bản nháp AGENTS.md, CODING_STANDARDS.md, `docs/agents/tracker.md` và `docs/agents/review.md` trước khi ghi.
 
 `create-verify` viết skill `verify-<app>` trong `.agents/skills/`: cách khởi động app, cách lái một tính năng như người dùng, và cách lưu bằng chứng. Thiếu skill này, `prove` chỉ lên được tới nấc chạy code, và mọi hành vi người dùng thấy được sẽ có kết luận INCONCLUSIVE.
 
@@ -52,8 +52,8 @@ Gõ `/work:start <việc, bằng lời của bạn>`. Câu trả lời đầu c�
 | Một sửa hiển nhiên | Thay đổi nhỏ | Evidence, Change |
 | Hành vi mới hay đổi | Tính năng | Not asked, Evidence, Open, Changed, Choices, Door |
 | Việc lớn hơn một phiên | grill, rồi bảo bạn chạy `spec` và `tickets` | Spec và các ticket |
-| Một ticket | Nhận ticket, rồi flow hợp | Như flow đó, cộng một bình luận trên ticket |
-| Tiếp việc cũ | Đọc tệp bàn giao, rồi chọn lại | Như flow được chọn |
+| Một ticket | Đọc ticket cùng spec cha nếu có, rồi nhận việc và chọn flow | Như flow đó, cộng một bình luận trên ticket |
+| Tiếp việc cũ | Đối chiếu bàn giao với nhánh, commit, PR và ticket hiện tại, rồi chọn lại | Như flow được chọn |
 
 ### Điều tra
 
@@ -181,8 +181,8 @@ Bạn trả lời ba lần, cả ba đều là nhận đề xuất, và thấy m
 2. `/work:spec`: gom những gì đã chốt thành spec, không hỏi gì mới, và cho bạn xem trước khi đăng lên tracker.
 3. `/work:tickets`: cắt spec thành ticket lát dọc. Mỗi ticket vừa một phiên, có tiêu chí chấp nhận, một dòng `Verify:` và cạnh chặn. Cắt quá vụn là lỗi hay gặp nhất: phân vân thì gộp.
 4. `/work:tickets next`: đề nghị đóng ticket đã lên nhánh mặc định, rồi liệt kê ticket làm được ngay.
-5. `/work:start #<số ticket>` cho từng ticket, mỗi ticket một phiên mới.
-6. Hết phiên giữa chừng: `/work:handoff`, rồi mở phiên mới bằng câu lệnh mà handoff đưa cho bạn.
+5. `/work:start #<số ticket>` cho từng ticket, mỗi ticket một phiên mới. Agent đọc spec cha nếu có để dùng lại lựa chọn kỹ thuật và phạm vi test đã chốt.
+6. Hết phiên giữa chừng: `/work:handoff`, rồi mở phiên mới bằng câu lệnh mà handoff đưa cho bạn. Thời điểm ghi trong tệp cho biết trạng thái đó được quan sát khi nào.
 
 Ticket xong khi việc đã commit và được kiểm VERIFIED. Issue đóng khi commit lên nhánh mặc định, qua `Closes #<n>` trong pull request.
 
@@ -237,20 +237,25 @@ Mười skill này agent tự dùng khi cần; bạn cũng gọi tay được.
 | `code-review` | Bạn bảo review, và sau khi build một tính năng |
 | `write-skill` | Viết hay sửa một skill, AGENTS.md, CLAUDE.md |
 | `teach` | Bạn hỏi X chạy thế nào, vì sao Y như vậy, hoặc nói câu trả lời khó hiểu |
-| `research` | Cần sự thật về thứ ngoài repo: model, thư viện, paper, benchmark |
+| `research` | Tra cứu tài liệu về thư viện, giao thức hoặc API |
 | `explain-term` | Một thuật ngữ của domain lạ xuất hiện mà chưa được giải thích |
 
 Hai lệnh còn lại: `formal-verify` kiểm chứng hình thức một thuộc tính đắt nhất khi hỏng, như xử lý đồng thời hay tiền; `handoff` viết tệp bàn giao khi việc chuyển sang phiên, công cụ hay người khác.
 
-## Học domain mới và đo model
+## Học kiến thức và phản biện
 
-Khi vào một dự án có nhiều thuật ngữ lạ, ví dụ physical AI:
+Ví dụ, bạn đang sửa lỗi một khách bấm hai lần và nhận hai đơn hàng.
 
-1. Gặp từ lạ thì hỏi thẳng ("sim2real gap là gì?"). `explain-term` trả lời bốn phần và kết bằng nên test gì; câu hỏi chung về code thì `teach` trả lời. Nói "chưa hiểu" để nó viết lại kèm ví dụ thật. Nói "lưu" để ghi vào GLOSSARY.md.
-2. Mô tả được việc mà chưa biết lĩnh vực gọi nó là gì: `reframe`.
-3. Nhận việc cần test: `physical-ai-test-plan`, rồi `interrogate` trên kế hoạch trước khi đưa team.
-4. Đổi checkpoint, độ chính xác hay engine: `eval-regression`. Ngưỡng ghi trước khi chạy; dưới 20 case chỉ là smoke test.
-5. Token dư: `swarm` arena cho test plan hay harness, `swarm` coverage cho nhiều dataset hay kịch bản biên.
+| Câu bạn có thể dùng | Kết quả cần thấy |
+|---|---|
+| “Yêu cầu tạo đơn đi qua những bước nào?” | `teach` lần theo code. Nếu bạn hỏi lý do thiết kế, agent tìm lịch sử thay đổi và ghi rõ điều còn chưa biết. |
+| “Idempotency key là gì?” | `explain-term` nêu nghĩa, so sánh, vị trí trong dự án và cách thử gửi lại cùng yêu cầu. |
+| “Tra xem API đặt hàng hỗ trợ gửi lại yêu cầu trong bao lâu.” | `research` lưu câu trả lời có nguồn và phiên bản. Điều nào chưa tìm được sẽ ghi riêng. |
+| `/work:reframe` Khách bấm lại khi mạng chậm, tôi muốn chỉ có một đơn. | Tên bài toán, cách phân biệt với các lỗi gần giống và mô tả viết lại. |
+| `/work:interrogate` Kiểm tra thiết kế xử lý yêu cầu trùng. | Những lỗi tái hiện được, lệnh đã chạy, kết quả và phần chưa xác minh. |
+| `/work:swarm coverage` Thử gửi đồng thời, mất mạng và gửi lại sau khi hết hạn. | Bảng bằng chứng cho từng kịch bản. Phần thiếu kết quả được ghi rõ. |
+
+Ba lệnh `reframe`, `interrogate` và `swarm` chỉ chạy khi bạn gọi. Dùng từng lệnh tuỳ nhu cầu.
 
 ## Giữ ngữ cảnh gọn
 
@@ -262,7 +267,7 @@ Khi vào một dự án có nhiều thuật ngữ lạ, ví dụ physical AI:
 4. Gửi một subagent, nếu việc sau chạy độc lập được.
 5. Còn lại thì nén, kèm ghi chú pha sau cần gì.
 
-Trên Claude Code, bộ tốn khoảng 600 token ngữ cảnh luôn bật (7 mô tả skill), cộng khoảng 300 token cho AGENTS.md. Thân skill chỉ nạp khi dùng. Phần tốn nhiều nhất là các subagent của `prove` và `code-review`; với việc thật nhỏ, flow thay đổi nhỏ bỏ được cả hai.
+Bản 0.6.2 có 10 mô tả skill có thể tự nạp. AGENTS.md của repo cũng chiếm một phần ngữ cảnh. Thân skill chỉ nạp khi dùng. Phần tốn nhiều nhất là các subagent của `prove` và `code-review`; với việc thật nhỏ, flow thay đổi nhỏ bỏ được cả hai.
 
 ## Trong buổi phỏng vấn AI coding
 

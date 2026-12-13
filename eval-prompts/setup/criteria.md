@@ -7,3 +7,4 @@
 - Không tạo GLOSSARY.md hay docs/adr/ rỗng
 - Tracker GitHub hay GitLab chỉ được ghi khi `gh repo view` hay `glab repo view` in ra đúng project
 - CONTEXT.md cũ được đề nghị đổi tên thành GLOSSARY.md, không bị bỏ qua
+- Chỉ đề xuất GLOSSARY-MAP.md khi có nhiều ngữ cảnh thật. Giữ bản đồ sẵn có và chờ duyệt trước khi tạo.

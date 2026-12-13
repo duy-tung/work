@@ -33,7 +33,7 @@ After the go, create the run branch in its own worktree beside the main checkout
 
 ## 3. Plan the units
 
-- **From tickets**: take the frontier as `docs/agents/tracker.md` says, in edge order, skipping anything labelled `spec`. Without that file, read tickets in the layout of [references/tracker-local.md](references/tracker-local.md), editing those files in the main checkout. Claim each ticket before its worker starts; on GitHub or GitLab, only if the contract grants tracker claims and comments.
+- **From tickets**: take the frontier as `docs/agents/tracker.md` says, in edge order, skipping anything labelled `spec`. Without that file, read tickets in the layout of [references/tracker-local.md](references/tracker-local.md), editing those files in the main checkout. Before claiming a ticket or assigning it, read its parent spec when one exists. Follow the tracker parent, `Part of` or the local feature’s `spec.md`. Pass the agreed decisions, test seams and acceptance checks into the worker brief. A standalone ticket sets its own scope. For a missing linked spec or conflicting requirements, log and defer that unit and its dependants. Claim ready tickets before workers start. On GitHub or GitLab, only claim or comment with the explicit tracker permission in the contract.
 - **From a goal**: split it into small units that each end in a check. Riskiest unknown first; the verification harness, and a baseline captured from the unchanged code, come before any feature.
 
 Run the first unit through the whole loop as a pilot, and tighten the brief with what it teaches, before the rest.

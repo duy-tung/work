@@ -6,7 +6,7 @@ license: MIT
 
 # TDD
 
-Make the red-green loop produce tests worth keeping. Read GLOSSARY.md first if it exists, so test names use the project's words.
+Make the red-green loop produce tests worth keeping. Read the relevant GLOSSARY.md first if it exists, following GLOSSARY-MAP.md when present, so test names use the project's words.
 
 ## Seams
 
@@ -27,6 +27,7 @@ Refactoring belongs to review, after the loop.
 - Checks behaviour through the public interface, and survives a refactor that keeps the behaviour.
 - Takes its expected value from an independent source: a known literal, a worked example, the spec. An expected value recomputed the way the code computes it passes by construction.
 - Mocks only system boundaries: external APIs, time, randomness, sometimes the database or file system. Your own modules run for real.
+- Prevents **mock drift**. Check each simulated response, error and side effect against a sanitized recording, the provider’s versioned contract or a contract test. When the evidence is missing, flag the assumption and verify at the boundary before relying on the result.
 
 Examples, good and bad, and how to design for mocking: [references/tests.md](references/tests.md).
 

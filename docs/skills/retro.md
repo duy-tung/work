@@ -4,6 +4,8 @@
 
 Đọc lại transcript của một phiên, không đọc bản tóm tắt, và với mỗi chỗ agent mất thời gian hay làm sai, đề xuất thay đổi rẻ nhất cho môi trường để loại cả lớp lỗi. Nó theo luật số 0: lỗi thấy lần đầu chỉ được ghi vào danh sách theo dõi `docs/agents/failures.md`. Lỗi đã có trong danh sách, và mọi luật trong bảng của AGENTS.md mà ô cưỡng chế còn trống, mới được đề xuất sửa.
 
+Khi xem lại một lời dặn, agent chỉ ra kiểm tra nào đã thay thế nó. Với câu có vẻ thừa nhưng chưa có bằng chứng, agent đề nghị thử bỏ riêng câu ấy trên bản sao theo quy trình của `write-skill`. Bạn chọn thay đổi trước khi agent áp dụng.
+
 ## Khi nào dùng
 
 Bạn tự gọi, sau một phiên tệ hoặc dài. Mặc định nó xem phiên hiện tại; muốn xem phiên khác thì chỉ cho nó.

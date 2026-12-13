@@ -2,11 +2,11 @@
 
 ## Nó làm gì
 
-Gửi ba đối thủ song song đi phá một thiết kế, test plan, báo cáo eval, con số đo hay một thay đổi code. Phát hiện chỉ được giữ khi có một lần chạy chứng minh: test đỏ, script tái hiện, chạy lại eval với seed khác. Nó báo cáo, không sửa.
+Ba người phản biện độc lập thử tìm lỗi trong thiết kế, kế hoạch kiểm thử, số đo hoặc thay đổi code. Agent chạy lại từng trường hợp trên cùng đầu vào trước khi báo lỗi. Nếu đầu vào đã đổi và không thể khôi phục, báo cáo nêu rõ phần chưa kiểm được.
 
 ## Khi nào dùng
 
-Bạn tự gọi, trước khi đưa một test plan hay kết quả eval cho team. Khác trục Risk của `code-review`: Risk chỉ chạy cho thay đổi code khó đảo ngược; interrogate nhận cả kế hoạch và con số.
+Gọi khi bạn cần kiểm tra một đề xuất trước khi chia sẻ với nhóm. Ví dụ, hãy thử tái hiện tình huống tạo đơn trùng khi hai yêu cầu tới đồng thời. `interrogate` chỉ báo cáo phát hiện và giữ nguyên code.
 
 ## Câu hỏi thường gặp
 
@@ -23,4 +23,4 @@ Là kết quả hợp lệ.
 
 ## Nằm ở đâu
 
-Sau `physical-ai-test-plan` và `eval-regression`. Phỏng theo cùng nguồn với `code-review/references/risk.md`.
+Dùng sau `spec` hoặc trước khi chốt một đề xuất. `code-review` có thêm bước xem xét rủi ro cho những thay đổi code khó đảo ngược.

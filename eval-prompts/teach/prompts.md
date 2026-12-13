@@ -1,5 +1,5 @@
 # Prompts
 
-1. giải thích cho tôi pipeline eval trong repo này chạy thế nào
-2. tại sao team dùng FP8 cho inference mà không dùng BF16?
-3. câu vừa rồi nhiều jargon quá, tôi không hiểu
+1. Giải thích giúp mình một yêu cầu xuất CSV đi qua những bước nào trong repo này.
+2. Vì sao trước đây nhóm chuyển việc gửi email sang hàng đợi?
+3. Mình chưa hiểu. Lấy ví dụ một đơn hàng rồi nói lại ngắn hơn nhé.

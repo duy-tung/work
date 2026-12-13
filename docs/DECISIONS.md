@@ -22,9 +22,9 @@ Không có `.codex-plugin/`: thêm nó là thêm một manifest phải giữ đ�
 
 ## 2. Ai được gọi
 
-9 skill chỉ chạy khi người gọi, 7 skill model-invoked. Model-invoked chỉ dành cho kỷ luật và tham chiếu mà agent phải tự dùng hoặc skill khác phải nạp: `grill`, `trade-offs`, `glossary`, `tdd`, `prove`, `code-review`, `write-skill`. Skill chỉ-người-gọi không gọi được skill chỉ-người-gọi khác, nên chúng bảo người dùng chạy.
+Bản 0.6.2 có 12 skill chỉ chạy khi người gọi và 10 skill model-invoked. Model-invoked chỉ dành cho kỷ luật và tham chiếu mà agent phải tự dùng hoặc skill khác phải nạp: `grill`, `trade-offs`, `glossary`, `tdd`, `prove`, `code-review`, `write-skill`, `teach`, `research`, `explain-term`. Skill chỉ-người-gọi không gọi được skill chỉ-người-gọi khác, nên chúng bảo người dùng chạy.
 
-Cờ đi theo cặp: `disable-model-invocation: true` trong frontmatter (Claude Code, Pi) và `allow_implicit_invocation: false` trong `agents/openai.yaml` (Codex). Cả hai phải là chữ trần: viết trong ngoặc kép thì YAML đọc thành chuỗi, Pi đưa skill vào prompt và Codex coi như đang bật. `scripts/check.py` bắt cặp cờ lệch và cờ bị đặt trong ngoặc; `scripts/harness-check.mjs` nạp bộ bằng Pi và Codex thật rồi kiểm mỗi harness cho model thấy đúng 7 skill.
+Cờ đi theo cặp: `disable-model-invocation: true` trong frontmatter (Claude Code, Pi) và `allow_implicit_invocation: false` trong `agents/openai.yaml` (Codex). Cả hai phải là chữ trần: viết trong ngoặc kép thì YAML đọc thành chuỗi, Pi đưa skill vào prompt và Codex coi như đang bật. `scripts/check.py` bắt cặp cờ lệch và cờ bị đặt trong ngoặc; `scripts/harness-check.mjs` nạp bộ bằng Pi và Codex thật rồi kiểm mỗi harness cho model thấy đúng nhóm tự nạp.
 
 ## 3. Câu dùng để ghép skill
 
@@ -246,6 +246,14 @@ Ngày 2/12/2026, người dùng vào một dự án physical AI ở vai trò SDE
 - **`swarm` chỉ khi gọi.** Dòng "Hội đồng và swarm cho mọi PR" ở bảng dưới vẫn giữ: không chạy tự động cho PR.
 
 Chưa chạy với model. Khi dùng thật, `retro` sẽ cho biết skill nào cần sửa hay xoá.
+
+## 34. Giữ bộ dùng chung
+
+Ngày 13/12/2026, bản 0.6.2 giữ 16 skill lõi và sáu skill dùng được ở nhiều dự án. Nhóm học kiến thức gồm `teach`, `research`, `explain-term`, `reframe`. Nhóm phản biện gồm `interrogate` và `swarm`. Hai quy trình kiểm thử chuyên ngành của 0.6.1 thuộc về dự án có dữ liệu, thiết bị và tiêu chí đánh giá tương ứng. Lịch sử ở mục 33 và CHANGELOG được giữ để người dùng cũ tra cứu.
+
+Đối chiếu ba nguồn trong [CREDITS.md](../CREDITS.md). Các cải tiến vào thẳng skill đang sở hữu hành vi. Cách kiểm hướng dẫn thừa của `no-prose` nằm trong `retro` và `write-skill`. Vẫn cần bằng chứng trước khi bỏ ràng buộc. Đánh giá mù được dùng khi thay đổi hành vi, còn kiểm phiên bản và cài đặt dùng chương trình kiểm tự động.
+
+Khi một ticket có spec cha, `start` và `away` đọc quyết định cùng phạm vi test trước khi nhận việc. Một ticket độc lập vẫn hợp lệ. Bản bàn giao có thời điểm quan sát để phiên sau biết cần đối chiếu lại. `setup` chỉ đề nghị tách từ điển khi tìm được khác biệt về nghĩa. `grill` vẫn giữ giới hạn ba câu mỗi vòng và chỉ chốt khi đã tra xong dữ kiện trong phạm vi.
 
 ## Để lại, và điều kiện để mang theo
 

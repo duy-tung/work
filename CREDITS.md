@@ -25,6 +25,17 @@ Matt Pocock, MIT. Bản 1.3.1, commit `5beb35b` (19/10/2026); cập nhật theo 
 | `teach` (bước viết lại khi chưa hiểu), `teach/references/workspace.md` | `wait-what`; `teach`: MISSION, RESOURCES, bài học, ghi chép, luyện nhớ (2/12/2026, commit `fe3b143`, 30/11/2026) |
 | `research` | `research` |
 
+Ngày 13/12/2026, kiểm lại [mattpocock/skills ở `8497ce4`](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f), vẫn là 1.3.2. Work 0.6.2 áp dụng các thay đổi trên nhánh `main` sau đây.
+
+| Work | Nguồn |
+|---|---|
+| `tdd` | Kiểm hành vi mock [#1580](https://github.com/mattpocock/skills/pull/1580) |
+| `handoff` và `start` | Ghi thời điểm và xác minh trạng thái [#1554](https://github.com/mattpocock/skills/pull/1554) |
+| `start` và `away` | Đọc spec cha [#1548](https://github.com/mattpocock/skills/pull/1548) |
+| `grill` | Hoàn tất tra cứu [#1553](https://github.com/mattpocock/skills/pull/1553), [#1574](https://github.com/mattpocock/skills/pull/1574) |
+| `setup` | Từ điển theo ngữ cảnh [#1550](https://github.com/mattpocock/skills/pull/1550) |
+| Marketplace | Đồng bộ phiên bản [#1571](https://github.com/mattpocock/skills/pull/1571) |
+
 ## pstack
 
 Lauren Tan, MIT. Trong `cursor/plugins`, commit `99b609a` (24/10/2026), pstack 0.15.32; cập nhật theo commit `c742dd6` (27/10/2026), pstack 0.15.36. Kiểm lại ngày 11/11/2026 ở commit `5866df5` của `cursor/plugins`: thư mục `pstack` không đổi từ `c742dd6`. Kiểm lại ngày 29/11/2026 ở commit `4d5593e` (28/11/2026), pstack 0.15.49: các skill ghi trong bảng không đổi, hoặc chỉ đổi một dòng về model. Upstream đã rút gọn `poteto-mode`, bỏ dòng `skip:` và bỏ playbook `orchestrate`; `work` giữ những phần đã phỏng theo.
@@ -42,11 +53,12 @@ Lauren Tan, MIT. Trong `cursor/plugins`, commit `99b609a` (24/10/2026), pstack 0
 | `reframe` | `reframe` |
 | `interrogate` | `interrogate`, mở rộng sang test plan và kết quả eval |
 | `swarm` | `swarm`, `arena` (làm dạng arena) |
-| `eval-regression/references/perf.md` | `benchmark-checklist` |
+
+Ngày 13/12/2026, đối chiếu [pstack 0.15.51 ở `aa9d1df`](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb). `write-skill` và `retro` phỏng theo `no-prose` và playbook `eval` về kiểm tra tự động, thử bỏ từng câu, ca đối chứng và chấm mù hai chiều. Hai đề xuất đang mở của cộng đồng cũng gợi ý cách giữ đầu vào khi kiểm lại lỗi trong `interrogate` ([#1471](https://github.com/cursor/plugins/pull/1471)) và thu kết quả trước khi kết thúc `swarm` ([#1513](https://github.com/cursor/plugins/pull/1513)).
 
 ## tstack
 
-Pham Duy Tung, MIT. Bản 1.0.0: các mục của hợp đồng trong `afk` (danh sách luôn dừng, chỉ thị thường trực, dừng nhận việc mới ở 70% ngân sách). Kiểm lại ngày 29/11/2026: vẫn là bản 1.0.0, commit `bde75c0` (29/9/2026).
+Pham Duy Tung, MIT. Bản 1.0.0: các mục của hợp đồng trong `afk` (danh sách luôn dừng, chỉ thị thường trực, dừng nhận việc mới ở 70% ngân sách). Kiểm lại ngày 13/12/2026, vẫn là bản 1.0.0 tại [`bde75c0`](https://github.com/duy-tung/tstack/commit/bde75c04ab).
 
 ## Giấy phép gốc
 

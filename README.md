@@ -2,7 +2,7 @@
 
 > Hiểu nhau trước, chứng minh sau.
 
-Bộ skill cho agent viết code, mang đi đâu cũng dùng được: Claude Code, Codex, GitHub Copilot, Pi, Cursor, Gemini CLI, OpenCode và các agent theo chuẩn [Agent Skills](https://agentskills.io). 24 skill dựng từ luật số 0 và lộ trình 15 bước của trang [Tự xây bộ skill](https://claude.ai/artifact/DVUZmLrW7r3Y8aKqixo8vh) (trang riêng của tác giả), trang gộp phần mạnh của [mattpocock/skills](https://github.com/mattpocock/skills) và [pstack](https://github.com/cursor/plugins/tree/main/pstack).
+Bộ skill cho agent viết code, mang đi đâu cũng dùng được: Claude Code, Codex, GitHub Copilot, Pi, Cursor, Gemini CLI, OpenCode và các agent theo chuẩn [Agent Skills](https://agentskills.io). Bản **0.6.2** gồm 16 skill lõi và 6 skill học hỏi, phản biện. Nền tảng của bộ là luật số 0 và lộ trình 15 bước của trang [Tự xây bộ skill](https://claude.ai/artifact/DVUZmLrW7r3Y8aKqixo8vh) (trang riêng của tác giả), trang gộp phần mạnh của [mattpocock/skills](https://github.com/mattpocock/skills) và [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
 **Tên.** `work`, ngắn để gõ: `/work:start`, `/work:grill`. Bộ lo phần việc làm trước và quanh mỗi việc: hiểu nhau, một ngôn ngữ chung, một cách chứng minh, người viết không tự chấm, và biến lỗi lặp lại thành check. Bạn xây tiếp trên đó, theo luật số 0. Trước bản 0.4.0, bộ tên là groundwork; cách chuyển sang tên mới ở mục [Đổi từ groundwork](#đổi-từ-groundwork).
 
@@ -10,7 +10,7 @@ Bộ skill cho agent viết code, mang đi đâu cũng dùng được: Claude Co
 
 ## Luật số 0
 
-Chỉ thêm một skill hay một check khi cùng một lỗi đã xảy ra lần thứ hai, và khi hành vi cần có không ghép được từ những gì đã có. Cài cả bộ không có nghĩa là dùng cả bộ ngay: 14 trong 24 skill chỉ chạy khi bạn gọi, và trên Claude Code, Codex và Pi (đã kiểm), chúng không tốn ngữ cảnh cho tới lúc đó. Thứ tự nên bắt đầu:
+Chỉ thêm một skill hay một check khi cùng một lỗi đã xảy ra lần thứ hai, và khi hành vi cần có không ghép được từ những gì đã có. Cài cả bộ không có nghĩa là dùng cả bộ ngay: 12 trong 22 skill chỉ chạy khi bạn gọi. Pi và Codex đã được kiểm để bảo đảm chỉ 10 mô tả còn lại có mặt trong prompt mặc định. Thứ tự nên bắt đầu:
 
 1. **Ngày đầu**: `setup` cho repo, rồi giao việc qua `start`. Bên trong, `grill`, `trade-offs`, `tdd`, `prove` và `code-review` tự được nạp.
 2. **Khi có app để lái**: `create-verify`, để `prove` lên được nấc tái hiện trên app thật.
@@ -18,28 +18,31 @@ Chỉ thêm một skill hay một check khi cùng một lỗi đã xảy ra lầ
 4. **Khi việc vượt một phiên**: `spec`, `tickets`, `handoff`.
 5. **Khi đã đủ tin để vắng mặt**: `away`.
 6. **Ở chỗ lỗi đắt nhất**: `formal-verify`.
-7. **Khi vào một domain lạ hay phải đo model**: `teach`, `research` và `explain-term` tự được nạp khi bạn hỏi; `reframe` để học từ chuyên môn; `physical-ai-test-plan`, `eval-regression`, `interrogate` và `swarm` khi test model sinh ngẫu nhiên. Nhóm này được thêm ở bản 0.6.0 theo yêu cầu, không qua luật số 0: [docs/DECISIONS.md](docs/DECISIONS.md) mục 33.
+7. **Khi học một lĩnh vực mới**, hỏi thẳng để `teach` giải thích, `research` tra nguồn hoặc `explain-term` làm rõ thuật ngữ. Gọi `reframe` nếu bạn mô tả được vấn đề nhưng chưa biết nó tên gì.
+8. **Khi cần phản biện**, gọi `interrogate` để tìm cách tái hiện lỗi trong một đề xuất hoặc `swarm` để thử nhiều phương án. [Quyết định 34](docs/DECISIONS.md#34-giữ-bộ-dùng-chung) giải thích phạm vi bản này.
 
 Cách dùng theo từng loại việc, cách trả lời agent cho nhanh, một ví dụ đầy đủ, và cách dùng trong buổi phỏng vấn AI coding: [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 ## Cài đặt
 
-Tệp zip đã chứa sẵn thư mục `work/`, nên giải nén vào thư mục cha:
+Gói phát hành `work-0.6.2.zip` đã chứa sẵn thư mục `work/`. Giải nén vào thư mục cha.
+
+**Nâng cấp từ bản cũ.** Nếu cài bằng ZIP, hãy sao lưu và chuyển thư mục cũ sang chỗ khác trước khi giải nén. Giải nén đè sẽ giữ lại các skill đã bỏ. Nếu cài từng skill riêng, xem [thay đổi 0.6.2](CHANGELOG.md#062) để gỡ các bản cũ sau khi lưu phần bạn đã chỉnh.
 
 ```sh
-unzip work-0.5.5.zip -d ~/skills
+unzip work-0.6.2.zip -d ~/skills
 ls ~/skills/work/.claude-plugin    # phải thấy plugin.json và marketplace.json
 ```
 
 Trên Windows, giải nén vào `%USERPROFILE%\skills` rồi kiểm có `skills\work\.claude-plugin`. Finder trên macOS ẩn các thư mục bắt đầu bằng dấu chấm; dùng `ls` để kiểm.
 
-| Harness | Cài từ thư mục | Cài từ GitHub (sau khi đẩy lên) | Cập nhật |
+| Harness | Cài từ thư mục | Cài từ GitHub | Cập nhật |
 |---|---|---|---|
-| Claude Code | `claude plugin marketplace add ~/skills/work`, rồi `claude plugin install work@work` | `claude plugin marketplace add <owner>/<repo>`, rồi lệnh install như bên trái | Từ thư mục: tự có hiệu lực ở phiên sau, hoặc sau `/reload-plugins`. Từ GitHub: `claude plugin marketplace update work`, rồi `claude plugin update work@work` |
-| Codex | `codex plugin marketplace add ~/skills/work`, rồi `codex plugin add work@work` | `codex plugin marketplace add <owner>/<repo>`, rồi lệnh add như bên trái | Chạy lại `codex plugin add work@work`; từ GitHub thì chạy `codex plugin marketplace upgrade` trước |
-| Copilot CLI | `copilot plugin marketplace add ~/skills/work`, rồi `copilot plugin install work@work` | `copilot plugin marketplace add <owner>/<repo>`, rồi lệnh install như bên trái | Từ thư mục: tự có hiệu lực ở phiên sau. Từ GitHub: `copilot plugin update work@work` |
-| Pi | `pi install ~/skills/work` | `pi install git:github.com/<owner>/<repo>` | Từ thư mục: tự có hiệu lực ở phiên sau. Từ GitHub: `pi update git:github.com/<owner>/<repo>` |
-| Cursor, Gemini CLI, OpenCode, Amp và các agent khác | `npx skills@1.7.4 add ~/skills/work -g -a cursor -a gemini-cli -a opencode` (thay bằng mã agent của bạn) | `npx skills@1.7.4 add <owner>/<repo> -g -a <agent>` | `npx skills@1.7.4 update -g` |
+| Claude Code | `claude plugin marketplace add ~/skills/work`, rồi `claude plugin install work@work` | `claude plugin marketplace add duy-tung/work`, rồi lệnh install như bên trái | Từ thư mục: tự có hiệu lực ở phiên sau, hoặc sau `/reload-plugins`. Từ GitHub: `claude plugin marketplace update work`, rồi `claude plugin update work@work` |
+| Codex | `codex plugin marketplace add ~/skills/work`, rồi `codex plugin add work@work` | `codex plugin marketplace add duy-tung/work`, rồi lệnh add như bên trái | Chạy lại `codex plugin add work@work`; từ GitHub thì chạy `codex plugin marketplace upgrade` trước |
+| Copilot CLI | `copilot plugin marketplace add ~/skills/work`, rồi `copilot plugin install work@work` | `copilot plugin marketplace add duy-tung/work`, rồi lệnh install như bên trái | Từ thư mục: tự có hiệu lực ở phiên sau. Từ GitHub: `copilot plugin update work@work` |
+| Pi | `pi install ~/skills/work` | `pi install git:github.com/duy-tung/work` | Từ thư mục: tự có hiệu lực ở phiên sau. Từ GitHub: `pi update git:github.com/duy-tung/work` |
+| Cursor, Gemini CLI, OpenCode, Amp và các agent khác | `npx skills@1.7.4 add ~/skills/work -g -a cursor -a gemini-cli -a opencode` (thay bằng mã agent của bạn) | `npx skills@1.7.4 add duy-tung/work -g -a <agent>` | `npx skills@1.7.4 update -g` |
 
 Claude Code, Copilot và Pi đọc thẳng từ thư mục bạn cài (Claude Code 2.1.310 tự báo: "read from its folder... Edits there take effect at the next session start or /reload-plugins", dù nó vẫn giữ thêm một bản trong `~/.claude/plugins/cache/`). Vì vậy đừng xoá hay dời thư mục đó sau khi cài; dời rồi thì Claude Code báo `cache-miss`, và bạn cài lại từ chỗ mới. Codex chép bộ vào cache của nó: sửa thư mục nguồn thì chạy lại `codex plugin add work@work`. Bỏ `-g` thì skills.sh cài vào thư mục dự án hiện tại và ghi thêm `skills-lock.json` ở đó.
 
@@ -84,14 +87,12 @@ Mười skill model-invoked thì agent tự dùng khi cần; bạn cũng gọi t
 | `retro` | Đọc transcript, đề xuất cách sửa môi trường rẻ nhất cho mỗi lỗi lặp lại. |
 | `spec` | Gom cuộc trò chuyện thành spec có Done means; đăng lên tracker khi bạn đồng ý. |
 | `tickets` | Cắt spec thành ticket lát dọc có cạnh chặn; `tickets next` cho frontier. |
-| `handoff` | Tệp bàn giao cho phiên mới, công cụ khác hay người khác. |
+| `handoff` | Bàn giao kèm ngày giờ và những trạng thái cần kiểm tra lại khi tiếp tục. |
 | `away` | Chạy không người trông theo hợp đồng: Done means, worktree riêng, decision log, báo cáo buổi sáng. |
 | `formal-verify` | Kiểm chứng hình thức một thuộc tính quan trọng, kèm sync commit. |
 | `reframe` | Từ chuyên môn cho thứ bạn đang làm, mượn từ lĩnh vực lân cận, viết lại mô tả của bạn. |
-| `interrogate` | Ba đối thủ phá một thiết kế, test plan, kết quả eval hay thay đổi; chỉ giữ phát hiện có lần chạy chứng minh. |
+| `interrogate` | Ba người phản biện cùng xem một thiết kế, kế hoạch kiểm thử, số đo hay thay đổi. Chỉ giữ lỗi tái hiện được. |
 | `swarm` | N worker song song: coverage, race, hoặc arena (nhiều bản nháp, chọn bản gốc rồi ghép). |
-| `eval-regression` | Golden set, K seed mỗi case, 2 đến 3 giám khảo, so baseline theo ngưỡng đặt trước; PASS, FAIL hoặc INCONCLUSIVE. |
-| `physical-ai-test-plan` | Test plan sáu lớp cho dự án physical AI, từ dữ liệu tới robot, mỗi check có ngưỡng đạt. |
 
 **Kỷ luật**: model-invoked, agent và skill khác tự nạp được.
 
@@ -105,7 +106,7 @@ Mười skill model-invoked thì agent tự dùng khi cần; bạn cũng gọi t
 | `code-review` | Hai trục Standards và Spec trong hai subagent; thêm trục Risk cho cửa một chiều. |
 | `write-skill` | Viết và cắt tỉa skill, AGENTS.md, CLAUDE.md. |
 | `teach` | Giải thích code, khái niệm, thuật ngữ bằng lời thường: how từ code, why từ commit và PR; viết lại khi bạn chưa hiểu. |
-| `research` | Tra nguồn gốc (docs, model card, paper), lưu một tệp có trích dẫn. |
+| `research` | Đọc tài liệu gốc và lưu kết quả có trích dẫn, kèm phiên bản hoặc ngày kiểm tra. |
 | `explain-term` | Thuật ngữ của domain lạ theo bốn phần: nghĩa, so sánh phần mềm, chỗ trong repo, nên test gì. |
 
 Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, khi nào dùng, câu hỏi thường gặp, và dấu hiệu nó đang chạy đúng.
@@ -121,7 +122,7 @@ Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, kh
 | 4. Đòi bằng chứng | `prove`, mục Answers trong AGENTS.md |
 | 5. Người viết không tự chấm | `code-review`, `prove` chạy trong subagent mới |
 | 6. Lỗi lặp lại thành cấu trúc | `retro`, bảng luật trong AGENTS.md |
-| 7. Mặc định chỉ chạy khi gọi | 14 trên 24 skill; hai cờ của Claude Code và Codex khớp nhau, do `scripts/check.py` và `scripts/harness-check.mjs` kiểm |
+| 7. Mặc định chỉ chạy khi gọi | 12 trên 22 skill; hai cờ của Claude Code và Codex khớp nhau, do `scripts/check.py` và `scripts/harness-check.mjs` kiểm |
 | 8. Một lối vào và vài flow nhỏ | `start` với bốn flow |
 | 9. SKILL.md điều phối, chi tiết sau con trỏ | `references/`, `flows/`, brief và khuôn trả về cố định cho subagent |
 | 10. Đưa việc dài lên tracker | `spec`, `tickets`, tracker chọn trong `setup` |
@@ -139,6 +140,7 @@ Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, kh
 | `CODING_STANDARDS.md` | `setup` | Luật cần phán đoán, do reviewer áp dụng. |
 | `docs/agents/tracker.md`, `review.md` | `setup` | Cách dùng tracker; model nào được review và được xem gì. |
 | `docs/agents/failures.md` | `retro` | Danh sách theo dõi lỗi, chỉ ghi thêm. |
+| `GLOSSARY-MAP.md` | `setup` | Bản đồ thuật ngữ và quyết định theo ngữ cảnh, chỉ tạo khi đã thống nhất dùng nhiều bộ từ vựng. |
 | `GLOSSARY.md`, `docs/adr/` | `glossary` | Ngôn ngữ chung và quyết định khó đảo ngược, tạo khi cần. |
 | `.agents/skills/verify-<app>/` | `create-verify` | Skill lái app và feature map; bản con trỏ ở `.claude/skills/` cho Claude Code. |
 | `.agents/skills/formal-<area>/` | `formal-verify` | Kiểm tra hình thức và sync commit. |
@@ -147,7 +149,7 @@ Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, kh
 
 ## Ngữ cảnh luôn bật
 
-Bảy dòng model-invoked của bản 0.5.5 trong `claude plugin details` cộng lại khoảng 600 token, trong đó `trade-offs` khoảng 130; ba dòng thêm ở 0.6.0 (`teach`, `research`, `explain-term`) khoảng 260 token nữa, ước lượng theo số ký tự. Con số tổng mà lệnh đó in ra còn cộng cả mô tả của các skill chỉ-người-gọi, vốn không vào ngữ cảnh trên Claude Code. AGENTS.md mẫu thêm khoảng 300 token (ước lượng theo số ký tự). Thân skill chỉ nạp khi dùng; tệp trong `references/` và `flows/` chỉ được đọc khi skill trỏ tới.
+Trên Pi và Codex đã kiểm, model thấy 10 mô tả ngay từ đầu. 12 lệnh còn lại chỉ nạp khi được gọi. Thân skill và tài liệu trong `references/`, `flows/` được đọc khi cần. Chi phí ngữ cảnh phụ thuộc vào agent và cách cài đặt.
 
 ## Cố ý không có
 
@@ -160,6 +162,8 @@ Bảy dòng model-invoked của bản 0.5.5 trong `claude plugin details` cộng
 Lý do của từng lựa chọn: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Đã kiểm
+
+Bản 0.6.2, ngày 13/12/2026. `scripts/check.py` qua. Pi 1.7.0 và Codex 0.177.4 nạp đủ 22 skill, mỗi bên đưa đúng 10 mô tả vào prompt. Claude Code 2.1.331 nhận 22 skill và chấp nhận plugin, có cảnh báo thiếu biểu tượng cho danh mục. Chưa có kết quả đánh giá mù hành vi bản này với model.
 
 Bản 0.6.1, ngày 2/12/2026: các check như bản 0.6.0 qua lại sau khi đổi tên skill.
 

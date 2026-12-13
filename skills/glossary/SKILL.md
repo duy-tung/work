@@ -12,7 +12,7 @@ Build and sharpen the project's shared language while you design, and write it d
 
 Most repos have one context: `GLOSSARY.md` and `docs/adr/` at the root. If `GLOSSARY-MAP.md` exists at the root, the repo has several contexts and the map points to each one's `GLOSSARY.md` and `docs/adr/`. Work in the context the topic belongs to, and ask when that is unclear.
 
-Create files lazily: GLOSSARY.md when the first term settles, `docs/adr/` when the first ADR is needed. In a repo that has neither, ask the user once before creating them.
+Create files lazily: GLOSSARY.md when the first term settles, `docs/adr/` when the first ADR is needed. In a repo that has neither, ask the user once before creating them. When creating a mapped file or folder, update its pending entry in the map.
 
 ## While you talk
 

@@ -1,6 +1,8 @@
 # Prompt mẫu cho từng skill
 
-Mỗi skill có một thư mục: `prompts.md` là những câu người dùng gõ thật, `criteria.md` là tiêu chí chỉ giám khảo đọc. Chạy lại cùng bộ prompt trước và sau mỗi lần sửa skill, theo cách mù trong `skills/write-skill/references/blind-eval.md`: mỗi lần chạy một thư mục tên giống dự án thật, không lộ chữ nào cho thấy đang bị đo, một giám khảo chấm hai bản dưới nhãn A và B, và chấm từ transcript chứ không từ lời tự khai.
+Mỗi thư mục chứa câu người dùng gõ trong `prompts.md` và tiêu chí riêng cho giám khảo trong `criteria.md`. Trước khi thử, chốt ngưỡng đạt, trường hợp loại và số lần chạy. Dùng cùng đề bài, phiên bản dự án và cấu hình model cho hai bản. Để thư mục này ngoài môi trường của ứng viên.
+
+Theo [quy trình đánh giá mù](../skills/write-skill/references/blind-eval.md), kiểm kết quả bằng lệnh trước. Với phần cần phán đoán, giấu tên hai bản và chấm theo cả hai thứ tự A/B và B/A. Nếu thứ tự làm đổi người thắng thì tính hoà. Kiểm xem câu dài hơn có được ưu ái không. Chạy lặp khi kết quả dao động và báo `INCONCLUSIVE` nếu chưa phân biệt được hai bản.
 
 Với skill chỉ-người-gọi, prompt được gõ sau lệnh của skill (cú pháp theo harness: xem README).
 

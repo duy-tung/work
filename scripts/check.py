@@ -26,7 +26,6 @@ SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 SHARED_COPIES = {
     "tracker-local.md": SKILLS / "setup" / "templates" / "tracker-local.md",
     "safe-break.md": SKILLS / "prove" / "references" / "safe-break.md",
-    "test-angles.md": SKILLS / "explain-term" / "references" / "test-angles.md",
 }
 LICENSE_HOLDERS = ("Pham Duy Tung", "Matt Pocock", "Lauren Tan")
 
@@ -340,16 +339,24 @@ market = load_json(ROOT / ".claude-plugin" / "marketplace.json")
 package = load_json(ROOT / "package.json")
 
 listed = {p.removeprefix("./skills/").rstrip("/") for p in plugin.get("skills", [])}
+if len(listed) != len(plugin.get("skills", [])):
+    fail(ROOT / ".claude-plugin/plugin.json", "duplicate entries in the skills array")
 for missing in sorted(set(skills) - listed):
     fail(ROOT / ".claude-plugin/plugin.json", f"skills array is missing ./skills/{missing}")
 for extra in sorted(listed - set(skills)):
     fail(ROOT / ".claude-plugin/plugin.json", f"skills array lists ./skills/{extra}, which does not exist")
 
 version = package.get("version")
+if not isinstance(version, str) or not version.strip():
+    fail(ROOT / "package.json", "version must be a non-empty string")
 if plugin.get("version") != version:
     fail(ROOT / ".claude-plugin/plugin.json", f"version {plugin.get('version')} differs from package.json {version}")
-if plugin.get("name") not in [p.get("name") for p in market.get("plugins", [])]:
-    fail(ROOT / ".claude-plugin/marketplace.json", f"no plugin entry named {plugin.get('name')}")
+entries = [p for p in market.get("plugins", []) if p.get("name") == plugin.get("name")]
+if len(entries) != 1:
+    fail(ROOT / ".claude-plugin/marketplace.json", f"expected exactly one entry named {plugin.get('name')}")
+elif entries[0].get("version") != version:
+    fail(ROOT / ".claude-plugin/marketplace.json", f"version {entries[0].get('version')} differs from package.json {version}")
+
 if "./skills" not in package.get("pi", {}).get("skills", []):
     fail(ROOT / "package.json", "pi.skills must include ./skills")
 
@@ -371,6 +378,18 @@ for extra in sorted(pages - set(skills)):
 for page in sorted(docs.glob("*.md")):
     if not page.read_text(encoding="utf-8").startswith("# "):
         fail(page, "start the page with an H1 title")
+
+# Eval inputs and grading criteria ship with the skills but stay out of their prompts.
+prompts = ROOT / "eval-prompts"
+for name in sorted(skills):
+    for leaf in ("prompts.md", "criteria.md"):
+        path = prompts / name / leaf
+        if not path.is_file() or not path.read_text(encoding="utf-8").strip():
+            fail(path, "every skill needs sample prompts and grading criteria")
+if prompts.is_dir():
+    for folder in sorted(prompts.iterdir()):
+        if folder.is_dir() and not folder.name.startswith(".") and folder.name not in skills:
+            fail(folder, "eval prompts for a skill that does not exist")
 
 readme = ROOT / "README.md"
 if readme.is_file():

@@ -14,10 +14,10 @@ start xét tình huống trước, loại việc sau:
 
 | Tình huống | start làm gì |
 |---|---|
-| Tiếp tục việc cũ | Đọc tệp bàn giao, ticket hoặc branch bạn chỉ, rồi chọn lại. |
+| Tiếp tục việc cũ | Đọc bàn giao và đối chiếu với trạng thái hiện tại của nhánh, commit, PR và ticket trước khi chọn flow. |
 | Bạn sắp đi vắng | Bảo bạn chạy `away`. |
 | Việc lớn hơn một phiên | Chạy grill, rồi bảo bạn chạy `spec` và `tickets`. |
-| Một ticket trên tracker | Lấy và nhận ticket, làm theo flow hợp, cuối cùng ghi lên ticket mã commit, kết luận và đường dẫn bằng chứng (không đăng chính bằng chứng). Ticket markdown cục bộ thành `done` ngay. Issue trên GitHub hay GitLab đóng khi commit lên nhánh mặc định: start hỏi bạn có push và mở pull request kèm `Closes #<n>` không. Trong phiên, ticket đã xong được tính là xong khi tính frontier. |
+| Một ticket trên tracker | Đọc ticket và spec cha nếu có trước khi nhận việc. Khi có mâu thuẫn, làm rõ trước khi sửa. Chọn flow phù hợp và cuối cùng ghi lên ticket mã commit, kết luận và đường dẫn bằng chứng (không đăng chính bằng chứng). Ticket markdown cục bộ thành `done` ngay. Issue trên GitHub hay GitLab đóng khi commit lên nhánh mặc định: start hỏi bạn có push và mở pull request kèm `Closes #<n>` không. Trong phiên, ticket đã xong được tính là xong khi tính frontier. |
 
 Rồi tới bốn flow:
 

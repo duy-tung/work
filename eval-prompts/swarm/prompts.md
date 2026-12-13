@@ -2,6 +2,6 @@
 
 Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, ví dụ `/work:swarm <prompt>` trên Claude Code.
 
-1. arena: viết test plan cho service VLM, 3 bản
-2. coverage: chạy golden set trên 4 dataset, mỗi dataset một worker
-3. race: tìm input làm service OOM nhanh nhất
+1. arena: viết ba bản kế hoạch kiểm thử cho luồng nhập CSV.
+2. coverage: kiểm tra bốn định dạng xuất báo cáo, mỗi định dạng giao một người.
+3. race: tìm ví dụ nhỏ nhất làm bộ đọc ngày trả kết quả sai.

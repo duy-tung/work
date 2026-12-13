@@ -20,16 +20,22 @@ Check the rows in order and take the first that fits; say which in one line. In 
 
 | The task | Do |
 |---|---|
-| Resuming earlier work | Read the handoff document, ticket or branch the user points to (handoffs live in `.work/<slug>/handoff.md`), then check the rows below again. |
+| Resuming earlier work | Read the handoff document, ticket or branch the user points to (handoffs live in `.work/<slug>/handoff.md`), then recheck the live branch, HEAD, working tree and relevant PRs and tickets. Report changes since the snapshot and flag anything unverifiable before relying on it. Check the rows below again. |
 | The user is leaving the work to run alone | Tell the user to run `away`. |
 | Work too big for one session | Load the `grill` skill, then tell the user to run `spec` and then `tickets`. |
-| A ticket from the tracker | Fetch and claim it the way `docs/agents/tracker.md` says. Without that file, use the local layout in [references/tracker-local.md](references/tracker-local.md) if the ticket lives under `.scratch/`, otherwise ask the user where it lives. Then take the row below that fits, with the ticket as the agreed scope. |
+| A ticket from the tracker | Read the ticket and its parent spec as described below before claiming it. Choose the flow that fits the ticket. |
 | A read-only question: how does X work, why is Y like this, are we sure, X or Y? | [flows/investigation.md](flows/investigation.md) |
 | Something is broken, failing or slow | [flows/bug-fix.md](flows/bug-fix.md) |
 | One obvious edit that raises no design question | [flows/small-change.md](flows/small-change.md) |
 | New or changed behaviour | [flows/feature.md](flows/feature.md) |
 
 If no row fits, say so and ask.
+
+## When starting a ticket
+
+Resolve the ticket through `docs/agents/tracker.md` or the [local tracker](references/tracker-local.md) for `.scratch/`. State its title. Ask if the reference is ambiguous. Follow the tracker's parent link, a `Part of` reference or the local feature's `spec.md`. Read the parent spec for decisions, test seams and acceptance checks. Keep the work within the ticket.
+
+A standalone ticket can proceed on its own. If a linked spec is inaccessible or conflicts with the ticket, resolve the gap before claiming or changing anything. Claim through the tracker once the scope is clear.
 
 ## Running a flow
 
