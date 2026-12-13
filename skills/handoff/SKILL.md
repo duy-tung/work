@@ -14,6 +14,8 @@ A handoff turns this session into a file that travels. Use it when the work move
 
 Write `.work/<slug>/handoff.md`, where `<slug>` is a short kebab-case name for the work, such as the branch or ticket. Before the first write there, run `git check-ignore -q .work/`; if it fails, add `.work/` to the file `git rev-parse --git-path info/exclude` names. When the next reader is on another machine or is another person, ask the user where the document should go instead: a ticket comment, a shared doc.
 
+Start the document with the current date, time and UTC offset in ISO 8601. Add a warning that this is a snapshot. Tell the next reader to check the live branch, HEAD, working tree, pull requests and tickets before acting. Record the observed commit and any uncommitted work. Mark unavailable state as unknown.
+
 - **Goal**: what the work is for, and done means if it was agreed.
 - **State**: what is done and what is in flight, each with a pointer: branch, commits, ticket, spec, file.
 - **Decisions**: what was decided and why, including approaches tried and rejected, so the next session does not retry them.
@@ -23,4 +25,4 @@ Write `.work/<slug>/handoff.md`, where `<slug>` is a short kebab-case name for t
 
 Point at specs, tickets, ADRs, commits and diffs by path or link instead of copying them. Replace secrets, tokens and personal data with `<redacted>`. If the user said what the next session is for, shape the document around that.
 
-Reply with the document's location and a one-line prompt that starts the next session from it.
+Reply with the document's location and a one-line prompt to read it and recheck live state before resuming.

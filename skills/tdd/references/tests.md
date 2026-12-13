@@ -56,3 +56,7 @@ Mock only what you do not control: external APIs, time, randomness, and sometime
 
 - **Pass dependencies in.** `processPayment(order, paymentClient)` is easy to test; a function that builds its own client from environment variables is not.
 - **One function per external operation.** `api.getUser(id)` and `api.createOrder(data)` each return one shape; a generic `api.fetch(endpoint, options)` forces conditional logic into every mock.
+
+## Mock drift
+
+A shipping API documents an empty result as HTTP 200 with `{"items":[]}`. A mock returning HTTP 404 for that case exercises a different branch. Take the fixture from the documented version or a sanitized response, include the status and body, and confirm the client shows an empty list. Exercise the error branch separately with a documented error. Refresh the fixture when the contract changes.

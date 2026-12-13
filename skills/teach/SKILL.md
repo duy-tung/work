@@ -17,7 +17,7 @@ Read from the conversation why they ask (about to change it, reviewing it, debug
 - **How**: read the code and runtime flow until you could start working in it. For a whole subsystem, give a subagent started with a fresh context window the question and this brief: "Explore read-only and write an explanation that lets a senior engineer new to this area start working in it confidently." Present its output with light edits.
 - **Why**: answer from the record, not the code: the commits, pull requests, issues, ADRs and docs that introduced the thing and each later change. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer. Keep those hedges when you reword; they are findings.
 
-A small change may need only one direction. When the topic is outside the repo (a model, a paper, a library), load the `research` skill instead of answering from memory.
+A small change may need only one direction. When the topic is outside the repo (a protocol, a paper, a library), load the `research` skill instead of answering from memory.
 
 ## 3. Explain
 
@@ -25,7 +25,7 @@ A small change may need only one direction. When the topic is outside the repo (
 - Map each new idea onto one the person already knows, and say where the analogy breaks.
 - Give the smallest complete answer first, a sentence or two, then stop and let them pull for more.
 - Show when that lands faster: open the code, run it, or draw. For three or more moving parts, draw a short series where each diagram adds one part, not one diagram with everything.
-- Use the words in GLOSSARY.md. Give each concept one name and keep it.
+- Use the terms from the relevant GLOSSARY.md, following GLOSSARY-MAP.md when present. Give each concept one name and keep it.
 
 ## 4. When it did not land
 

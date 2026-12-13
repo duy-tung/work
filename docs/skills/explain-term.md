@@ -2,7 +2,7 @@
 
 ## Nó làm gì
 
-Giải thích một thuật ngữ của domain lạ (machine learning, robotics, model sinh, metric đánh giá) cho người gốc SWE hay SDET, luôn theo bốn phần: nghĩa một câu, phép so sánh với phần mềm và chỗ nó sai, chỗ thuật ngữ xuất hiện trong repo, và nên test gì. Nó tra repo trước, và đọc nguồn gốc qua `research` khi câu hỏi phụ thuộc phiên bản hay con số. Skill không chứa kiến thức về sản phẩm hay hãng cụ thể nào.
+Giải thích nghĩa của một thuật ngữ trong dự án, so sánh với khái niệm quen thuộc, chỉ nơi nó xuất hiện trong repo và gợi ý cách kiểm tra. Agent tra từ điển của đúng ngữ cảnh trước. Nếu câu trả lời phụ thuộc phiên bản, agent dùng `research` để kiểm nguồn gốc.
 
 ## Khi nào dùng
 
@@ -10,7 +10,7 @@ Agent tự dùng khi một thuật ngữ như vậy xuất hiện mà chưa đư
 
 ## Câu hỏi thường gặp
 
-**Muốn nó biết model hay công cụ dự án đang dùng?**
+**Làm sao để agent hiểu đúng cách nhóm dùng một từ?**
 Để ghi chú trong repo của dự án (GLOSSARY.md, `docs/research/`). Skill tra repo trước khi trả lời.
 
 **Có tự ghi glossary không?**
@@ -19,9 +19,9 @@ Chỉ khi bạn nói đã hiểu hoặc bảo lưu.
 ## Thấy nó chạy khi
 
 - Câu trả lời có đủ bốn phần, phần cuối là các check đo được.
-- Nó nói rõ phiên bản hay đời model khi liên quan.
+- Nó nói rõ phiên bản khi cần.
 - Có đường dẫn tệp trong repo, hoặc nói là không tìm thấy.
 
 ## Nằm ở đâu
 
-Dùng `research` và `glossary`. Góc test chung với `physical-ai-test-plan` (`test-angles.md` là bản sao, `scripts/check.py` giữ chúng giống nhau).
+Dùng `research` để kiểm chứng và `glossary` để ghi lại thuật ngữ.

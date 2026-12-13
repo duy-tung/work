@@ -6,7 +6,7 @@ Giải thích một hệ thống con, một thay đổi, một khái niệm hay 
 
 ## Khi nào dùng
 
-Agent tự dùng khi bạn hỏi "X chạy thế nào", "tại sao Y làm vậy", "giải thích cho tôi", hoặc khi bạn nói câu trả lời vừa rồi khó hiểu hay nhiều jargon. Khác `research`: teach giải thích thứ có trong repo; câu hỏi về thứ bên ngoài (model, paper, thư viện) thì nó nạp `research`.
+Agent tự dùng khi bạn hỏi "X chạy thế nào", "tại sao Y làm vậy", "giải thích cho tôi", hoặc khi bạn nói câu trả lời vừa rồi khó hiểu hay nhiều jargon. Khác `research`: teach giải thích thứ có trong repo; câu hỏi về thứ bên ngoài (giao thức, bài báo, thư viện) thì nó nạp `research`.
 
 ## Câu hỏi thường gặp
 

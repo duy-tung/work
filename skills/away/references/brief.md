@@ -7,7 +7,7 @@ GOAL: <the unit's outcome, in one sentence>
 WORKTREE: <absolute path of the worktree to work in; touch nothing outside it except the EVIDENCE folder>
 SCOPE: <the files or areas it may change>
 CONTEXT: <pointers only: ticket link, spec path, earlier commits, notes>
-ACCEPTANCE: <the criteria that fail today and must pass>
+ACCEPTANCE: <the criteria that fail today and must pass, including the agreed test seams from the parent spec if present>
 CHOICES: <the technical choices already picked for this unit>. Any other choice: when it is a two-way door, take your recommendation and report it; when it is a one-way door, stop with status blocked and report the options.
 VERIFY: <the command or verify-skill drive that proves it>
 EVIDENCE: <absolute path to .work/<slug>/evidence/<unit>/ in the main checkout>

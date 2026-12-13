@@ -4,6 +4,8 @@
 
 Nén phiên hiện tại thành một tệp bàn giao: mục tiêu, trạng thái kèm con trỏ (branch, commit, ticket), quyết định và lý do (cả những cách đã thử và bỏ), câu hỏi còn mở, bước tiếp theo, và skill nên dùng. Tệp nằm ở `.work/<slug>/handoff.md`, thư mục đã được gitignore, và trỏ tới spec, ticket, commit thay vì chép lại. Khi người đọc tiếp theo ở máy khác hay là người khác, handoff hỏi bạn nên đặt tệp ở đâu: một bình luận trên ticket, một tài liệu chung.
 
+Đầu tệp ghi ngày giờ và múi giờ. Khi đọc lại, dùng `git status` và `git rev-parse HEAD`, kiểm tra trạng thái PR và ticket liên quan rồi đối chiếu với bản bàn giao. Nêu rõ điều gì đã thay đổi hoặc chưa thể kiểm tra.
+
 ## Khi nào dùng
 
 Bạn tự gọi, ở ranh giới pha, khi việc phải đi xa: sang harness khác, sang thư mục hay repo khác, sang người khác, hoặc khi tách một việc phụ mà không muốn làm lệch việc chính.

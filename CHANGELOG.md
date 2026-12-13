@@ -1,6 +1,20 @@
 # Changelog
 
-Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. Phiên bản giống nhau trong `package.json` và `.claude-plugin/plugin.json`; `scripts/check.py` kiểm điều này.
+Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. Từ 0.6.2, `scripts/check.py` đối chiếu phiên bản trong `package.json` với cả hai tệp ở `.claude-plugin/`.
+
+## 0.6.2
+
+13/12/2026. Bộ dùng chung có 22 skill, gồm 12 lệnh gọi tay và 10 skill agent có thể tự nạp.
+
+- Giữ 16 skill lõi cùng `teach`, `research`, `explain-term`, `reframe`, `interrogate` và `swarm`. Ví dụ và prompt mẫu dùng các tình huống phần mềm thường gặp.
+- Bỏ `physical-ai-test-plan` và `eval-regression` khỏi bộ dùng chung. Hai lệnh này không có lệnh thay thế trực tiếp. Nếu còn cần, xem [mã nguồn 0.6.1](https://github.com/duy-tung/work/tree/2ac50d9499d1026d40d7554df3263cf7f4a1f2d3/skills) và giữ riêng trong dự án liên quan.
+- `tdd` đối chiếu hành vi của mock với nguồn độc lập để tránh test xanh nhờ dữ liệu không thể xảy ra.
+- `handoff` ghi ngày giờ và múi giờ. Khi tiếp tục, `start` kiểm lại nhánh, commit, PR và ticket.
+- `start` và `away` đọc spec cha của ticket trước khi nhận việc để giữ đúng quyết định và phạm vi kiểm thử.
+- `grill` xác minh dữ kiện trước khi chốt. `setup` đề xuất `GLOSSARY-MAP.md` khi các phần của dự án dùng cùng từ theo nghĩa khác nhau.
+- `write-skill` và `retro` ưu tiên quy tắc có thể kiểm tự động. Khi đánh giá mù, thêm ca đối chứng, chạy lặp và đảo thứ tự A/B để phát hiện thiên lệch.
+- `interrogate` kiểm lại trên cùng đầu vào và ghi riêng phần chưa thể tái hiện. `swarm` thu kết quả hoặc dừng tác vụ còn chạy trước khi trả lời.
+- Đồng bộ phiên bản trong `package.json`, `plugin.json` và `marketplace.json`. CI kiểm cả ba, danh sách skill trùng và bộ prompt thiếu tiêu chí.
 
 ## 0.6.1
 

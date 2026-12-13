@@ -2,11 +2,11 @@
 
 ## Nó làm gì
 
-Tra một câu hỏi từ nguồn gốc (docs chính thức, model card, paper, mã nguồn, spec) và lưu kết quả có trích dẫn thành một tệp Markdown trong repo. Ràng buộc chính: không trả lời từ trí nhớ; mỗi khẳng định phải có link đã được mở và nói đúng điều đó, và chỗ các nguồn mâu thuẫn được ghi riêng.
+Tra một câu hỏi từ nguồn gốc (tài liệu chính thức, tiêu chuẩn, bài báo, mã nguồn, đặc tả) và lưu kết quả có trích dẫn thành một tệp Markdown trong repo. Ràng buộc chính: không trả lời từ trí nhớ; mỗi khẳng định phải có link đã được mở và nói đúng điều đó, và chỗ các nguồn mâu thuẫn được ghi riêng.
 
 ## Khi nào dùng
 
-Agent tự dùng khi cần sự thật về thứ ngoài repo: phiên bản model, tham số API, kết quả benchmark. `teach`, `explain-term` và `physical-ai-test-plan` nạp nó. Có subagent thì việc đọc chạy nền.
+Agent tự dùng khi bạn cần kiểm tra thông tin bên ngoài repo, chẳng hạn tham số API, thay đổi giữa hai phiên bản thư viện hoặc định nghĩa trong tiêu chuẩn. Agent đối chiếu phiên bản trước khi dùng lại ghi chú cũ.
 
 ## Câu hỏi thường gặp
 
@@ -14,7 +14,7 @@ Agent tự dùng khi cần sự thật về thứ ngoài repo: phiên bản mode
 Chỗ repo đã để ghi chú; chưa có thì `docs/research/<ngày>-<slug>.md`.
 
 **Sao phải ghi phiên bản hay ngày?**
-Model và docs đổi nhanh. Một con số không có ngày thì không biết còn đúng không.
+Thư viện và tài liệu có thể thay đổi. Một con số không có ngày thì không biết còn đúng không.
 
 ## Thấy nó chạy khi
 
@@ -24,4 +24,4 @@ Model và docs đổi nhanh. Một con số không có ngày thì không biết 
 
 ## Nằm ở đâu
 
-Đứng dưới `teach`, `explain-term` và `physical-ai-test-plan`.
+Cả `teach` và `explain-term` đều có thể dùng `research` khi cần đối chiếu tài liệu bên ngoài.

@@ -18,7 +18,7 @@ First find open tickets whose posted commits are already on the default branch (
 
 ## Split a spec
 
-1. Read the spec in full, with its comments. Explore the code enough to use GLOSSARY.md's words and respect the ADRs. Look for a prefactor that would make the rest easy, and make it the first ticket.
+1. Read the spec in full, with its comments. Follow GLOSSARY-MAP.md when present. Explore the code enough to use the relevant glossary and respect the ADRs. Look for a prefactor that would make the rest easy, and make it the first ticket.
 2. Draft **tracer-bullet** tickets. Each one cuts a narrow but complete path through every layer it needs (data, logic, interface, tests), is demoable or verifiable on its own, and fits one fresh session. Give each its **blocking edges**: the tickets that must be done before it can start.
 3. Give each ticket acceptance criteria that fail on today's code, and one `Verify:` line naming the check that proves it: a test command, a drive through the verify skill, or both.
 4. A **wide change** (one mechanical edit across many call sites, such as a rename) is the exception to vertical slices. Sequence it as expand, migrate, contract: add the new form beside the old, migrate callers in batches, each batch its own ticket, then delete the old form in a final ticket blocked by every batch.

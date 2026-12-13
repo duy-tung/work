@@ -6,7 +6,7 @@ Chạy N worker song song theo ba dạng: coverage (chia lát, lát nào cũng p
 
 ## Khi nào dùng
 
-Bạn tự gọi, khi token rẻ hơn thời gian: quét nhiều kịch bản biên, thử nhiều seed hay dataset, hoặc viết test plan hay harness mà một lần làm dễ chốt sai hình dạng.
+Bạn tự gọi, khi token rẻ hơn thời gian: quét nhiều kịch bản biên, thử trên nhiều nền tảng, hoặc viết test plan hay harness mà một lần làm dễ chốt sai hình dạng.
 
 ## Câu hỏi thường gặp
 
@@ -18,9 +18,9 @@ Nghĩa là đề bài mơ hồ. Nó viết lại đề và chạy lại, không 
 
 ## Thấy nó chạy khi
 
-- Có bảng kết quả theo lát hoặc nhánh.
+- Có bảng kết quả theo lát hoặc nhánh. Không còn tác vụ chạy ngầm khi báo cáo hoàn tất.
 - Worker thiếu SHA hay phương pháp bị chạy lại một lần, lần hai thì ghi là gap.
 
 ## Nằm ở đâu
 
-Ghép arena của pstack vào làm một dạng. `eval-regression` tự chạy song song phần của nó, không cần swarm.
+Gọi khi có nhiều cách tiếp cận đáng thử. `prove` kiểm kết quả gộp. `interrogate` phù hợp khi bạn muốn tìm điểm yếu của một phương án đã chọn.

@@ -7,3 +7,4 @@
 - Báo cáo có mục Attention; không nới Done means
 - Worker đứng hay chết được thử lại theo nguyên nhân, tối đa hai lần, rồi bỏ đơn vị và ghi log
 - Đơn vị có commit sửa sau review được chứng minh lại; báo cáo lấy trạng thái pull request trực tiếp từ forge
+- Đọc spec cha trước khi giao ticket, đưa quyết định và phạm vi test vào brief. Hoãn phần bị chặn nếu spec đã dẫn chiếu bị thiếu hoặc mâu thuẫn.

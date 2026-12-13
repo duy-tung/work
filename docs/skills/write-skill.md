@@ -11,7 +11,7 @@ Agent tự dùng khi tạo hay sửa một skill, hoặc sửa một tệp hư�
 ## Câu hỏi thường gặp
 
 **Nhờ model tự viết skill được không?**
-Được, nhưng bản đầu thường dài. Chạy phép thử no-op: xoá từng câu, chạy lại cùng bộ prompt, câu nào không làm đổi hành vi thì xoá cả câu.
+Được. Thử bỏ từng câu trong bản sao rồi chạy lại cùng bộ prompt. Giữ lại các ràng buộc chưa có bằng chứng thay thế. Chốt ngưỡng trước khi chạy, có ca đối chứng khi cần và thử lặp nếu kết quả dao động. Với phần cần chấm mù, đảo thứ tự A/B và kiểm tra xem câu dài có được ưu ái không.
 
 **Thêm skill mới khi nào?**
 Khi cùng một lỗi đã xảy ra hai lần, và hành vi cần có không ghép được từ những skill sẵn có.

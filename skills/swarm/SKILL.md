@@ -16,15 +16,15 @@ Spend tokens for coverage or for a better shape. Copy the four phases into your 
 
 1. State the done predicate and what the swarm returns: a report or one artifact.
 2. Pick the shape and say it:
-   - **coverage**: split the work into slices (files, scenarios, seeds, datasets); every slice needs a result.
+   - **coverage**: split the work into slices (files, scenarios, platforms, modules); every slice needs a result.
    - **race**: N workers on the same brief; declare the rule first: `first pass`, `rank all` or `best-of`.
    - **arena**: N workers draft the same artifact (a test plan, a harness, a design); you pick a base and graft the best of the rest. Write a rubric of 3 to 6 gradeable criteria before spawning; workers see only the task.
 3. Pick N (default 3 for arena and race, one per slice for coverage) and the models. Mixing model families gives more different answers; `docs/agents/review.md` names what is available.
-4. Give each worker its own writable output: a worktree or `.work/<slug>/swarm/<n>/`. When workers measure commits, each brief names the exact SHAs and the method (sample count, what one sample is, order).
+4. Give each worker its own writable output in an isolated worktree or `.work/<slug>/swarm/<n>/`. Before using `.work/`, check that Git ignores it and, if needed, add `.work/` to the file returned by `git rev-parse --git-path info/exclude`. When workers measure commits, each brief names the exact SHAs and the method (sample count, what one sample is, order).
 
 ## 2. Fan out
 
-Start all N in one message, each a subagent with a fresh context window, in the background. Every brief stands alone: goal, scope, its slice or arm, how to verify, and what to report. Reports use `PASS`, `ISSUES` or `BLOCKED` with evidence; a worker that can prove a defect lists every one it can prove. If a worker drops out, continue with N-1 and say so.
+Start all N in one message, each a subagent with a fresh context window, in the background. Every brief stands alone: goal, scope, its slice or arm, how to verify, and what to report. Reports use `PASS`, `ISSUES` or `BLOCKED` with evidence; a worker that can prove a defect lists every one it can prove. Collect each result or record why it is missing. If a worker drops out, continue with the others and report the gap. Finish or cancel outstanding workers before returning.
 
 ## 3. Aggregate
 

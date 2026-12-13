@@ -23,8 +23,8 @@ Improve the agent's environment, not the code, so the next session does not repe
    4. **A line in CODING_STANDARDS.md**, only for a judgement call the reviewer must apply.
    5. **A pointer** in AGENTS.md or a doc to something the agent could not find, or better access to information: logs, read-only access to a service.
    6. **A skill change**, written by the `write-skill` rules.
-6. Also flag lines in AGENTS.md, CLAUDE.md and skills that change nothing the agent does, and tool calls that cost far more than they needed to.
+6. Audit relevant instructions in AGENTS.md, CLAUDE.md and skills. For each redundant line, point to the existing check. For a possible no-op, propose a blind trial with just that line removed, following `write-skill`. Keep unverified guardrails intact. Also flag unnecessarily expensive tool calls.
 7. Present one table, most severe first: the failure, where it shows in the transcript, first time or repeat, the proposed change, and its rung. Then stop. Change nothing until the user picks.
-8. Apply only what the user picks, and append the new watch-list lines, creating the file if needed. A new check must go red on the bad case before it counts: break the code on purpose as [references/safe-break.md](references/safe-break.md) describes and show the check failing. Then fill its rule's enforcement cell in the AGENTS.md table.
+8. Apply only what the user picks, and append the new watch-list lines, creating the file if needed. A new check must go red on the bad case before it counts: break the code on purpose as [references/safe-break.md](references/safe-break.md) describes and show the check failing. Only remove a reminder once the replacement check works or the approved blind trial supports the cut. Then fill its rule's enforcement cell in the AGENTS.md table.
 
 A check that keeps firing on good code is a candidate for deletion, not for an exception.

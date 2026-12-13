@@ -2,7 +2,7 @@
 
 ## Nó làm gì
 
-Chuẩn bị một repo để cả bộ chạy được: viết AGENTS.md gọn, tạo CODING_STANDARDS.md khi repo chưa có tệp chuẩn nào, ghi lại tracker và chính sách review. Nó đọc repo trước rồi mới hỏi, hỏi đúng một vòng ba câu (tracker, những agent nào làm việc trong repo, có dùng model khác họ để review không), câu nào cũng kèm đề xuất. Sau đó nó cho bạn xem bản nháp và không ghi đè chữ nào bạn đã viết.
+Agent đọc repo rồi hỏi trong một vòng về tracker, công cụ bạn dùng và quyền chia sẻ khi review. Nếu phát hiện các phần của dự án dùng thuật ngữ theo những nghĩa khác nhau, agent đề xuất tách từ điển theo ngữ cảnh. Bạn xem và chỉnh bản nháp trước khi ghi. Nội dung sẵn có được giữ lại.
 
 ## Khi nào dùng
 
@@ -17,6 +17,7 @@ Bạn tự gọi; agent không tự chạy nó. Chạy một lần cho mỗi rep
 | `CODING_STANDARDS.md` | Chỉ khi repo chưa có tệp chuẩn nào. Chứa luật cần phán đoán, do reviewer áp dụng; luật mà công cụ kiểm được thì thành check. |
 | `docs/agents/tracker.md` | Cách tạo, đọc, chặn, nhận và đóng việc trên tracker bạn chọn: GitHub, GitLab, markdown cục bộ, hoặc tracker bạn tự mô tả. |
 | `docs/agents/review.md` | Có dùng model khác họ để review không, và model đó được xem gì. Mặc định: không. |
+| `GLOSSARY-MAP.md` | Khi bạn đồng ý tách từ điển, tệp này dẫn đến từng từ điển và thư mục ADR. Đường dẫn dự kiến được đánh dấu cho tới khi có nội dung. |
 | `.gitignore` | Thêm `.work/`, nơi chứa trạng thái chạy và bằng chứng. |
 
 GLOSSARY.md và `docs/adr/` không được tạo sẵn: skill `glossary` tạo chúng khi có thuật ngữ hay quyết định đầu tiên.

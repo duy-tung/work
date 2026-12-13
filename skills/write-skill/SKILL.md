@@ -38,10 +38,12 @@ A user-invoked skill can load model-invoked skills and never another user-invoke
 
 ## Pruning
 
-Hunt **no-ops**: sentences the model already follows by default. Test one by deleting it and rerunning the same prompts; if behaviour does not change, delete the whole sentence. Delete a line as soon as the behaviour it describes changes. A skill should get shorter as it gets better.
+Audit each instruction in scope. Point to the exact code or check that already enforces it. Turn a repeatable rule into a check and prove it catches a bad case before removing the reminder. Preserve judgement, operational and safety constraints until a working replacement covers them.
+
+For the remaining prose, try removing one clause at a time in a copy. Compare behaviour against the original with the blind procedure below. Remove a clause only when the checks still hold and the trials support the cut. Report uncertain cuts as proposals.
 
 ## Checking a change
 
-Judge a skill change by behaviour, not by reading it. Keep a few organic prompts for the skill in `eval-prompts/<skill>/` and rerun them before and after, blind, as [references/blind-eval.md](references/blind-eval.md) describes.
+Check mechanical edits with a parser, link checker or installer. For behaviour changes, use realistic prompts from `eval-prompts/<skill>/` and follow [references/blind-eval.md](references/blind-eval.md). Report checks and behavioural evidence separately.
 
 When the skills ship as a set other people install, also follow [references/release.md](references/release.md).

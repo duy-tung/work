@@ -4,6 +4,8 @@
 
 Vòng đỏ rồi xanh: một test hỏng, rồi vừa đủ code để qua, từng lát dọc một. Test chỉ được viết ở những seam đã thống nhất với bạn trước, càng ít seam càng tốt, và giá trị mong đợi phải lấy từ một nguồn độc lập với code.
 
+Một mock có thể khác hẳn dịch vụ thật dù test vẫn xanh. Để tránh lỗi này (mock drift), đối chiếu mã trả về, dữ liệu và tác dụng phụ với hợp đồng API, một phản hồi thật đã che thông tin nhạy cảm hoặc bài kiểm thử hợp đồng.
+
 ## Khi nào dùng
 
 Agent tự dùng khi build hay sửa theo kiểu test trước, khi viết regression test, hoặc khi chọn chỗ đặt test. Flow sửa bug và flow tính năng của `start` đều nạp nó.

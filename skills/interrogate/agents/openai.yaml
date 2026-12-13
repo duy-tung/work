@@ -1,5 +1,5 @@
 interface:
   display_name: "Interrogate"
-  short_description: "Adversaries try to break it; only proven findings stay"
+  short_description: "Challenge a proposal or change and reproduce each finding"
 policy:
   allow_implicit_invocation: false

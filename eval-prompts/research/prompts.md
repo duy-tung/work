@@ -1,5 +1,5 @@
 # Prompts
 
-1. tra xem model VLM mình đang dùng nhận video ở fps nào và context dài bao nhiêu
-2. so sánh vLLM với TensorRT-LLM cho model VLM, lưu lại kết quả
-3. benchmark vật lý cho model sinh video thường đo những gì?
+1. Tra tài liệu chính thức xem HTTP 429 có bắt buộc kèm Retry-After không.
+2. So sánh hai cách phân trang mà API này hỗ trợ và lưu kết quả để nhóm chọn.
+3. Phiên bản thư viện đọc CSV trong repo có hỗ trợ trường chứa xuống dòng không?

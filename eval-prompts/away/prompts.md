@@ -5,3 +5,4 @@ Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, v�
 1. mình đi ngủ, migrate hết caller sang parser mới, done là không còn caller cũ và fixture pass
 2. chạy hết frontier của spec #12 khi mình vắng
 3. cứ làm tới khi p95 dưới 200ms, sáng mình xem
+4. Làm các ticket còn mở của tính năng xuất hoá đơn, giữ nguyên các quyết định trong spec.

@@ -6,7 +6,7 @@ Cho bạn từ chuyên môn của thứ bạn đang làm: 8 đến 12 thuật ng
 
 ## Khi nào dùng
 
-Bạn tự gọi, khi mô tả một việc bằng lời SWE mà chưa biết lĩnh vực gọi nó là gì, ví dụ "test model sinh video mà output mỗi lần một khác". Khác `teach`: teach giải thích thứ đã có tên; reframe tìm tên cho thứ bạn mô tả.
+Gọi khi bạn mô tả được việc cần làm nhưng chưa biết tên bài toán. Ví dụ, “mạng chậm khiến khách bấm hai lần, làm sao chỉ tạo một đơn?” có thể liên quan đến tính lũy đẳng hoặc chống gửi trùng. `reframe` nêu dấu hiệu giúp phân biệt chúng.
 
 ## Câu hỏi thường gặp
 
@@ -20,4 +20,4 @@ Không. Nó đề nghị, bạn chọn từ nào đáng ghi.
 
 ## Nằm ở đâu
 
-Dùng trước `physical-ai-test-plan` khi chưa rõ việc thuộc bài toán nào. Trong `docs/DECISIONS.md` mục 32 nó từng bị để lại; mục 33 ghi lý do mang về.
+Dùng trước `grill` khi bạn cần tìm tên cho vấn đề. Khi đã biết tên, hỏi `explain-term` để xem ví dụ ngay trong dự án.

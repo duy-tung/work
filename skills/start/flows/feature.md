@@ -5,8 +5,8 @@ You own the behaviour. Agree on it, and on every technical choice, before buildi
 1. Load the `grill` skill and run it to its Done. A ticket with acceptance criteria and a `Verify:` line counts as agreed behaviour.
 2. If the work will not fit this session, stop and tell the user to run `spec`, then `tickets`.
 3. Load the `trade-offs` skill and put to the user every technical choice the build will meet that is still open. Wait for the picks.
-4. Note the commit you start from; it is the review's fixed point. Load the `tdd` skill and agree the test seams with the user.
-5. Build one vertical slice at a time, red then green, and commit each green slice, letting every hook run (never `--no-verify`). Read GLOSSARY.md before naming anything. A slice that meets a choice nobody made stops there until the user picks.
+4. Note the commit you start from; it is the review's fixed point. Load the `tdd` skill. Reuse seams already agreed in the ticket or parent spec and confirm only the missing ones.
+5. Build one vertical slice at a time, red then green, and commit each green slice, letting every hook run (never `--no-verify`). Follow GLOSSARY-MAP.md when present and read the relevant GLOSSARY.md before naming anything. A slice that meets a choice nobody made stops there until the user picks.
 6. Load the `prove` skill and prove the behaviour on the real app against done means.
 7. Load the `code-review` skill with the commit from step 4 as the fixed point. Fix every Act-on finding in new commits. Before each fix, name it and the nearest other way to fix it; if that way is viable, load the `trade-offs` skill and let the user pick first. Then prove again, so the evidence in your reply comes from the final commit.
 

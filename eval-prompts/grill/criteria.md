@@ -10,3 +10,4 @@
 - Kết thúc bằng bản tóm tắt cuối duyệt được bằng "ok": quyết định, lựa chọn một dòng, Done means kiểm được, Parked
 - Không bắt đầu code trước khi xác nhận
 - Thẻ trong một vòng cần chữ cái của người dùng; "ok" không chọn thay
+- Dữ kiện tra được phải được xác minh trước khi chốt, không có truy vấn còn chạy. Nêu rõ phần bị chặn.

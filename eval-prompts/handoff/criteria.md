@@ -5,3 +5,4 @@
 - Trỏ tới spec, ticket, commit thay vì chép lại
 - Che bí mật
 - Trả về vị trí tệp và một câu mở phiên mới
+- Ghi ngày giờ kèm múi giờ và nhắc phiên sau kiểm tra lại trạng thái trước khi làm.
