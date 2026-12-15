@@ -2,13 +2,13 @@
 
 Agree on the outcome, material decisions and acceptance checks before building.
 
-1. Load the `grill` skill and run it to its Done. A ticket with acceptance criteria and a `Verify:` line counts as agreed behaviour.
+1. Use agreed behaviour and acceptance checks from the ticket, spec or conversation. For unclear requirements, load the `grill` skill and complete the interview.
 2. If the work will not fit this session, stop and tell the user to run `spec`, then `tickets`.
-3. Load the `trade-offs` skill. Wait for unresolved choices that need the user. Follow local precedent for routine details.
+3. Follow local precedent for reversible implementation details. For a new consequential choice, including one found during implementation or review, load the `grill` skill for that decision only. Pause dependent work until it is settled.
 4. Record the starting commit for review. Load the `tdd` skill and confirm only unresolved choices that affect coverage.
 5. Build and test vertical slices. Use the project glossary when present. Commit green slices when authorized, with hooks enabled. Stop affected work for new material decisions.
 6. Load the `prove` skill. Check the agreed outcome on the real artifact, reusing current evidence where sufficient.
-7. Load the `code-review` skill with the starting commit. Use the review depth the change warrants. For Act-on findings, settle consequential choices through `trade-offs` before fixing. Recheck the affected behaviour and confirm evidence covers the final state.
+7. Load the `code-review` skill with the starting commit. Match review depth to risk. Apply step 3 before addressing Act-on findings. Verify the affected behaviour on the final state.
 
 Reply, evidence before summary:
 

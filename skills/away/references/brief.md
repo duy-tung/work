@@ -8,7 +8,7 @@ WORKTREE: <absolute path of the worktree to work in; touch nothing outside it ex
 SCOPE: <the files or areas it may change>
 CONTEXT: <pointers only: ticket link, spec path, earlier commits, notes>
 ACCEPTANCE: <the criteria that fail today and must pass, including the agreed test seams from the parent spec if present>
-CHOICES: <the technical choices already picked for this unit>. Any other choice: when it is a two-way door, take your recommendation and report it; when it is a one-way door, stop with status blocked and report the options.
+CHOICES: <the technical choices already picked for this unit>. For a reversible choice within the grant, use a safe default and report how to undo it. Otherwise block that unit and report the options.
 BUDGET: <remaining units or attempts assigned to this worker, or deadline with time zone and current time. Stop and report unfinished work at the limit>
 VERIFY: <the command or verify-skill drive that proves it>
 EVIDENCE: <absolute path to .work/<slug>/evidence/<unit>/ in the main checkout>

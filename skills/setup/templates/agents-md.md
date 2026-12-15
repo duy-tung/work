@@ -7,6 +7,9 @@
 - Tracker, review policy and the failure watch list: docs/agents/.
 - Project skills, including verify-<app> for proving a change works: .agents/skills/, with pointer copies in .claude/skills/ for Claude Code.
 
+## Decisions
+Follow existing decisions and local conventions for reversible details. Before changing public behaviour, security, data, cost or dependencies, resolve any unapproved choice with the user. Pause only affected work.
+
 ## Answers
 - Every claim carries its evidence, or a label in the same sentence: measured, inferred or guess.
 - Verify the outcome on the final state. Reuse matching evidence and redact secrets and personal data before saving or sharing output.

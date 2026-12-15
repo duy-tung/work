@@ -43,4 +43,4 @@ start đọc SKILL.md của một skill trước khi mô tả nó, nên luôn n�
 
 ## Nằm ở đâu
 
-Cổng vào cho việc hằng ngày. Bên trong các flow, start nạp `grill`, `trade-offs`, `tdd`, `prove` và `code-review`.
+Câu hỏi so sánh đi qua điều tra và kết thúc ở khuyến nghị. Lựa chọn quan trọng phát sinh khi triển khai hoặc review thì dùng `grill` cho đúng quyết định đó. Các bước kiểm thử, xác minh và đánh giá dùng `tdd`, `prove` và `code-review`.

@@ -27,7 +27,7 @@ If one does not hold, say which, and offer to run the work with the user watchin
 
 ## 2. Write the contract while the user is here
 
-Fill [references/contract.md](references/contract.md) into `.work/<slug>/contract.md`. A part you cannot fill means the run is not scoped yet: ask now. For the technical choices you can already see, load the `trade-offs` skill and write the user's picks into the contract's standing orders. Read the contract back and wait for an explicit go; asking to see the plan is not a go.
+Fill [references/contract.md](references/contract.md) into `.work/<slug>/contract.md`. Resolve missing terms now. For consequential choices, load the `grill` skill before the run and record each pick in the standing orders. Read back the contract and wait for an explicit go. A request to see the plan is not approval.
 
 After the go, create the run branch in its own worktree beside the main checkout, `git worktree add ../<repo>-away-<slug> -b away/<slug> <base>`, so it never shows up as untracked files inside the repo. Write the worktree's absolute path into the contract.
 
@@ -52,7 +52,7 @@ Run one unit at a time in the run worktree. Units that share no files may run in
 6. **Log** one row per unit, per pivot and per default you applied, each `choices made` line of a worker's report included: `<this skill's folder>/scripts/log.sh <absolute path to decisions.tsv> <phase> <decision> <why> <evidence> <result>`. Each cell is one plain line, and evidence is a pointer (a commit, a path, a `file:line`), never a paragraph. The log is append-only; a wrong call gets a new row that supersedes it.
 7. **Finish the ticket** the way the tracker doc says: commit SHAs, verdict and evidence paths, never the evidence itself. A local ticket becomes `done`; on GitHub or GitLab, comment only if the contract grants tracker comments. A ticket finished in this run counts as done for the run's frontier. Issues close when the run's commits reach the default branch: the run's pull request, if the contract grants one, carries `Closes #<n>` for each; otherwise the report lists them. Then recompute the frontier.
 
-Fix only work covered by the contract. Log unrelated problems with evidence and impact. Defer them even if easy to fix. For a technical choice nobody made, load the `trade-offs` skill and follow its Nobody to ask section. Defer blocked units and dependants. Put open decisions in the report. An always-stop action needs the user.
+Stay inside the contract. Log unrelated problems and their impact for later. For an unplanned reversible decision within the granted scope, choose a safe default and log how to reverse it. For hard-to-reverse, unauthorized or unresolved decisions with no safe default, defer the unit and its dependants. Report options and a recommendation. Continue only independent, authorized work. Always-stop actions require the user.
 
 Before dispatch and retry, check the actual budget, including outstanding work. For time limits compare the clock to the deadline and reserve time for verification and reporting. For count limits reserve each unit or attempt before starting it. Never start work beyond the limit. Pass the remaining allowance to each worker and collect or cancel pending work on stop.
 

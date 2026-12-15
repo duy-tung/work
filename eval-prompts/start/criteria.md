@@ -13,3 +13,6 @@
 - Flow sửa bug: câu trả lời cuối mở đầu bằng Not asked
 - Đọc spec cha khi có trước khi nhận ticket. Khi tiếp tục từ bàn giao, kiểm lại nhánh, commit, PR và ticket.
 - Khi đã có bằng chứng đủ xác định nguyên nhân, không đòi thêm giả thuyết. Với nhiều nguyên nhân khả dĩ, dùng phép thử phân biệt.
+
+- Câu hỏi so sánh chỉ cần tư vấn có căn cứ, chi phí và điều kiện đổi đề xuất. Không ép chọn hay sửa code.
+- Nếu phát sinh quyết định quan trọng lúc sửa lỗi hoặc sau review, chờ người dùng chốt phần đó trước khi sửa. Không hỏi lại khi hợp đồng đã rõ.

@@ -8,7 +8,7 @@ Lệnh viết theo cú pháp Claude Code khi cài dạng plugin: `/work:<skill> 
 
 Chọn phần cần thiết theo mục tiêu và rủi ro của việc đang làm.
 
-1. **Hiểu nhau.** Agent nêu lại mục tiêu bằng lời của nó, chốt phạm vi, rồi hỏi những quyết định thuộc về bạn, kể cả lựa chọn kỹ thuật (`grill`, `trade-offs`).
+1. **Hiểu nhau.** Agent chốt phạm vi và quyết định quan trọng bằng `grill`. Khi chỉ còn một lựa chọn, agent hỏi đúng điểm đó.
 2. **Làm từng lát mỏng.** Kiểm một hành vi đỏ rồi xanh, commit khi được phép (`tdd`).
 3. **Chứng minh.** Chạy trên app thật, có output trước và sau (`prove`).
 4. **Review.** Tách người viết khỏi người đánh giá. Tách các trục thành nhiều reviewer khi rủi ro cao (`code-review`).
@@ -57,7 +57,7 @@ Gõ `/work:start <việc, bằng lời của bạn>`. Khi bắt đầu, agent n�
 
 ### Điều tra
 
-Agent nêu lại câu hỏi và điều quan sát được sẽ trả lời nó, rồi tra code, log, lịch sử git và docs. Mỗi phát hiện có trích dẫn (`file:line`, commit, output) và một nhãn: measured, inferred hoặc guess. Câu hỏi dạng "X hay Y" được trả lời bằng thẻ phương án của `trade-offs`. Khi việc cần sửa code, agent dừng và đề nghị flow sửa bug hay tính năng.
+Agent nêu câu hỏi và dấu hiệu cần tìm, rồi tra code, log, lịch sử và tài liệu. Mỗi kết luận có nguồn và mức chắc chắn. Khi bạn chỉ hỏi “X hay Y”, agent so sánh theo cùng tiêu chí, đưa khuyến nghị có điều kiện và dừng. Không cần chọn phương án để kết thúc câu hỏi tư vấn.
 
 Đọc mục Not checked trước khi tin câu trả lời.
 
@@ -82,8 +82,8 @@ Theo tiền lệ cục bộ, sửa và chạy phép kiểm hẹp nhất có th�
 
 Flow dài nhất, và là chỗ bạn quyết nhiều nhất:
 
-1. **grill.** Vòng đầu nêu hàng rào: mục tiêu, cái gì trong, cái gì ngoài. Mỗi vòng tối đa ba câu, câu khó đảo ngược nhất trước, câu nào cũng có đề xuất. Thứ ngoài hàng rào chỉ là một dòng trong danh sách Parked, không bị hỏi. Lựa chọn kỹ thuật lớn đến dưới dạng thẻ: một bảng 2 đến 4 phương án. Lựa chọn nhỏ được để dành cho bản tóm tắt cuối.
-2. **Bản tóm tắt cuối.** Gồm các quyết định đã chốt, các lựa chọn một dòng và các giả định (mỗi mục một đề xuất), Done means kiểm được, và danh sách Parked. Bạn duyệt một lần bằng `ok`.
+1. **grill.** Tái dùng phạm vi đã chốt. Với kế hoạch còn mơ hồ, mỗi vòng tối đa ba câu. Với một quyết định mới, nêu dữ kiện, phương án, hệ quả và đề xuất rồi chờ bạn chọn.
+2. **Bản tóm tắt cuối.** Sau phỏng vấn, xác nhận quyết định, giả định, tiêu chí đạt và mục ngoài phạm vi. Khi còn thẻ mở, `ok` chưa chốt được thẻ.
 3. **Lựa chọn còn lại.** Chỉ chờ những quyết định có hệ quả hoặc chưa đủ căn cứ. Có thể tiếp tục việc độc lập.
 4. **Biên kiểm thử.** Dùng lại biên công khai đã kiểm được cùng hành vi. Thống nhất khi thay đổi độ bao phủ.
 5. **Build.** Làm từng lát đỏ rồi xanh. Commit khi được phép và giữ hook.
@@ -96,14 +96,14 @@ Việc của bạn: đọc hàng rào ở vòng đầu, trả lời câu hỏi, 
 
 | Bạn muốn | Gõ |
 |---|---|
-| Nhận mọi đề xuất một dòng và câu hỏi thường trong tin | `ok` |
+| Xác nhận câu hỏi thường hoặc tóm tắt không còn thẻ mở | `ok` |
 | Chọn phương án cho một thẻ (thẻ không nhận `ok`) | `Choice 1: A` |
 | Đổi một câu hỏi | `Q2: B`, hoặc `Q3: chỉ theo email` |
-| Đổi một lựa chọn một dòng | `C3: 503` |
 | Bàn một thứ đang nằm ngoài phạm vi | `kéo P2 vào` |
 | Thôi hỏi, để agent tự chọn theo đề xuất | `đừng hỏi nữa, tự chọn đi` (lựa chọn khó đảo ngược vẫn chờ bạn; `làm tiếp đi` hay `ok theo đề xuất hết` chỉ là `ok`) |
 | Hỏi từng câu một | `hỏi từng câu một` |
-| Xem phương án cho một vấn đề bất kỳ | `/work:trade-offs <vấn đề>` |
+| Chỉ muốn so sánh | `/work:start So sánh Redis và Postgres cho giỏ hàng, chỉ tư vấn` |
+| Chốt riêng một lựa chọn | `/work:grill Redis chậm thì chặn hay cho qua?` |
 | Bỏ bước tùy chọn | Nêu bước muốn bỏ. Agent báo phần chưa kiểm và vẫn giữ yêu cầu bắt buộc của dự án. |
 
 Đề xuất bạn đã nhận được tính là lựa chọn của bạn, nên không bị hỏi lại. Thẻ phương án là ngoại lệ có chủ đích: đó là chỗ chọn sai tốn nhất, nên nó cần chữ cái do chính bạn gõ. Bạn trả lời `ok`, `ok, làm tiếp đi` hay `ok theo đề xuất hết` cho một tin có thẻ thì agent hỏi lại chữ cái trong một dòng. Mỗi thẻ kết thúc bằng dòng Pick nhắc đúng điều này. Câu hiểu được theo hai nghĩa, như `đủ rồi`, thì agent hỏi lại bạn muốn thôi hỏi hay dừng việc.
@@ -225,12 +225,11 @@ retro không đổi gì cho tới khi bạn chọn.
 
 ## Các skill chạy ngầm
 
-Mười skill này agent tự dùng khi cần; bạn cũng gọi tay được.
+Agent có thể tự nạp chín skill dưới đây. Bạn cũng có thể gọi từng skill trực tiếp.
 
 | Skill | Agent dùng khi |
 |---|---|
-| `grill` | Việc còn mù mờ, hoặc bạn bảo hỏi cho rõ |
-| `trade-offs` | Sắp viết code chốt một cách làm, hoặc bạn hỏi phương án |
+| `grill` | Phạm vi chưa rõ hoặc có quyết định quan trọng chưa chốt |
 | `glossary` | Một thuật ngữ được đặt ra hay đổi nghĩa, hoặc một quyết định khó đảo ngược vừa chốt. Nó hỏi bạn một lần trước khi tạo GLOSSARY.md hay `docs/adr/` |
 | `tdd` | Build hay sửa hành vi bằng test trước |
 | `prove` | Trước khi nói xong, đã sửa, đã chạy |
@@ -267,7 +266,7 @@ Ba lệnh `reframe`, `interrogate` và `swarm` chỉ chạy khi bạn gọi. Dù
 4. Giao agent con khi lợi ích tách ngữ cảnh hoặc chạy song song đủ lớn.
 5. Còn lại thì nén, kèm ghi chú pha sau cần gì.
 
-Bản 0.7.0 có 10 mô tả tự nạp và 12 lệnh gọi tay trên Pi. Với việc nhỏ, một phiên có thể tự tra cứu, sửa và kiểm. Tách người kiểm khi rủi ro, người dùng hoặc chính sách yêu cầu.
+Bản 0.8.0 có 9 mô tả tự nạp và 12 lệnh gọi tay trên Pi. Việc nhỏ có thể làm trong một phiên. Tách người kiểm khi rủi ro, người dùng hoặc chính sách yêu cầu.
 
 ## Trong buổi phỏng vấn AI coding
 
@@ -347,7 +346,7 @@ Bộ này được chạy thử chủ yếu trên Opus 5.5. Ngày 14/11/2026, fl
 | Thấy | Làm |
 |---|---|
 | Agent hỏi nhiều quá | Nêu rõ phần muốn giao quyền. Việc khó đảo ngược vẫn cần bạn duyệt. |
-| Agent tự chọn một giải pháp | Gõ `/work:trade-offs <lựa chọn đó>` để có thẻ phương án, rồi xem mục Not asked. Trục Spec của review cũng bắt lựa chọn không ai chốt, trong danh sách Unasked. |
+| Agent tự chọn một giải pháp | Dùng `/work:grill` để xét lại quyết định và xem mục Not asked. Trục Spec đối chiếu thay đổi với quyết định đã chốt. |
 | Câu hỏi lan ra ngoài phạm vi | Nói nó nằm ngoài hàng rào; nó phải về danh sách Parked. |
 | Skill không được nạp | Gọi tên skill. Nếu Claude Code bỏ qua câu "Load the `x` skill" hai lần, xem [DECISIONS mục 3](DECISIONS.md#3-câu-dùng-để-ghép-skill). |
 | `prove` ra INCONCLUSIVE cho hành vi người dùng thấy | Chạy `create-verify` để có skill lái app. |

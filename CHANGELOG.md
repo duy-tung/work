@@ -2,6 +2,15 @@
 
 Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. Từ 0.6.2, `scripts/check.py` đối chiếu phiên bản trong `package.json` với cả hai tệp ở `.claude-plugin/`.
 
+## 0.8.0
+
+15/12/2026. Còn 21 skill, gồm 12 lệnh gọi tay và 9 skill có thể tự nạp.
+
+- Gộp `trade-offs` vào `grill`. Trên Pi, dùng `/skill:grill` để chốt một lựa chọn và `/skill:start` cho câu hỏi chỉ cần tư vấn. Lệnh cũ không còn được đăng ký.
+- `start` giữ điểm dừng trước quyết định có hệ quả, kể cả khi sửa lỗi và xử lý kết quả review. `away` tự xử lý chi tiết dễ đảo ngược trong hợp đồng và hoãn phần cần duyệt.
+- Chuyển ví dụ và tiêu chí đánh giá sang `grill`, `start` và `away`. Mẫu AGENTS.md của `setup` nhắc cách xử lý khi có quyết định giữa chừng. Các dự án đã setup giữ nguyên tệp của mình.
+- Nếu cài bằng ZIP, lưu thư mục cũ và giải nén vào vị trí trống để tránh giữ lại skill đã gỡ.
+
 ## 0.7.0
 
 13/12/2026. Giữ nguyên 22 skill và cách gọi.
