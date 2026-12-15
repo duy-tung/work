@@ -1,42 +1,35 @@
 # grill
 
-## Nó làm gì
-
-Phỏng vấn bạn theo từng vòng ngắn tới khi hai bên hiểu như nhau.
-
-- **Vòng đầu chốt hàng rào**: mục tiêu trong một câu, cái gì trong phạm vi, cái gì ngoài.
-- **Mỗi vòng tối đa ba câu**, kể cả vòng đầu, câu khó đảo ngược nhất trước, rồi chờ bạn trả lời. Câu nào cũng có đề xuất, và "yes" là đồng ý, trừ thẻ phương án: thẻ cần bạn gõ chữ cái. Một sự thật chỉ bạn biết cũng tính là một câu, trừ khi có giá trị mặc định an toàn.
-- **Ngoài hàng rào thì không hỏi**: mỗi điều một dòng trong danh sách Parked có đánh số.
-- **Lựa chọn kỹ thuật cũng là quyết định của bạn**, kể cả khi agent chắc chắn về câu trả lời: grill nạp `trade-offs`. Lựa chọn cần thẻ là một trong ba câu của vòng; lựa chọn một dòng không được hỏi trong vòng.
-- **Bản tóm tắt cuối** gom các quyết định, các lựa chọn một dòng và những sự thật agent tạm giả định (mỗi mục một đề xuất), Done means và danh sách Parked, để bạn duyệt một lần bằng "ok".
-
-Agent tra các dữ kiện có thể kiểm được và đợi kết quả trước vòng hỏi tiếp theo. Nếu một nguồn bị thiếu có thể làm thay đổi kế hoạch hoặc tiêu chí đạt, agent chỉ rõ điểm bị chặn trước khi chốt. Câu nào nói chuyện không ra (trông thế nào, chạy ra sao) thì agent làm một prototype dùng một lần. grill xong khi mọi quyết định trong hàng rào đã được trả lời hoặc nằm trong bản tóm tắt cuối, Done means kiểm được, và bạn trả lời "ok".
-
 ## Khi nào dùng
 
-Gõ tên skill, hoặc agent tự dùng khi việc còn mù mờ. Flow tính năng của `start` gọi nó ở bước đầu.
+Khi cần chốt một quyết định, hỏi đúng điểm đó. Khi mục tiêu hoặc tiêu chí đạt còn mơ hồ, dùng buổi phỏng vấn ngắn. Nếu bạn chỉ muốn so sánh, có thể hỏi qua `/skill:start` mà không cần chốt để triển khai.
 
-## Câu hỏi thường gặp
+## Một quyết định giữa lúc làm
 
-**Vòng sau hỏi lan ra ngoài phạm vi?**
-Điều ngoài hàng rào chỉ được ghi một dòng trong Parked. Muốn bàn thì kéo nó vào ("kéo P2 vào"), hàng rào rộng ra.
+Ví dụ trên Pi, gõ `/skill:grill API đăng nhập chạy ba pod, Redis chậm thì xử lý thế nào?`
 
-**Muốn dừng hỏi?**
-Nói "đừng hỏi nữa"; "làm tiếp đi" không tính là dừng hỏi, và với một câu hai nghĩa như "đủ rồi" thì agent hỏi lại bạn muốn thôi hỏi hay dừng việc. grill viết ngay bản tóm tắt cuối với mọi thứ còn mở, mỗi thứ kèm đề xuất; chúng thành kế hoạch trừ khi bạn phản đối. Riêng cửa một chiều vẫn cần bạn trả lời.
+Agent kiểm tra quy ước và yêu cầu đã có trước khi hỏi. Khi hệ quả khác nhau về quyền, chi phí, dữ liệu, hành vi công khai, khả năng khôi phục hoặc vận hành, agent đưa thẻ ngắn. Ví dụ với mục tiêu ưu tiên giữ giới hạn đăng nhập khi Redis gặp lỗi.
 
-**Phạm vi cứ phình ra?**
-Khi số quyết định còn mở trong hàng rào tăng thay vì giảm qua mỗi vòng, grill dừng lại hỏi bạn mở rộng hàng rào hay tách việc.
+> A. Tạm chặn. Giữ được giới hạn nhưng có thể từ chối người dùng hợp lệ.
+>
+> B. Tiếp tục cho qua. Giữ khả năng đăng nhập nhưng có thể vượt giới hạn.
+>
+> Đề xuất A vì yêu cầu ưu tiên giới hạn. Chọn A hoặc B. Chỉ nói “ok” chưa chọn phương án.
 
-**Muốn hỏi từng câu một?**
-Cứ nói. Thứ tự vẫn là câu khó đảo ngược nhất trước.
+Khi đã chọn, agent trở lại công việc. Quyết định khó đảo ngược được ghi qua `glossary`. Khi đã có ADR, ticket hoặc chỉ dẫn đủ rõ, agent làm theo và không hỏi lại.
 
-## Thấy nó chạy khi
+## Phỏng vấn một kế hoạch
 
-- Vòng sau ít câu hơn vòng trước.
-- Không câu nào nằm ngoài phạm vi bạn đã chốt ở vòng đầu.
-- Bạn bất đồng với ít nhất một đề xuất.
-- Cuối buổi bạn bảo vệ được từng lựa chọn trước một người không có mặt.
+Chốt mục tiêu và phạm vi. Agent tự tra dữ kiện, hỏi tối đa ba câu mỗi vòng, ưu tiên điểm khó đảo ngược. Mỗi thẻ tính là một câu. Câu hỏi ngoài phạm vi vào danh sách Parked. Khi câu hỏi tăng thay vì giảm, hai bên xem lại phạm vi. Nếu chỉ thử nghiệm mới phân biệt được các cách làm, agent có thể dựng prototype trong phạm vi được phép.
 
-## Nằm ở đâu
+Buổi phỏng vấn kết thúc khi quyết định đã rõ, có tiêu chí đạt kiểm được và bạn xác nhận tóm tắt. “OK” xác nhận tóm tắt khi không còn thẻ mở.
 
-Đầu flow tính năng. Lựa chọn kỹ thuật đi qua `trade-offs`; khi thuật ngữ chốt, grill nạp `glossary`. Việc lớn thì sau grill là `spec`.
+## Nếu bạn muốn agent tự quyết
+
+Nói rõ phần giao quyền, ví dụ “Tự chọn chi tiết dễ đảo ngược và báo lại”. Khi còn quyết định khó đảo ngược hoặc điểm duyệt bắt buộc, agent vẫn chờ. “Làm tiếp” không tự chọn một thẻ. Việc không phụ thuộc câu trả lời vẫn có thể tiếp tục. Trong `away`, hợp đồng quy định quyền và phần phải hoãn.
+
+## Dấu hiệu hoạt động đúng
+
+- Không phỏng vấn lại cả kế hoạch vì một chi tiết mới.
+- Agent theo tiền lệ khi đặt tên hàm nội bộ nhưng dừng trước lựa chọn 403 hay 404 nếu hợp đồng còn mở.
+- Người review có thể đối chiếu thay đổi với quyết định đã chốt.

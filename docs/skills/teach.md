@@ -2,7 +2,7 @@
 
 ## Nó làm gì
 
-Giải thích một hệ thống con, một thay đổi, một khái niệm hay một thuật ngữ bằng lời thường, theo nhịp của bạn. Nó đào theo hai hướng: "how" đọc code và luồng chạy, "why" đọc commit, PR và ADR để biết vì sao, và giữ nguyên chỗ nó chưa chắc. Câu trả lời đầu tiên luôn ngắn; bạn hỏi thêm thì nó đi sâu thêm. Nó không sửa code.
+Giải thích theo nhịp người học. Truy vết cách hoạt động từ code và lý do từ lịch sử. Tự đọc phần gọn, chỉ tách những hướng điều tra lớn và độc lập. Giữ nguyên chỗ chưa chắc, không sửa code khi giảng.
 
 ## Khi nào dùng
 

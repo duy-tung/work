@@ -1,6 +1,6 @@
 ---
 name: start
-description: One entry point. Picks the flow that fits the task and runs it step by step; "start ?" says what to run next.
+description: Pick a flow and track the outcomes needed for the task. Use "start ?" to find the next step.
 license: MIT
 disable-model-invocation: true
 argument-hint: "<task> | ?"
@@ -39,6 +39,6 @@ A standalone ticket can proceed on its own. If a linked spec is inaccessible or 
 
 ## Running a flow
 
-Copy the flow's numbered steps into your todo list, word for word, before any other todo. Without a todo tool, write them as a numbered checklist in your first reply and mark each one as you go. A step you skip stays in the list as `skip: <reason>`. End with the flow's Reply, keeping every heading in its order.
+Use the flow as a guide. For multi-step work, track short outcomes, decision points and remaining checks in the existing todo list or a brief checklist. A one-step task needs no checklist. Preserve dependencies, required approvals and acceptance checks. Explain any check left undone. Use the flow's Reply headings in order.
 
 When the work came from a ticket, finish it the way the tracker doc says: the commit SHAs, the verdict and the evidence paths, never the evidence itself. A local ticket becomes `done` at once. An issue on GitHub or GitLab closes when those commits reach the default branch: ask the user whether to push and open a pull request with `Closes #<n>`. A ticket finished in this session counts as done for the frontier.

@@ -14,7 +14,7 @@ Read from the conversation why they ask (about to change it, reviewing it, debug
 
 ## 2. Dig, in two directions
 
-- **How**: read the code and runtime flow until you could start working in it. For a whole subsystem, give a subagent started with a fresh context window the question and this brief: "Explore read-only and write an explanation that lets a senior engineer new to this area start working in it confidently." Present its output with light edits.
+- **How**: trace the path through the code. Explain it yourself when the relevant pieces fit. For independent, substantial investigations, a fresh read-only agent can return a map with source locations. Reconcile the results before explaining.
 - **Why**: answer from the record, not the code: the commits, pull requests, issues, ADRs and docs that introduced the thing and each later change. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer. Keep those hedges when you reword; they are findings.
 
 A small change may need only one direction. When the topic is outside the repo (a protocol, a paper, a library), load the `research` skill instead of answering from memory.

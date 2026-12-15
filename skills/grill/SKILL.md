@@ -1,55 +1,29 @@
 ---
 name: grill
-description: Interview the user in short rounds inside a scope fence agreed first, each question with a recommended answer, until you share one understanding of a plan and a pass/fail "done means". Use when the user asks to be grilled, or before building anything whose shape is still unclear.
+description: Clarify an unclear plan in short rounds, or resolve one consequential technical choice before changing behaviour, public contracts, permissions, costs or data. Also use when a new decision appears mid-task.
 license: MIT
 ---
 
 # Grill
 
-Reach one shared understanding with the fewest questions that get there. Map the work as a **design tree**: every decision branches into the decisions that hang off it. Only the branches inside the fence are the user's to answer now.
+For one decision, use **Technical choices** and return to the current task. For a plan with open requirements, use the interview below. When the user only wants advice, compare options, recommend one and stop without asking for authorization to implement.
 
-## Round 1: the fence
+## Technical choices
 
-Open with the **fence**, as you read it from the request and the code: the goal in one sentence, what is in, and what is out. Then ask the root decisions, within the same limits as every round. The answers settle the fence; after that, only the user moves it.
+Check the request, spec, ticket, ADRs and code first. Honor settled decisions. Follow clear local precedent for reversible details. When at least two viable options remain, ask about differences that change user-visible behaviour, failure handling, concurrency guarantees, security, data, public APIs, cost, infrastructure, dependencies or reversibility. Always respect approval requirements set by the user or project.
 
-## Every round
+Before committing to such a choice, give a short card with the relevant evidence, viable options A/B (more only if useful), the cost or failure mode of each, and your recommendation with its reason. End each card with `Pick A/B. “OK” alone does not choose.` Adapt the letters and language. If a reply is ambiguous, ask only for the missing choice. Wait for the user's letter before doing dependent work. A blanket “OK” or “continue” leaves the card open. Continue independent work. Record the pick with the task. For hard-to-reverse decisions, load the `glossary` skill and apply its ADR criteria.
 
-The **frontier** is every open decision whose prerequisites are settled. Sort it before each round:
+If the user explicitly delegates a reversible choice, choose within that scope and report it. Required approvals and hard-to-reverse decisions still need explicit consent. Clarify if a reply could mean either stop asking or stop working.
 
-1. **Park** each decision outside the fence: one numbered line in the round's Parked list, never asked. The user can pull one in.
-2. **Ask** the rest, at most three per round, the hardest to reverse first, then wait for the answers. The others wait for a later round. A fact only the user can supply counts as one of the three, unless a safe default exists: then take the default and keep it for the closing summary.
-3. A **technical choice** (how it is built, not what it does) is a decision too: load the `trade-offs` skill. A choice that needs a card is one of the round's three questions. A one-line choice is never asked in a round; keep it for the closing summary.
+## Interview
 
-```
-**Q1. <title>**: <the question>
-Recommended: <your answer>
+Use this for an unclear plan or when the user asks to be interviewed.
 
-Parked, outside the fence: P1. <item>; P2. <item>
-```
+1. **Set the scope.** State the goal, what is in and what is out. Confirm the boundary with the user. Keep out-of-scope items in a numbered Parked list. Only the user can move the boundary.
+2. **Check facts.** Resolve what code, documentation, history and tools can tell you before asking. If an unavailable source could change the plan or its acceptance checks, explain what is unknown and keep that part blocked until the evidence arrives or the user revises the scope.
+3. **Ask in rounds.** Choose up to three independent questions whose prerequisites are settled, hardest to reverse first. Count each technical card as one question. For other questions include a recommendation that “yes” can accept. Recompute what remains after each reply. If the list grows, check whether to widen the scope or split the work. If asked to stop questioning, summarize the defaults within the authority given.
+4. **Resolve uncertainty.** If a safe experiment can settle a fact, use it. For UI, state or performance questions that discussion cannot resolve, see [references/prototype.md](references/prototype.md). When terms change, load the `glossary` skill.
+5. **Close.** Summarize decisions, any assumptions needing confirmation, the Parked list and **done means** as pass/fail checks. Resolve outstanding facts and technical choices before starting affected work. An “OK” confirms the final summary only when no card remains open.
 
-Word each question so that "yes" accepts your recommendation; a card is the exception and takes the user's letter, as the `trade-offs` skill says. When the open decisions inside the fence grow from one round to the next instead of shrinking, the scope is growing: show the fence and ask whether to widen it or split the work, before anything else.
-
-When the user says to stop asking (the `trade-offs` skill says which words count), stop asking, finish the fact checks below and put open decisions in the closing summary with your recommendations. Those become the plan unless the user objects, except a one-way door, which still needs their word.
-
-## Facts are yours, decisions are theirs
-
-Look up every fact the code, docs, history or tools can answer instead of asking. Finish pending lookups before the next round so you can remove questions the evidence settles. Name any source you cannot access and what remains unknown. A technical choice stays a decision even when you are sure of the answer.
-
-## Record words and decisions as they settle
-
-When the talk coins, renames or sharpens a project term, or settles a decision that is hard to reverse, load the `glossary` skill and record it right then.
-
-## When talking cannot settle it
-
-Some questions only an artifact can answer: how a screen should look, whether a state model behaves, which approach is faster. Say so, and build a throwaway prototype instead of asking again. [references/prototype.md](references/prototype.md) says how. A fact you can observe by running something is yours to run and report.
-
-## Done
-
-You are done when all four hold:
-
-1. Every decision inside the fence that changes what gets built or how done is checked is answered, or sits in the closing summary with your recommendation; everything outside the fence is in the Parked list.
-2. You and the user agree on **done means**: one or more pass/fail checks the work can run, such as "the 60k-row fixture exports every row" or "the old API has zero callers". A duration or a feeling is not a check.
-3. Every in-scope fact discoverable from available sources has been checked. No lookup is pending. Distinguish facts only the user knows from evidence you could not reach. If missing evidence changes the plan or its pass/fail checks, keep the affected work blocked until the evidence arrives or the user explicitly revises the scope.
-4. The user confirms the closing summary.
-
-The **closing summary** is one message the user can confirm with "ok": the decisions, with the option picked for each choice; the one-line choices and any assumptions only the user can confirm, numbered, each with your recommendation, in the `trade-offs` line shape and within its limits; the done-means checks; and the Parked list. Start the work only after the user confirms it.
+A complete interview ends with an agreed scope and testable outcome. A single decision needs only its pick.

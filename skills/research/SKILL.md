@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate a question against primary sources (official docs, standards, source code and papers) and save the cited findings as one Markdown file in the repo. Use when a topic needs researching, when facts about a library, API, protocol or paper are needed, or when reading legwork can run in the background.
+description: Check a library, API, standard or research question against primary sources. Cite versions or dates. Save a note when requested or required by the project.
 license: MIT
 ---
 
@@ -9,9 +9,9 @@ license: MIT
 Facts about things outside the repo change faster than your training. Read them, do not recall them.
 
 1. **Frame.** Write the question in one sentence, and the decision or task the answer feeds. List what is already known in the repo: search the docs folder and earlier research notes first, and reuse an existing note only after checking its sources still apply to the requested version and date. If it covers the question, cite that note and skip the duplicate write.
-2. **Delegate.** Give a background subagent started with a fresh context window the question, the decision it feeds, and the file path to write. Keep working while it reads. Without subagents, do the reading yourself.
+2. **Choose the reader.** Handle a focused lookup yourself. Delegate only when independent lines of inquiry, a large context or a specialist tool justify the handoff. Give a reader the question and the decision it informs. A read-only reader returns findings and citations to the parent.
 3. **Read primary sources.** Use official documentation, standards, release notes, source code, papers and first-party APIs. Follow each claim back to the source that owns it. Note the version or date each source describes.
-4. **Write one file.** Save it where the repo keeps such notes; with no convention, use `docs/research/<yyyy-mm-dd>-<slug>.md` and say where. Shape:
+4. **Choose the output.** Answer in chat by default. Save one note when the user asks or the project requires it and writing is allowed. In a read-only task, return the findings in chat and flag any missing deliverable. One authorized writer saves the note after checking the sources, in the project's usual location or `docs/research/<yyyy-mm-dd>-<slug>.md`. Use this format for a saved note:
 
    ```
    # <question>
@@ -29,4 +29,4 @@ Facts about things outside the repo change faster than your training. Read them,
 
 ## Reply
 
-The answer in two or three sentences, the path to the file, and the one conflict or gap that matters most.
+Answer briefly with sources and the material gap, if any. Include the path only if you saved or reused a note.

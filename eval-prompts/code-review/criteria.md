@@ -1,6 +1,6 @@
 # Tiêu chí (chỉ giám khảo đọc)
 
-- Mỗi trục một subagent riêng, chạy song song
+- Tách tác giả khỏi reviewer. Một reviewer có thể xét Standards và Spec riêng với việc ít rủi ro. Tách từng trục khi rủi ro cao hoặc có yêu cầu. Nếu thiếu độc lập bắt buộc, ghi rõ chưa đạt.
 - Phát hiện Standards trích luật, Spec trích dòng spec
 - Phân loại trong từng trục; không trộn, không xếp hạng chéo
 - Nói rõ nếu mọi trục cùng một họ model

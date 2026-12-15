@@ -268,3 +268,21 @@ Khi một ticket có spec cha, `start` và `away` đọc quyết định cùng p
 | Gu, model và số liệu của một người | Đổi nhanh, tự báo | Đã ghim phiên bản và tự đo trên repo của bạn |
 | Luật cho agent con của pstack (`worker.md`) | `away` chưa chạy với model lần nào | `away` chạy thật mà worker tự thêm vòng kiểm hoặc tự chặn việc |
 | Rút gọn hàng loạt như pstack 0.15.43 | Xoá câu nào cũng phải chạy thử lại | Đã dùng 5.2 thật một thời gian; tỉa theo phép thử no-op của `write-skill` |
+
+## 35. Giảm bước lặp, giữ quyết định và bằng chứng
+
+Ngày 13/12/2026, bản 0.7.0 đối chiếu [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) với các ca ở mục 27–31. Giữ điểm dừng trước thay đổi hành vi, yêu cầu chọn rõ trên thẻ và kiểm trên trạng thái cuối. Dùng mức rủi ro để quyết định số người review. Giữ kiểm độc lập cho việc khó đảo ngược và khi chạy vắng mặt.
+
+Tách yêu cầu đầu ra khỏi cách làm. Câu hỏi ngắn có thể tra ngay trong phiên. Một phép thử phân biệt tốt có thể xác định được nguyên nhân. Việc cần chạy song song phải tôn trọng khả năng thật của môi trường. Chi phí, thời gian và độ chính xác trong dự án thật cần đo riêng. Không suy ra mức tiết kiệm từ ví dụ trong bài viết.
+
+Xem [kết quả 54 lượt thử trên Astra 6.3](ASTRA-0.7.0.md).
+
+## 36. Gộp lựa chọn kỹ thuật vào grill
+
+Ngày 15/12/2026, bản 0.8.0. Mục 23 giải thích vì sao từng cần một skill riêng. Các ca ở mục 29 và 30 cho thấy lợi ích của điểm dừng ngay trước khi sửa và lời nhắc chọn rõ. Hai hành vi đó có thể đặt trong `grill` và các luồng đang dùng.
+
+`grill` nhận cả câu hỏi lẻ ngoài buổi phỏng vấn. Khi sửa lỗi hay xử lý phát hiện từ review, chỉ dừng việc phụ thuộc quyết định. Điều tra kết thúc bằng tư vấn. Chạy vắng mặt tuân theo hợp đồng. Mẫu AGENTS.md giúp nhận ra quyết định mới ngay cả khi không gọi `start`. Cấu hình repo đã tạo trước đó cần được người dùng duyệt nếu muốn đổi.
+
+Đánh đổi là mất lệnh trực tiếp `trade-offs`. Theo dõi các ca tự quyết thay người dùng khi đang code, nhất là phiên mở lại. Nếu tái diễn, đối chiếu lịch sử quyết định và cách nạp skill trước khi cân nhắc tách lại.
+
+Xem [kết quả mô phỏng ba cách chốt quyết định trên Astra 6.3](ASTRA-0.8.0.md).

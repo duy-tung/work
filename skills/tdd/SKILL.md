@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Red-green test-driven development at seams agreed with the user. Use when building or fixing behaviour test-first, writing a regression test, or deciding where a test belongs.
+description: Red-green test-driven development at established or agreed test boundaries. Use when building or fixing behaviour test-first, writing a regression test, or deciding where a test belongs.
 license: MIT
 ---
 
@@ -12,11 +12,11 @@ Make the red-green loop produce tests worth keeping. Read the relevant GLOSSARY.
 
 A **seam** is the public boundary where you observe behaviour without reaching inside. Tests live at seams, never against internals.
 
-Agree the seams before writing any test. Propose each one with a line on what it catches and what it misses, and confirm them with the user, or take them from the spec or ticket when it names them. Prefer existing seams, and the highest seam that still reaches the behaviour; the fewer seams the better. Write tests only at agreed seams.
+Reuse the boundary agreed in the spec or ticket, or the existing public test boundary when it already proves the same behaviour. If choosing a new boundary changes coverage or acceptance, explain what it catches and misses and agree on it before writing the test.
 
 ## The loop
 
-1. **Red.** Write one test for one behaviour at an agreed seam. Run it and watch it fail for the reason you expect. A test that passes at once, or fails for another reason, gets fixed before any production code changes.
+1. **Red.** Write one test for one behaviour at the chosen seam. Run it and watch it fail for the reason you expect. A test that passes at once, or fails for another reason, gets fixed before any production code changes.
 2. **Green.** Write only enough code to pass it.
 3. Repeat with the next behaviour. Work in **vertical slices**, one test and one implementation at a time, each a **tracer bullet** that responds to what the last one taught you.
 

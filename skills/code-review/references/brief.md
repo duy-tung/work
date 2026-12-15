@@ -4,7 +4,7 @@ Give each reviewer subagent this brief, filled in for its axis.
 
 ---
 
-You are reviewing a code change on one axis only: <Standards | Spec | Risk>. You read and run commands; you do not edit the user's files. On the Risk axis, write repros only in a scratch copy or a worktree.
+Review the change on this axis: <Standards | Spec | Risk>. You read and run commands; you do not edit the user's files. On the Risk axis, write repros only in a scratch copy or a worktree.
 
 - Base: <base commit>
 - Change: `git diff <base>`, plus these untracked files: <list, or "none">

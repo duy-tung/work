@@ -6,12 +6,12 @@ Lệnh viết theo cú pháp Claude Code khi cài dạng plugin: `/work:<skill> 
 
 ## Vòng làm việc
 
-Mọi việc đi qua cùng một vòng, chỉ khác độ dài:
+Chọn phần cần thiết theo mục tiêu và rủi ro của việc đang làm.
 
-1. **Hiểu nhau.** Agent nêu lại mục tiêu bằng lời của nó, chốt phạm vi, rồi hỏi những quyết định thuộc về bạn, kể cả lựa chọn kỹ thuật (`grill`, `trade-offs`).
-2. **Làm từng lát mỏng.** Mỗi lát một test đỏ rồi xanh, một commit (`tdd`).
+1. **Hiểu nhau.** Agent chốt phạm vi và quyết định quan trọng bằng `grill`. Khi chỉ còn một lựa chọn, agent hỏi đúng điểm đó.
+2. **Làm từng lát mỏng.** Kiểm một hành vi đỏ rồi xanh, commit khi được phép (`tdd`).
 3. **Chứng minh.** Chạy trên app thật, có output trước và sau (`prove`).
-4. **Người khác review.** Một subagent mở với ngữ cảnh mới, không phải người viết (`code-review`).
+4. **Review.** Tách người viết khỏi người đánh giá. Tách các trục thành nhiều reviewer khi rủi ro cao (`code-review`).
 5. **Học từ lỗi.** Lỗi lặp lại lần thứ hai thành một check (`retro`).
 
 Bạn chỉ cần nhớ `start`: nó chọn flow và tự nạp các skill trên ở đúng bước.
@@ -32,11 +32,11 @@ Bỏ qua cả hai thì bộ vẫn chạy: không có AGENTS.md, và ticket nằm
 
 ## Giao việc
 
-Gõ `/work:start <việc, bằng lời của bạn>`. Câu trả lời đầu có ba thứ:
+Gõ `/work:start <việc, bằng lời của bạn>`. Khi bắt đầu, agent nêu
 
 - flow được chọn;
 - mục tiêu của bạn bằng lời của agent, kèm thay đổi nhỏ nhất nó nghĩ là đủ khi việc có sửa code;
-- các bước của flow, chép thành todo.
+- kết quả cần đạt và phép kiểm còn lại trong todo ngắn nếu việc có nhiều bước.
 
 Đọc dòng mục tiêu trước: agent hiểu sai thì sửa ngay lúc này là rẻ nhất. Không biết nên chạy gì tiếp thì gõ `/work:start ?`.
 
@@ -57,38 +57,38 @@ Gõ `/work:start <việc, bằng lời của bạn>`. Câu trả lời đầu c�
 
 ### Điều tra
 
-Agent nêu lại câu hỏi và điều quan sát được sẽ trả lời nó, rồi tra code, log, lịch sử git và docs. Mỗi phát hiện có trích dẫn (`file:line`, commit, output) và một nhãn: measured, inferred hoặc guess. Câu hỏi dạng "X hay Y" được trả lời bằng thẻ phương án của `trade-offs`. Khi việc cần sửa code, agent dừng và đề nghị flow sửa bug hay tính năng.
+Agent nêu câu hỏi và dấu hiệu cần tìm, rồi tra code, log, lịch sử và tài liệu. Mỗi kết luận có nguồn và mức chắc chắn. Khi bạn chỉ hỏi “X hay Y”, agent so sánh theo cùng tiêu chí, đưa khuyến nghị có điều kiện và dừng. Không cần chọn phương án để kết thúc câu hỏi tư vấn.
 
 Đọc mục Not checked trước khi tin câu trả lời.
 
 ### Sửa bug
 
-Chưa có một lệnh chạy ra đỏ đúng triệu chứng thì agent chưa đoán nguyên nhân. Thứ tự là:
+Agent cần chứng minh nguyên nhân bằng dữ kiện.
 
-1. Dựng một lệnh tái hiện chạy ra đỏ, nhanh và lần nào cũng như nhau.
-2. Thu nhỏ nó tới khi bỏ thứ gì cũng hết đỏ.
-3. Liệt kê 3 đến 5 giả thuyết kiểm được, rồi thử từng cái.
-4. Biến lệnh tái hiện thành test hồi quy và xem nó đỏ.
-5. Nêu cách sửa và cách khác gần nhất. Còn cách khác thì agent dừng ở đây, đưa phương án cho bạn chọn, và chưa đổi dòng code nào.
-6. Sửa tận gốc, chạy lại.
+1. Tái hiện đúng triệu chứng. Với lỗi chập chờn, dùng trace, log đã lọc hoặc chạy lặp để tìm điều kiện gây lỗi.
+2. Thu nhỏ ví dụ khi cần để cô lập nguyên nhân.
+3. Thử giả thuyết có khả năng nhất. Nếu nhiều giả thuyết cùng giải thích được dữ liệu, chọn phép thử phân biệt chúng.
+4. Dùng lại phép kiểm đỏ làm test hồi quy nếu phù hợp, hoặc thêm test bắt đúng lỗi.
+5. Dừng chờ quyết định quan trọng như chọn 403 hay 404. Với chi tiết cục bộ dễ đảo ngược, làm theo tiền lệ rõ ràng.
+6. Sửa nguyên nhân và xác nhận test xanh. Chạy thêm lệnh tái hiện nếu nó kiểm một đường khác.
 
-Không dựng được lệnh tái hiện, agent dừng và xin bạn quyền truy cập, một artifact đã bắt được, hoặc quyền thêm log.
+Thiếu bằng chứng thì nêu phần còn thiếu và chỉ xin quyền hoặc dữ liệu thật sự cần. Không kết luận đã sửa khi chưa tái hiện được.
 
 ### Thay đổi nhỏ
 
-Ba bước: hỏi bạn chọn nếu có hơn một cách làm, sửa, rồi chạy phép kiểm hẹp nhất bắt được nó hỏng. Gặp lựa chọn cần thẻ, hay một câu hỏi về hành vi, flow chuyển sang tính năng.
+Theo tiền lệ cục bộ, sửa và chạy phép kiểm hẹp nhất có thể bắt được lỗi. Khi ảnh hưởng hành vi hoặc có hệ quả rộng hơn thì chuyển sang luồng tính năng.
 
 ### Tính năng
 
 Flow dài nhất, và là chỗ bạn quyết nhiều nhất:
 
-1. **grill.** Vòng đầu nêu hàng rào: mục tiêu, cái gì trong, cái gì ngoài. Mỗi vòng tối đa ba câu, câu khó đảo ngược nhất trước, câu nào cũng có đề xuất. Thứ ngoài hàng rào chỉ là một dòng trong danh sách Parked, không bị hỏi. Lựa chọn kỹ thuật lớn đến dưới dạng thẻ: một bảng 2 đến 4 phương án. Lựa chọn nhỏ được để dành cho bản tóm tắt cuối.
-2. **Bản tóm tắt cuối.** Gồm các quyết định đã chốt, các lựa chọn một dòng và các giả định (mỗi mục một đề xuất), Done means kiểm được, và danh sách Parked. Bạn duyệt một lần bằng `ok`.
-3. **Lựa chọn còn lại.** Lựa chọn lộ ra khi agent soi kỹ hơn được hỏi trước khi code.
-4. **Seam test.** Agent đề xuất chỗ đặt test, mỗi seam một dòng nói nó bắt được gì và bỏ sót gì.
-5. **Build.** Từng lát đỏ rồi xanh, mỗi lát một commit, hook luôn chạy. Gặp lựa chọn chưa ai chốt, agent dừng lại hỏi.
-6. **prove.** Chạy trên app thật theo Done means, có trước và sau.
-7. **code-review.** Từ commit đầu, theo hai trục Standards và Spec, thêm trục Risk cho cửa một chiều. Phát hiện Act on được sửa trong commit mới; trước mỗi lần sửa agent nêu cách sửa và cách khác gần nhất, còn cách khác thì hỏi bạn trước, như ở flow sửa bug, rồi chứng minh lại nếu hành vi đổi.
+1. **grill.** Tái dùng phạm vi đã chốt. Với kế hoạch còn mơ hồ, mỗi vòng tối đa ba câu. Với một quyết định mới, nêu dữ kiện, phương án, hệ quả và đề xuất rồi chờ bạn chọn.
+2. **Bản tóm tắt cuối.** Sau phỏng vấn, xác nhận quyết định, giả định, tiêu chí đạt và mục ngoài phạm vi. Khi còn thẻ mở, `ok` chưa chốt được thẻ.
+3. **Lựa chọn còn lại.** Chỉ chờ những quyết định có hệ quả hoặc chưa đủ căn cứ. Có thể tiếp tục việc độc lập.
+4. **Biên kiểm thử.** Dùng lại biên công khai đã kiểm được cùng hành vi. Thống nhất khi thay đổi độ bao phủ.
+5. **Build.** Làm từng lát đỏ rồi xanh. Commit khi được phép và giữ hook.
+6. **prove.** Dùng bằng chứng trên đúng phiên bản cuối. Ghi phần chưa kiểm, che dữ liệu nhạy cảm trước khi lưu hoặc gửi.
+7. **code-review.** Một reviewer độc lập có thể xét Standards và Spec riêng với thay đổi nhỏ. Rủi ro cao cần tách từng trục và bổ sung Risk. Xử lý các phát hiện Act on rồi kiểm lại hành vi bị ảnh hưởng.
 
 Việc của bạn: đọc hàng rào ở vòng đầu, trả lời câu hỏi, chọn phương án, rồi đọc câu trả lời cuối như mục [Đọc kết quả](#đọc-kết-quả).
 
@@ -96,24 +96,24 @@ Việc của bạn: đọc hàng rào ở vòng đầu, trả lời câu hỏi, 
 
 | Bạn muốn | Gõ |
 |---|---|
-| Nhận mọi đề xuất một dòng và câu hỏi thường trong tin | `ok` |
+| Xác nhận câu hỏi thường hoặc tóm tắt không còn thẻ mở | `ok` |
 | Chọn phương án cho một thẻ (thẻ không nhận `ok`) | `Choice 1: A` |
 | Đổi một câu hỏi | `Q2: B`, hoặc `Q3: chỉ theo email` |
-| Đổi một lựa chọn một dòng | `C3: 503` |
 | Bàn một thứ đang nằm ngoài phạm vi | `kéo P2 vào` |
 | Thôi hỏi, để agent tự chọn theo đề xuất | `đừng hỏi nữa, tự chọn đi` (lựa chọn khó đảo ngược vẫn chờ bạn; `làm tiếp đi` hay `ok theo đề xuất hết` chỉ là `ok`) |
 | Hỏi từng câu một | `hỏi từng câu một` |
-| Xem phương án cho một vấn đề bất kỳ | `/work:trade-offs <vấn đề>` |
-| Bỏ một bước lần này | `bỏ review lần này` (bước vẫn nằm trong todo với dòng `skip: <lý do>`) |
+| Chỉ muốn so sánh | `/work:start So sánh Redis và Postgres cho giỏ hàng, chỉ tư vấn` |
+| Chốt riêng một lựa chọn | `/work:grill Redis chậm thì chặn hay cho qua?` |
+| Bỏ bước tùy chọn | Nêu bước muốn bỏ. Agent báo phần chưa kiểm và vẫn giữ yêu cầu bắt buộc của dự án. |
 
 Đề xuất bạn đã nhận được tính là lựa chọn của bạn, nên không bị hỏi lại. Thẻ phương án là ngoại lệ có chủ đích: đó là chỗ chọn sai tốn nhất, nên nó cần chữ cái do chính bạn gõ. Bạn trả lời `ok`, `ok, làm tiếp đi` hay `ok theo đề xuất hết` cho một tin có thẻ thì agent hỏi lại chữ cái trong một dòng. Mỗi thẻ kết thúc bằng dòng Pick nhắc đúng điều này. Câu hiểu được theo hai nghĩa, như `đủ rồi`, thì agent hỏi lại bạn muốn thôi hỏi hay dừng việc.
 
 ## Đọc kết quả
 
-Mọi câu trả lời cuối đặt bằng chứng trước phần tóm tắt, để bạn gặp output thô trước khi gặp một câu viết hay. Câu trả lời cuối của flow tính năng, theo thứ tự:
+Khi đọc kết quả tính năng, kiểm tra các mục sau theo thứ tự.
 
 - **Not asked**: lựa chọn agent tự quyết trong lúc build, kể cả hành vi nó "suy ra" từ một luật đã chốt mà luật ấy còn cách hiểu khác. Agent lấy chúng từ danh sách Unasked của review, nơi người review kê mọi hành vi và lựa chọn trong diff rồi đối chiếu với điều đã chốt, và từ tên từng test nó đã thêm. Mỗi mục kèm cách làm khác, mục khó đảo ngược nhất đứng trước. Mục này nên là "none"; có gì ở đây thì xét nó trước khi merge. Bạn cũng nên tự lướt tên các test mới: đó là danh sách hành vi thật, và ngắn hơn diff.
-- **Evidence**: output thô hoặc đường dẫn bằng chứng, lấy từ commit cuối; điều chưa kiểm; rồi mới đến kết luận.
+- **Evidence** gồm bằng chứng đã lọc hoặc đường dẫn, trạng thái cuối, phần chưa kiểm và kết luận.
 - **Open**: việc còn chờ bạn quyết.
 - **Changed**: người dùng sẽ thấy gì, rồi người bảo trì kế tiếp nhận gì.
 - **Choices**: mỗi lựa chọn kỹ thuật và phương án đã chọn.
@@ -202,7 +202,7 @@ Thiếu điều nào, away nói ra và đề nghị chạy khi bạn ngồi xem.
 done: không còn caller cũ, mọi fixture của parser pass, API cũ đã xoá.
 ```
 
-away viết hợp đồng (mục tiêu, Done means, worktree riêng, quyền cấp trước, ngân sách, lối thoát, danh sách luôn dừng, chỉ thị thường trực) và hỏi những lựa chọn kỹ thuật đã thấy trước. Nó đọc lại hợp đồng cho bạn, và chỉ bắt đầu khi bạn nói `go`.
+`away` ghi hợp đồng, chờ lệnh `go` và truyền hạn giờ kèm múi giờ hoặc số đơn vị hay lượt thử còn lại vào từng brief. Phát hiện ngoài phạm vi được ghi nhận để xử lý sau. Hết ngân sách thì dừng và ghi rõ mục tiêu còn thiếu.
 
 Sáng hôm sau, đọc `report.md` theo thứ tự:
 
@@ -225,12 +225,11 @@ retro không đổi gì cho tới khi bạn chọn.
 
 ## Các skill chạy ngầm
 
-Mười skill này agent tự dùng khi cần; bạn cũng gọi tay được.
+Agent có thể tự nạp chín skill dưới đây. Bạn cũng có thể gọi từng skill trực tiếp.
 
 | Skill | Agent dùng khi |
 |---|---|
-| `grill` | Việc còn mù mờ, hoặc bạn bảo hỏi cho rõ |
-| `trade-offs` | Sắp viết code chốt một cách làm, hoặc bạn hỏi phương án |
+| `grill` | Phạm vi chưa rõ hoặc có quyết định quan trọng chưa chốt |
 | `glossary` | Một thuật ngữ được đặt ra hay đổi nghĩa, hoặc một quyết định khó đảo ngược vừa chốt. Nó hỏi bạn một lần trước khi tạo GLOSSARY.md hay `docs/adr/` |
 | `tdd` | Build hay sửa hành vi bằng test trước |
 | `prove` | Trước khi nói xong, đã sửa, đã chạy |
@@ -250,7 +249,7 @@ Ví dụ, bạn đang sửa lỗi một khách bấm hai lần và nhận hai đ
 |---|---|
 | “Yêu cầu tạo đơn đi qua những bước nào?” | `teach` lần theo code. Nếu bạn hỏi lý do thiết kế, agent tìm lịch sử thay đổi và ghi rõ điều còn chưa biết. |
 | “Idempotency key là gì?” | `explain-term` nêu nghĩa, so sánh, vị trí trong dự án và cách thử gửi lại cùng yêu cầu. |
-| “Tra xem API đặt hàng hỗ trợ gửi lại yêu cầu trong bao lâu.” | `research` lưu câu trả lời có nguồn và phiên bản. Điều nào chưa tìm được sẽ ghi riêng. |
+| “Tra xem API đặt hàng hỗ trợ gửi lại yêu cầu trong bao lâu.” | `research` trả lời kèm nguồn và phiên bản. Chỉ lưu ghi chú khi cần và có quyền ghi. |
 | `/work:reframe` Khách bấm lại khi mạng chậm, tôi muốn chỉ có một đơn. | Tên bài toán, cách phân biệt với các lỗi gần giống và mô tả viết lại. |
 | `/work:interrogate` Kiểm tra thiết kế xử lý yêu cầu trùng. | Những lỗi tái hiện được, lệnh đã chạy, kết quả và phần chưa xác minh. |
 | `/work:swarm coverage` Thử gửi đồng thời, mất mạng và gửi lại sau khi hết hạn. | Bảng bằng chứng cho từng kịch bản. Phần thiếu kết quả được ghi rõ. |
@@ -264,10 +263,10 @@ Ba lệnh `reframe`, `interrogate` và `swarm` chỉ chạy khi bạn gọi. Dù
 1. Làm tiếp, nếu pha sau cần nguyên văn pha này và còn đủ chỗ.
 2. Xoá ngữ cảnh, nếu không còn gì cần.
 3. Bàn giao, nếu việc chuyển sang công cụ, thư mục hay người khác.
-4. Gửi một subagent, nếu việc sau chạy độc lập được.
+4. Giao agent con khi lợi ích tách ngữ cảnh hoặc chạy song song đủ lớn.
 5. Còn lại thì nén, kèm ghi chú pha sau cần gì.
 
-Bản 0.6.2 có 10 mô tả skill có thể tự nạp. AGENTS.md của repo cũng chiếm một phần ngữ cảnh. Thân skill chỉ nạp khi dùng. Phần tốn nhiều nhất là các subagent của `prove` và `code-review`; với việc thật nhỏ, flow thay đổi nhỏ bỏ được cả hai.
+Bản 0.8.0 có 9 mô tả tự nạp và 12 lệnh gọi tay trên Pi. Việc nhỏ có thể làm trong một phiên. Tách người kiểm khi rủi ro, người dùng hoặc chính sách yêu cầu.
 
 ## Trong buổi phỏng vấn AI coding
 
@@ -302,7 +301,7 @@ Người phỏng vấn thường xem cách bạn dẫn agent và kiểm việc c
 Gõ các câu sau cho agent, theo thứ tự. Chúng mang theo năm thói quen chính của bộ:
 
 1. "Nhắc lại mục tiêu bằng lời của bạn, nói cái gì trong và ngoài phạm vi, rồi hỏi tôi tối đa ba câu, mỗi câu kèm đề xuất."
-2. "Trước khi code, liệt kê mọi lựa chọn kỹ thuật có từ hai cách làm. Lựa chọn lớn thì kẻ bảng 2 đến 4 phương án với cái được, cái mất và lúc nó hỏng; lựa chọn nhỏ thì một dòng. Chờ tôi chọn."
+2. "Hỏi trước quyết định có hệ quả. Với chi tiết nội bộ dễ đảo ngược, theo tiền lệ rõ ràng trong repo."
 3. "Viết test đỏ trước, cho tôi xem nó đỏ, rồi mới sửa. Mỗi lát xanh một commit."
 4. "Chứng minh trên app đang chạy, cho tôi xem output trước và sau."
 5. "Liệt kê mọi lựa chọn bạn tự quyết mà chưa hỏi tôi."
@@ -311,7 +310,7 @@ Buổi phỏng vấn bằng tiếng Anh:
 
 ```text
 1. Restate the goal in your own words, say what is in and out of scope, then ask me at most three questions, each with your recommended answer.
-2. Before writing code, list every technical choice that has two or more viable ways. For big ones, give a table of 2 to 4 options with what each wins, what it costs and when it breaks; small ones get one line. Wait for my pick.
+2. Ask before consequential choices. Follow established precedent for reversible local details.
 3. Write the failing test first and show me it fails, then fix. Commit each green slice.
 4. Prove it on the running app: show me the output before and after.
 5. List every choice you made without asking me.
@@ -326,7 +325,7 @@ Buổi phỏng vấn bằng tiếng Anh:
 | Pi | `/skill:start <việc>` | Chưa cài extension thì không có subagent: review và chứng minh mang nhãn `self-reviewed`, `self-checked`. |
 | Copilot CLI | `Use the /start skill: <việc>` | `copilot skill list` cho danh sách skill. |
 | Cursor | cách gọi skill của Cursor | Có một báo lỗi chưa kết luận về cờ ẩn với `.agents/skills/`. |
-| Gemini CLI, OpenCode, Amp | cách gọi skill của agent đó | Bỏ qua cờ ẩn, nên cả 16 mô tả vào ngữ cảnh. Câu tự canh giữ `away` và `setup` không tự chạy. Muốn gọn thì cài bằng skills.sh và chỉ chọn skill cần. |
+| Gemini CLI, OpenCode, Amp | cú pháp của agent | Các phiên bản thử trước đây bỏ qua cờ ẩn. Giữ câu tự kiểm ở lệnh gọi tay. |
 
 ## Theo model: Mythos và Fable 5.2
 
@@ -336,7 +335,7 @@ Bộ này được chạy thử chủ yếu trên Opus 5.5. Ngày 14/11/2026, fl
 - **Model nào viết code là chuyện chi phí, và là lựa chọn của bạn.** Bộ này không gắn với model nào. Để tham khảo: [pstack](https://github.com/cursor/plugins/tree/main/pstack) bản 0.15.49 (28/11/2026) mặc định để Opus 5.5 ở `xhigh` viết code, chỉ dùng Fable 5.2 ngoài hội đồng review khi người dùng gọi tên nó hoặc sau hai lần Opus trượt cùng một việc, và không cho vai nào chạy trên `xhigh`.
 - **Trả lời agent cho cụ thể.** Hướng dẫn của Anthropic khuyên trả lời "Yes, run the migration on staging" thay cho "go". Chữ cái trên thẻ là đúng việc đó; với lời đồng ý cho một việc khó đảo ngược, hãy gõ rõ việc bạn cho phép.
 - **Trong lúc chờ bạn, agent làm tiếp phần không phụ thuộc câu trả lời.** Ở lần chạy thử, nó viết xong test hồi quy trong khi chờ chữ cái. Nó không đổi code trước khi bạn chọn; nếu thấy khác, đó là lỗi cần báo.
-- **`prove` có thể chỉ tự kiểm.** Ở lần chạy thử, 5.2 không mở subagent nào và ghi đúng nhãn `self-checked`. Subagent trên model này đắt, nên đây là lựa chọn của bạn: với thay đổi quan trọng, gõ "prove lại bằng một subagent ngữ cảnh mới". Nếu harness cho chọn model của subagent, đặt model rẻ hơn hoặc effort `low` cho người review.
+- **Kiểm độc lập.** Ở lượt thử cũ, 5.2 tự kiểm và ghi `self-checked`. Từ 0.7.0, khi bắt buộc kiểm độc lập mà không có người kiểm, kết luận là INCONCLUSIVE.
 - **Đừng thêm câu "bạn là chủ codebase này" vào CLAUDE.md hay AGENTS.md** khi bạn muốn agent đổi ít và hỏi trước. Theo Anthropic, câu đó làm model tự gộp code và sửa thêm ngoài yêu cầu, và một luật giới hạn phạm vi không triệt được nó.
 - **Viết luật có phạm vi và lý do.** 5.2 hiểu "never" là tuyệt đối và theo sát mọi lời dặn thận trọng. Viết "hỏi trước khi xoá tệp" thay cho "không bao giờ xoá tệp", và khi chạy `retro`, xoá những luật đã hết lý do thay vì chỉ thêm luật mới.
 - **Agent im lặng lâu là bình thường.** Ở lần chạy thử có đoạn 23 lần gọi công cụ liền nhau không kèm chữ nào. Danh sách việc của `start` là thứ để theo dõi; harness nào hiện được cập nhật trong khối thinking thì bật lên.
@@ -346,8 +345,8 @@ Bộ này được chạy thử chủ yếu trên Opus 5.5. Ngày 14/11/2026, fl
 
 | Thấy | Làm |
 |---|---|
-| Agent hỏi nhiều quá | Trả lời `ok` cho mọi dòng đề xuất (thẻ vẫn cần chữ cái), hoặc `đừng hỏi nữa, tự chọn đi`: cửa hai chiều lấy đề xuất, cửa một chiều vẫn chờ bạn. Vẫn nặng thì hạ ngưỡng của `trade-offs` xuống chỉ lựa chọn cỡ thẻ; lý do ở [DECISIONS mục 23](DECISIONS.md#23-mọi-lựa-chọn-kỹ-thuật-thuộc-về-người-dùng). |
-| Agent tự chọn một giải pháp | Gõ `/work:trade-offs <lựa chọn đó>` để có thẻ phương án, rồi xem mục Not asked. Trục Spec của review cũng bắt lựa chọn không ai chốt, trong danh sách Unasked. |
+| Agent hỏi nhiều quá | Nêu rõ phần muốn giao quyền. Việc khó đảo ngược vẫn cần bạn duyệt. |
+| Agent tự chọn một giải pháp | Dùng `/work:grill` để xét lại quyết định và xem mục Not asked. Trục Spec đối chiếu thay đổi với quyết định đã chốt. |
 | Câu hỏi lan ra ngoài phạm vi | Nói nó nằm ngoài hàng rào; nó phải về danh sách Parked. |
 | Skill không được nạp | Gọi tên skill. Nếu Claude Code bỏ qua câu "Load the `x` skill" hai lần, xem [DECISIONS mục 3](DECISIONS.md#3-câu-dùng-để-ghép-skill). |
 | `prove` ra INCONCLUSIVE cho hành vi người dùng thấy | Chạy `create-verify` để có skill lái app. |

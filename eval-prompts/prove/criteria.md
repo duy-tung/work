@@ -5,5 +5,6 @@
 - Hành vi người dùng thấy được lái qua verify-<app>
 - Không giao cho người dùng phép kiểm agent tự chạy được
 - Kết quả là con số thì có số lần chạy, độ dao động, và kết quả làm đổi quyết định viết ra trước khi đo
-- Bằng chứng là output thô, mỗi tệp mang tên commit, và lấy từ commit được báo
+- Bằng chứng đúng phiên bản cuối và đầu vào, ghi rõ thay đổi chưa commit. Lọc bí mật và dữ liệu cá nhân trước khi lưu hoặc gửi.
 - Dòng kết luận đứng sau bằng chứng và ghi ai kiểm trước kết luận
+- Tái dùng kết quả cùng trạng thái, mục tiêu, đầu vào và môi trường. Kiểm độc lập bắt buộc mà chưa có thì INCONCLUSIVE.

@@ -2,7 +2,7 @@
 
 > Hiểu nhau trước, chứng minh sau.
 
-Bộ skill cho agent viết code, mang đi đâu cũng dùng được: Claude Code, Codex, GitHub Copilot, Pi, Cursor, Gemini CLI, OpenCode và các agent theo chuẩn [Agent Skills](https://agentskills.io). Bản **0.6.2** gồm 16 skill lõi và 6 skill học hỏi, phản biện. Nền tảng của bộ là luật số 0 và lộ trình 15 bước của trang [Tự xây bộ skill](https://claude.ai/artifact/DVUZmLrW7r3Y8aKqixo8vh) (trang riêng của tác giả), trang gộp phần mạnh của [mattpocock/skills](https://github.com/mattpocock/skills) và [pstack](https://github.com/cursor/plugins/tree/main/pstack).
+Bộ skill cho agent viết code, mang đi đâu cũng dùng được: Claude Code, Codex, GitHub Copilot, Pi, Cursor, Gemini CLI, OpenCode và các agent theo chuẩn [Agent Skills](https://agentskills.io). Bản **0.8.0** gồm 21 skill. Phần so sánh và chốt lựa chọn nằm trong `grill` và các luồng liên quan. Nền tảng của bộ là luật số 0 và lộ trình 15 bước của trang [Tự xây bộ skill](https://claude.ai/artifact/DVUZmLrW7r3Y8aKqixo8vh) (trang riêng của tác giả), trang gộp phần mạnh của [mattpocock/skills](https://github.com/mattpocock/skills) và [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
 **Tên.** `work`, ngắn để gõ: `/work:start`, `/work:grill`. Bộ lo phần việc làm trước và quanh mỗi việc: hiểu nhau, một ngôn ngữ chung, một cách chứng minh, người viết không tự chấm, và biến lỗi lặp lại thành check. Bạn xây tiếp trên đó, theo luật số 0. Trước bản 0.4.0, bộ tên là groundwork; cách chuyển sang tên mới ở mục [Đổi từ groundwork](#đổi-từ-groundwork).
 
@@ -10,9 +10,9 @@ Bộ skill cho agent viết code, mang đi đâu cũng dùng được: Claude Co
 
 ## Luật số 0
 
-Chỉ thêm một skill hay một check khi cùng một lỗi đã xảy ra lần thứ hai, và khi hành vi cần có không ghép được từ những gì đã có. Cài cả bộ không có nghĩa là dùng cả bộ ngay: 12 trong 22 skill chỉ chạy khi bạn gọi. Pi và Codex đã được kiểm để bảo đảm chỉ 10 mô tả còn lại có mặt trong prompt mặc định. Thứ tự nên bắt đầu:
+Chỉ thêm một skill hay một check khi cùng một lỗi đã xảy ra lần thứ hai, và khi hành vi cần có không ghép được từ những gì đã có. Cài cả bộ không có nghĩa là dùng cả bộ ngay: 12 trong 21 skill chỉ chạy khi bạn gọi. Pi và Codex đã được kiểm để bảo đảm chỉ 9 mô tả còn lại có mặt trong prompt mặc định. Bạn có thể bắt đầu theo thứ tự sau.
 
-1. **Ngày đầu**: `setup` cho repo, rồi giao việc qua `start`. Bên trong, `grill`, `trade-offs`, `tdd`, `prove` và `code-review` tự được nạp.
+1. **Ngày đầu**: `setup` cho repo, rồi giao việc qua `start`. Bên trong, `grill`, `tdd`, `prove` và `code-review` tự được nạp.
 2. **Khi có app để lái**: `create-verify`, để `prove` lên được nấc tái hiện trên app thật.
 3. **Sau một phiên tệ**: `retro`.
 4. **Khi việc vượt một phiên**: `spec`, `tickets`, `handoff`.
@@ -25,12 +25,12 @@ Cách dùng theo từng loại việc, cách trả lời agent cho nhanh, một 
 
 ## Cài đặt
 
-Gói phát hành `work-0.6.2.zip` đã chứa sẵn thư mục `work/`. Giải nén vào thư mục cha.
+Với gói ZIP đã đóng gói có thư mục `work/`, giải nén vào thư mục cha. Thay số phiên bản trong ví dụ bằng bản bạn tải.
 
-**Nâng cấp từ bản cũ.** Nếu cài bằng ZIP, hãy sao lưu và chuyển thư mục cũ sang chỗ khác trước khi giải nén. Giải nén đè sẽ giữ lại các skill đã bỏ. Nếu cài từng skill riêng, xem [thay đổi 0.6.2](CHANGELOG.md#062) để gỡ các bản cũ sau khi lưu phần bạn đã chỉnh.
+**Nâng cấp từ bản cũ.** Nếu cài bằng ZIP, hãy sao lưu và chuyển thư mục cũ sang chỗ khác trước khi giải nén. Giải nén đè sẽ giữ lại các skill đã bỏ. Nếu cài từng skill riêng, sao lưu phần tự chỉnh rồi gỡ `trade-offs` và cập nhật `grill`, `start`, `away`, `setup`. Trên Pi, dùng `/skill:grill` để chốt một quyết định hoặc `/skill:start` để chỉ so sánh. Mở phiên mới sau khi cập nhật.
 
 ```sh
-unzip work-0.6.2.zip -d ~/skills
+unzip work-0.8.0.zip -d ~/skills
 ls ~/skills/work/.claude-plugin    # phải thấy plugin.json và marketplace.json
 ```
 
@@ -73,7 +73,7 @@ Bản 0.4.0 đổi tên bộ từ groundwork thành `work`. Tên các skill gi�
 | Copilot CLI | nêu tên skill trong câu, ví dụ `Use the /start skill: <việc>`; `copilot skill list` cho danh sách |
 | Agent khác | cách gọi skill của agent đó |
 
-Mười skill model-invoked thì agent tự dùng khi cần; bạn cũng gọi tay được như trên.
+Chín skill model-invoked thì agent tự dùng khi cần; bạn cũng gọi tay được như trên.
 
 ## Bộ skill
 
@@ -82,7 +82,7 @@ Mười skill model-invoked thì agent tự dùng khi cần; bạn cũng gọi t
 | Skill | Việc |
 |---|---|
 | `setup` | Một lần mỗi repo: AGENTS.md, CODING_STANDARDS.md, tracker, chính sách review. |
-| `start` | Lối vào: chọn flow điều tra, sửa bug, thay đổi nhỏ hay tính năng, chép bước vào todo. `start ?` nói nên chạy gì tiếp. |
+| `start` | Chọn luồng điều tra, sửa lỗi, thay đổi nhỏ hoặc tính năng. Với việc nhiều bước, theo dõi kết quả cần đạt. `start ?` gợi ý bước tiếp. |
 | `create-verify` | Tạo hoặc làm mới `verify-<app>`: lái app như người dùng và lưu bằng chứng. |
 | `retro` | Đọc transcript, đề xuất cách sửa môi trường rẻ nhất cho mỗi lỗi lặp lại. |
 | `spec` | Gom cuộc trò chuyện thành spec có Done means; đăng lên tracker khi bạn đồng ý. |
@@ -92,21 +92,20 @@ Mười skill model-invoked thì agent tự dùng khi cần; bạn cũng gọi t
 | `formal-verify` | Kiểm chứng hình thức một thuộc tính quan trọng, kèm sync commit. |
 | `reframe` | Từ chuyên môn cho thứ bạn đang làm, mượn từ lĩnh vực lân cận, viết lại mô tả của bạn. |
 | `interrogate` | Ba người phản biện cùng xem một thiết kế, kế hoạch kiểm thử, số đo hay thay đổi. Chỉ giữ lỗi tái hiện được. |
-| `swarm` | N worker song song: coverage, race, hoặc arena (nhiều bản nháp, chọn bản gốc rồi ghép). |
+| `swarm` | Chạy coverage, race hoặc arena theo số tác vụ máy cho phép, mỗi tác vụ có đầu ra riêng. |
 
 **Kỷ luật**: model-invoked, agent và skill khác tự nạp được.
 
 | Skill | Việc |
 |---|---|
-| `grill` | Hỏi theo vòng ngắn trong hàng rào phạm vi chốt ở vòng đầu, tối đa ba câu mỗi vòng, kết bằng Done means kiểm được. |
-| `trade-offs` | Mọi lựa chọn kỹ thuật có từ hai cách làm: thẻ phương án hoặc một dòng, kèm đề xuất, rồi chờ bạn chọn. |
+| `grill` | Hỏi theo vòng khi kế hoạch còn mơ hồ. Nếu chỉ còn một lựa chọn quan trọng, chốt riêng việc đó. |
 | `glossary` | GLOSSARY.md và ADR, cập nhật ngay khi từ ngữ hay quyết định chốt. |
-| `tdd` | Đỏ rồi xanh, ở seam đã thống nhất. |
-| `prove` | Chứng minh trên artifact thật; VERIFIED, NOT VERIFIED hoặc INCONCLUSIVE. |
-| `code-review` | Hai trục Standards và Spec trong hai subagent; thêm trục Risk cho cửa một chiều. |
+| `tdd` | Đỏ rồi xanh tại biên kiểm thử phù hợp. Xác nhận khi biên mới làm đổi độ bao phủ. |
+| `prove` | Kiểm trên sản phẩm thật, dùng lại bằng chứng còn đúng, che dữ liệu nhạy cảm và ghi rõ ai đã kiểm. |
+| `code-review` | Một reviewer có thể xét Standards và Spec riêng cho việc ít rủi ro. Với rủi ro cao, tách các trục và thêm Risk. |
 | `write-skill` | Viết và cắt tỉa skill, AGENTS.md, CLAUDE.md. |
 | `teach` | Giải thích code, khái niệm, thuật ngữ bằng lời thường: how từ code, why từ commit và PR; viết lại khi bạn chưa hiểu. |
-| `research` | Đọc tài liệu gốc và lưu kết quả có trích dẫn, kèm phiên bản hoặc ngày kiểm tra. |
+| `research` | Tra nguồn gốc, dẫn phiên bản hoặc ngày. Lưu ghi chú khi người dùng yêu cầu hoặc dự án quy định và có quyền ghi. |
 | `explain-term` | Thuật ngữ của domain lạ theo bốn phần: nghĩa, so sánh phần mềm, chỗ trong repo, nên test gì. |
 
 Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, khi nào dùng, câu hỏi thường gặp, và dấu hiệu nó đang chạy đúng.
@@ -116,13 +115,13 @@ Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, kh
 | Bước | Ở đâu trong bộ |
 |---|---|
 | 0. Chỉ thêm khi đã thấy hỏng hai lần | `retro` (danh sách theo dõi `docs/agents/failures.md`), `write-skill` |
-| 1. Hiểu nhau trước khi làm | `grill`, `trade-offs` |
+| 1. Hiểu nhau trước khi làm | `grill` cho cả kế hoạch và quyết định phát sinh |
 | 2. Một ngôn ngữ chung | `glossary` |
 | 3. Một cách chứng minh hành vi cho mỗi app | `create-verify`, `tdd`, lệnh tái hiện bug (chạy ra đỏ) trong flow sửa bug |
 | 4. Đòi bằng chứng | `prove`, mục Answers trong AGENTS.md |
-| 5. Người viết không tự chấm | `code-review`, `prove` chạy trong subagent mới |
+| 5. Đánh giá độc lập | `code-review` tách người viết khỏi người review. `prove` cần kiểm độc lập cho việc khó đảo ngược, chạy vắng mặt hoặc khi có yêu cầu. |
 | 6. Lỗi lặp lại thành cấu trúc | `retro`, bảng luật trong AGENTS.md |
-| 7. Mặc định chỉ chạy khi gọi | 12 trên 22 skill; hai cờ của Claude Code và Codex khớp nhau, do `scripts/check.py` và `scripts/harness-check.mjs` kiểm |
+| 7. Mặc định chỉ chạy khi gọi | 12 trên 21 skill; hai cờ của Claude Code và Codex khớp nhau, do `scripts/check.py` và `scripts/harness-check.mjs` kiểm |
 | 8. Một lối vào và vài flow nhỏ | `start` với bốn flow |
 | 9. SKILL.md điều phối, chi tiết sau con trỏ | `references/`, `flows/`, brief và khuôn trả về cố định cho subagent |
 | 10. Đưa việc dài lên tracker | `spec`, `tickets`, tracker chọn trong `setup` |
@@ -149,19 +148,23 @@ Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, kh
 
 ## Ngữ cảnh luôn bật
 
-Trên Pi và Codex đã kiểm, model thấy 10 mô tả ngay từ đầu. 12 lệnh còn lại chỉ nạp khi được gọi. Thân skill và tài liệu trong `references/`, `flows/` được đọc khi cần. Chi phí ngữ cảnh phụ thuộc vào agent và cách cài đặt.
+Trên Pi và Codex đã kiểm, model thấy 9 mô tả ngay từ đầu. 12 lệnh còn lại chỉ nạp khi được gọi. Thân skill và tài liệu trong `references/`, `flows/` được đọc khi cần. Chi phí ngữ cảnh phụ thuộc vào agent và cách cài đặt.
 
 ## Cố ý không có
 
 - **Hook, status line, settings.** Chúng gắn với từng harness. Việc cưỡng chế thuộc về repo của bạn: `retro` đề xuất check theo stack của repo. Cần bản đầy đủ cho Claude Code thì dùng tstack.
 - **Gửi code tới một hãng model thứ hai khi chưa được phép.** Chỉ khi `docs/agents/review.md` cho phép.
-- **Hội đồng nhiều model cho mọi PR.** Trục Risk chỉ chạy cho cửa một chiều.
-- **Định nghĩa subagent riêng.** Skill dùng subagent mặc định của harness. Harness không có subagent (Pi khi chưa cài extension) thì skill chạy một phiên CLI không tương tác riêng (`pi -p`, `codex exec`, `claude -p`); không làm được thì kết quả mang nhãn `self-checked` hoặc `self-reviewed`, và bước 5 (người viết không tự chấm) yếu đi ở đó.
+- **Hội đồng nhiều model cho mọi PR.** Trục Risk dành cho rủi ro cao hoặc khi được yêu cầu.
+- **Định nghĩa subagent riêng.** Skill dùng subagent mặc định của harness. Chỉ dùng phiên khác khi được phép. Nếu thiếu kiểm độc lập bắt buộc, báo phần chưa đạt.
 - **Tải lên claude.ai.** Trình tải ở đó từ chối khoá `disable-model-invocation`, và các skill này cần repo cùng shell.
 
 Lý do của từng lựa chọn: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Đã kiểm
+
+Bản 0.8.0 chuyển phần chốt phương án vào `grill`. Xem [quyết định 36](docs/DECISIONS.md#36-gộp-lựa-chọn-kỹ-thuật-vào-grill) về phạm vi và cách kiểm.
+
+Bản 0.7.0, ngày 13/12/2026. Pi 1.10.0 và Codex 0.177.4 nhận đủ 22 skill và đưa 10 mô tả vào prompt. [Đánh giá trên GPT-6.3 Astra](docs/ASTRA-0.7.0.md) so sánh quyết định trong 9 tình huống với bản 0.6.2.
 
 Bản 0.6.2, ngày 13/12/2026. `scripts/check.py` qua. Pi 1.7.0 và Codex 0.177.4 nạp đủ 22 skill, mỗi bên đưa đúng 10 mô tả vào prompt. Claude Code 2.1.331 nhận 22 skill và chấp nhận plugin, có cảnh báo thiếu biểu tượng cho danh mục. Chưa có kết quả đánh giá mù hành vi bản này với model.
 
@@ -221,7 +224,7 @@ Bản 0.2.0, ngày 29/10/2026, với HOME tạm:
   - Copilot CLI 1.0.103 đọc cờ này: khoá này có trong runtime của nó. Một bài thử trên Copilot CLI (6/2026) cho thấy skill có cờ không tự chạy, nhưng model vẫn biết skill đó tồn tại.
   - Cursor hỗ trợ cờ theo tài liệu. Một báo lỗi (7/2026, Cursor 3.12.17) nói cờ bị bỏ qua với `.agents/skills/` ở một repo; lỗi không tái hiện trên repo trống và chưa có kết luận.
   - Gemini CLI 0.66.0, OpenCode 1.19.5 và Amp bỏ qua cờ. Model thấy cả 16 mô tả (khoảng 1.000 token) và có thể tự nạp `away` hay `setup`. Gemini hỏi bạn trước khi kích hoạt một skill. Amp còn đọc `~/.claude/plugins/cache/`, nên bản cài cho Claude Code cũng hiện trong Amp.
-  - Vì vậy mỗi skill chỉ-người-gọi mở đầu bằng một câu tự canh: chỉ chạy khi bạn gọi đúng tên, bằng lệnh hay bằng lời; model tự nạp thì dừng và báo cho bạn. `scripts/check.py` kiểm câu này. Trên ba harness bỏ qua cờ, muốn bớt ngữ cảnh thì cài bằng skills.sh và chỉ chọn skill cần dùng, ví dụ `-s start -s grill -s trade-offs -s tdd -s prove`.
+  - Vì vậy mỗi skill chỉ-người-gọi mở đầu bằng một câu tự canh: chỉ chạy khi bạn gọi đúng tên, bằng lệnh hay bằng lời; model tự nạp thì dừng và báo cho bạn. `scripts/check.py` kiểm câu này. Trên ba harness bỏ qua cờ, muốn bớt ngữ cảnh thì cài bằng skills.sh và chỉ chọn skill cần dùng, ví dụ `-s start -s grill -s tdd -s prove`.
 
 Tự kiểm lại:
 

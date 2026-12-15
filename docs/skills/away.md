@@ -2,7 +2,7 @@
 
 ## Nó làm gì
 
-Chạy việc khi bạn vắng, theo một hợp đồng viết trước: mục tiêu, Done means kiểm được, worktree riêng, quyền cấp trước, ngân sách, lối thoát, danh sách luôn dừng, và chỉ thị thường trực. Sau khi bạn nói "go", away tạo branch `away/<slug>` trong một worktree riêng nằm cạnh thư mục repo (không nằm bên trong) và ghi đường dẫn vào hợp đồng. Mỗi đơn vị việc do một subagent mới làm trong worktree đó; một subagent khác chứng minh nó; `code-review` chạy. Đơn vị được giữ khi phép kiểm của chính nó đạt VERIFIED và Done means không tệ đi; không thì bị revert. Mỗi quyết định thành một dòng trong `decisions.tsv`, chỉ ghi thêm. Lựa chọn kỹ thuật thấy trước được hỏi lúc viết hợp đồng và ghi vào chỉ thị thường trực. Lựa chọn gặp giữa chừng đi theo `trade-offs`: cửa hai chiều thì lấy đề xuất và ghi log kèm từ để đảo lại; cửa một chiều thì phần việc phụ thuộc nó bị bỏ khỏi lần chạy, phần còn lại chạy tiếp, và thẻ nằm trong báo cáo. Ticket xong được tính là xong cho frontier của lần chạy; away chỉ nhận và bình luận trên issue khi hợp đồng cho phép, và issue đóng khi code lên nhánh mặc định (pull request của lần chạy ghi `Closes #<n>` nếu được phép mở, không thì báo cáo liệt kê). Cuối buổi: đối chiếu log với transcript, một người đọc thứ hai soát log, rồi viết báo cáo buổi sáng có mục Attention.
+Chạy việc khi bạn vắng, theo một hợp đồng viết trước: mục tiêu, Done means kiểm được, worktree riêng, quyền cấp trước, ngân sách, lối thoát, danh sách luôn dừng, và chỉ thị thường trực. Sau khi bạn nói "go", away tạo branch `away/<slug>` trong một worktree riêng nằm cạnh thư mục repo (không nằm bên trong) và ghi đường dẫn vào hợp đồng. Mỗi đơn vị việc do một subagent mới làm trong worktree đó; một subagent khác chứng minh nó; `code-review` chạy. Đơn vị được giữ khi phép kiểm của chính nó đạt VERIFIED và Done means không tệ đi; không thì bị revert. Mỗi quyết định thành một dòng trong `decisions.tsv`, chỉ ghi thêm. Lựa chọn kỹ thuật thấy trước được hỏi lúc viết hợp đồng và ghi vào chỉ thị thường trực. Trước khi chạy, `grill` giúp chốt các điểm còn mở. Giữa chừng, chỉ tự chọn mặc định an toàn trong quyền đã cấp và ghi cách đảo lại. Hoãn việc cần duyệt cùng phần phụ thuộc, báo phương án và tiếp tục phần độc lập. Ticket xong được tính là xong cho frontier của lần chạy; away chỉ nhận và bình luận trên issue khi hợp đồng cho phép, và issue đóng khi code lên nhánh mặc định (pull request của lần chạy ghi `Closes #<n>` nếu được phép mở, không thì báo cáo liệt kê). Cuối buổi: đối chiếu log với transcript, một người đọc thứ hai soát log, rồi viết báo cáo buổi sáng có mục Attention.
 
 Với từng ticket, `away` đọc cả spec cha nếu có, đưa lựa chọn kỹ thuật và phạm vi kiểm thử vào brief. Một liên kết hỏng hay hai yêu cầu trái nhau khiến phần việc liên quan được hoãn và ghi vào nhật ký. Ticket độc lập vẫn chạy bình thường.
 
@@ -30,16 +30,16 @@ away điền hợp đồng, đọc lại cho bạn, và chỉ bắt đầu khi b
 
 ## Harness không có subagent
 
-Worker và người đọc thứ hai chạy trong một phiên CLI không tương tác riêng (`claude -p`, `codex exec`, `pi -p`). Không làm được vậy thì agent tự làm và báo cáo ghi rõ điều đó, vì khi ấy người viết và người chấm là một.
+Chỉ dùng phiên riêng nếu môi trường cho phép. Nếu thiếu người kiểm độc lập bắt buộc, báo INCONCLUSIVE và không chấp nhận kết quả đó.
 
 ## Worker hỏng hay đứng
 
-away thử lại theo nguyên nhân: thu hẹp phạm vi khi hết ngữ cảnh hay bộ nhớ, giữ nguyên brief khi rớt kết nối, đổi model khi công cụ lỗi. Sau hai lần thử lại, đơn vị bị bỏ, ghi log, và lần chạy đi tiếp quanh nó. Một kết luận chỉ áp cho một commit: đơn vị nhận thêm commit sau review thì được chứng minh lại. Báo cáo lấy trạng thái pull request trực tiếp từ forge (`gh pr view`, `gh pr checks`), không từ lời báo của worker.
+Thử lại tối đa hai lần trong ngân sách. Thu hẹp việc khi hết ngữ cảnh, giữ brief khi mất kết nối. Khi công cụ bị lỗi, báo trở ngại và giữ model cùng quyền hiện có. Giao rõ hạn giờ kèm múi giờ hoặc số đơn vị hay lần thử còn lại. Ghi vào nhật ký các lỗi ngoài hợp đồng để xét sau, không tự sửa.
 
 ## Câu hỏi thường gặp
 
 **Cho chạy 4 tiếng được không?**
-Thời lượng không phải điều kiện xong; nó chỉ là ngân sách. Hãy cho một phép kiểm đạt hoặc trượt.
+Được. Hợp đồng cần cả mốc kết thúc kèm múi giờ và điều kiện đạt. Dừng khi hết ngân sách dù chưa đạt, ghi phần còn mở và đường dẫn bằng chứng.
 
 **Có tốn token không?**
 Có. Một vòng lặp chưa đáng tin chỉ đốt token nhanh hơn, vì vậy có bước kiểm bốn điều kiện trước khi chạy.
