@@ -13,11 +13,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Skill set rules
         run: python3 scripts/check.py
+      - name: Release trail against the target branch
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 scripts/check.py --base "origin/$BASE_REF"
+      - name: Each rule goes red when broken
+        run: python3 -m unittest scripts/test_check.py
 
   harnesses:
     runs-on: ubuntu-latest

@@ -1,6 +1,15 @@
 # Changelog
 
-Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. Từ 0.6.2, `scripts/check.py` đối chiếu phiên bản trong `package.json` với cả hai tệp ở `.claude-plugin/`.
+Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. Từ 0.6.2, `scripts/check.py` đối chiếu phiên bản trong `package.json` với cả hai tệp ở `.claude-plugin/`. Từ 0.8.1, với `--base <nhánh đích>`, nó còn đòi bump phiên bản cho mọi thay đổi và một dòng cho mỗi skill bị bỏ hay đổi tên.
+
+## 0.8.1
+
+17/12/2026. Giữ nguyên 21 skill và cách gọi. Chỉ đổi phần dùng để bảo trì repo.
+
+- `AGENTS.md` cho chính repo này, chỉ hai đoạn: repo là gì và chạy `scripts/check.py` thế nào. Bỏ câu bảo đọc DECISIONS trước khi sửa skill. Lý do ở quyết định 37 và [phép thử bỏ chữ](docs/ABLATION-0.8.1.md).
+- `scripts/check.py` kiểm thêm năm luật đang nằm trong chữ: trang docs có đủ năm mục theo thứ tự, hai bảng của README khớp cờ gọi, skill viết tiếng Anh và docs viết tiếng Việt, mô tả model-invoked không quá 350 ký tự, và vết phát hành khi chạy với `--base`. Script in thêm cỡ phần ngữ cảnh luôn bật.
+- `scripts/test_check.py` làm hỏng một bản sao của repo cho mỗi luật và thấy check đỏ. CI chạy các test này, và chạy `--base` trên pull request. `npm test` chạy chúng tại chỗ.
+- Trang docs của `grill` có lại đủ năm mục; check mới bắt được trang này thiếu ba mục từ 0.8.0. Mục 2 của DECISIONS trỏ tới bảng Kỷ luật thay vì chép lại tên skill.
 
 ## 0.8.0
 

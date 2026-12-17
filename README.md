@@ -162,6 +162,8 @@ Lý do của từng lựa chọn: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Đã kiểm
 
+Bản 0.8.1, ngày 17/12/2026. `scripts/check.py` qua, cả với `--base origin/main`, và 19 test trong `scripts/test_check.py` qua; tắt riêng từng luật mới thì có test đỏ. `claude plugin validate` (Claude Code 2.1.310) và harness-check (Pi 1.4.0, Codex 0.164.0: đủ 21 skill, model thấy đúng 9) qua. Skill giống hệt 0.8.0. Xem [quyết định 37](docs/DECISIONS.md#37-agentsmd-chỉ-giữ-điều-check-không-bắt-được) và [phép thử bỏ chữ cho agent](docs/ABLATION-0.8.1.md).
+
 Bản 0.8.0 chuyển phần chốt phương án vào `grill`. Xem [quyết định 36](docs/DECISIONS.md#36-gộp-lựa-chọn-kỹ-thuật-vào-grill) về phạm vi và cách kiểm.
 
 Bản 0.7.0, ngày 13/12/2026. Pi 1.10.0 và Codex 0.177.4 nhận đủ 22 skill và đưa 10 mô tả vào prompt. [Đánh giá trên GPT-6.3 Astra](docs/ASTRA-0.7.0.md) so sánh quyết định trong 9 tình huống với bản 0.6.2.
@@ -230,11 +232,13 @@ Tự kiểm lại:
 
 ```sh
 python3 scripts/check.py      # cần Python 3.9 trở lên; luật của bộ, không cần mạng
+python3 scripts/check.py --base origin/main    # thêm vết phát hành so với nhánh đích
+python3 -m unittest scripts/test_check.py      # mỗi luật đỏ khi bị phá, trên một bản sao của repo
 npm install --no-save @earendil-works/pi-coding-agent@1.4.0 @openai/codex@0.164.0
 node scripts/harness-check.mjs --require    # Pi và Codex thật: mỗi harness cho model thấy đúng skill nào
 ```
 
-CI chạy cả hai, cùng `claude plugin validate`.
+CI chạy tất cả, cùng `claude plugin validate`; dòng `--base` chỉ chạy trên pull request.
 
 ## Nguồn và giấy phép
 

@@ -1,6 +1,6 @@
 # Các quyết định thiết kế
 
-Đọc trước khi sửa một skill: phần lớn câu hỏi "sao không làm X" đã có câu trả lời ở đây. Mỗi mục ghi điều đã chọn, lý do, và điều kiện để đổi.
+Mỗi mục ghi điều đã chọn, lý do, và điều kiện để đổi.
 
 ## Tiêu chí
 
@@ -22,7 +22,7 @@ Không có `.codex-plugin/`: thêm nó là thêm một manifest phải giữ đ�
 
 ## 2. Ai được gọi
 
-Bản 0.6.2 có 12 skill chỉ chạy khi người gọi và 10 skill model-invoked. Model-invoked chỉ dành cho kỷ luật và tham chiếu mà agent phải tự dùng hoặc skill khác phải nạp: `grill`, `trade-offs`, `glossary`, `tdd`, `prove`, `code-review`, `write-skill`, `teach`, `research`, `explain-term`. Skill chỉ-người-gọi không gọi được skill chỉ-người-gọi khác, nên chúng bảo người dùng chạy.
+Chỉ-người-gọi là mặc định. Model-invoked chỉ dành cho kỷ luật và tham chiếu mà agent phải tự dùng hoặc skill khác phải nạp; bảng Kỷ luật trong README liệt kê chúng, và `scripts/check.py` giữ hai bảng của README khớp với cờ. Skill chỉ-người-gọi không gọi được skill chỉ-người-gọi khác, nên chúng bảo người dùng chạy.
 
 Cờ đi theo cặp: `disable-model-invocation: true` trong frontmatter (Claude Code, Pi) và `allow_implicit_invocation: false` trong `agents/openai.yaml` (Codex). Cả hai phải là chữ trần: viết trong ngoặc kép thì YAML đọc thành chuỗi, Pi đưa skill vào prompt và Codex coi như đang bật. `scripts/check.py` bắt cặp cờ lệch và cờ bị đặt trong ngoặc; `scripts/harness-check.mjs` nạp bộ bằng Pi và Codex thật rồi kiểm mỗi harness cho model thấy đúng nhóm tự nạp.
 
@@ -84,7 +84,7 @@ Hợp đồng, decision log, bằng chứng, báo cáo và tệp bàn giao nằm
 
 ## 17. Văn phong
 
-SKILL.md viết tiếng Anh, khớp leading word của hai bộ gốc (frontier, seam, tracer bullet, red, tight); tài liệu cho người viết tiếng Việt. Mô tả không chứa dấu `<` `>` vì một số trình tải từ chối. Không dùng dấu gạch dài; `scripts/check.py` kiểm điều này.
+SKILL.md viết tiếng Anh, khớp leading word của hai bộ gốc (frontier, seam, tracer bullet, red, tight); tài liệu cho người viết tiếng Việt. Mô tả không chứa dấu `<` `>` vì một số trình tải từ chối. Không dùng dấu gạch dài. `scripts/check.py` kiểm cả ngôn ngữ, dấu `<` `>` và dấu gạch dài.
 
 ## 18. Giấy phép đi theo từng skill
 
@@ -286,3 +286,13 @@ Ngày 15/12/2026, bản 0.8.0. Mục 23 giải thích vì sao từng cần một
 Đánh đổi là mất lệnh trực tiếp `trade-offs`. Theo dõi các ca tự quyết thay người dùng khi đang code, nhất là phiên mở lại. Nếu tái diễn, đối chiếu lịch sử quyết định và cách nạp skill trước khi cân nhắc tách lại.
 
 Xem [kết quả mô phỏng ba cách chốt quyết định trên Astra 6.3](ASTRA-0.8.0.md).
+
+## 37. AGENTS.md chỉ giữ điều check không bắt được
+
+Ngày 17/12/2026, bản 0.8.1. Một phép thử bỏ chữ trên hai việc bảo trì thật của repo, ba bộ chữ, ba lần chạy mỗi ô, chấm mù bằng probe và một giám khảo khác model, không tìm thấy chữ cho agent nào ngoài hai đoạn đầu của AGENTS.md đáng chỗ trong ngữ cảnh. Đoạn 3 của AGENTS.md (đọc DECISIONS trước khi sửa skill, luật số 0, eval mù), cùng nội dung DECISIONS và `write-skill` trong danh sách skill, nâng điểm 0,57; danh sách skill chung và WORKFLOW làm điểm giảm 0,50. Ngưỡng đặt trước là 2. Bản tối thiểu tốn ít token hơn, và các bản có DECISIONS sửa thêm tệp ngoài yêu cầu.
+
+AGENTS.md vì vậy chỉ nói repo là gì và chạy `scripts/check.py` thế nào. Luật máy kiểm được thì vào check: các mục của trang docs, hai bảng của README theo cờ gọi, ngôn ngữ, mô tả model-invoked không quá 350 ký tự, và với `--base`, bump phiên bản cùng dòng changelog cho skill bị bỏ hay đổi tên. Mỗi luật có một test trong `scripts/test_check.py` làm hỏng một bản sao của repo và thấy check đỏ. DECISIONS vẫn là chỗ người đọc tìm lý do. Agent sửa skill tự tìm tới `write-skill`, kể cả khi không ai chỉ.
+
+Đổi lại khi một lần chạy lại, ít nhất ba lần mỗi ô trên model đang dùng, cho thấy một câu nâng điểm từ 2 trở lên, hoặc khi một lỗi lặp lại hai lần mà check không bắt được. Khi đó thêm đúng một câu cho lỗi ấy.
+
+Xem [kết quả phép thử](ABLATION-0.8.1.md).

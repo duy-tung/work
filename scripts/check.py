@@ -1,22 +1,30 @@
 #!/usr/bin/env python3
 """Check the skill set against its own rules. Standard library only; Python 3.9 or later.
 
-Usage: python3 scripts/check.py [repo root]
+Usage: python3 scripts/check.py [repo root] [--base <git ref>]
 Exits 1 when any check fails, and prints one line per failure with how to fix it.
+With --base (a pull request's target branch), it also checks the release trail since that ref.
+Each rule has a test in scripts/test_check.py that breaks a copy of the repo and sees it go red.
 The real harness loaders are exercised separately by scripts/harness-check.mjs.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 if sys.version_info < (3, 9):
     sys.exit("scripts/check.py needs Python 3.9 or later")
 
-ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent).resolve()
+ARGS = argparse.ArgumentParser(description="Check the skill set against its own rules.")
+ARGS.add_argument("root", nargs="?", default=str(Path(__file__).resolve().parent.parent))
+ARGS.add_argument("--base", help="git ref of the branch this change goes into; checks the release trail against it")
+OPTS = ARGS.parse_args()
+ROOT = Path(OPTS.root).resolve()
 SKILLS = ROOT / "skills"
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 EM_DASH = "—"
@@ -28,6 +36,13 @@ SHARED_COPIES = {
     "safe-break.md": SKILLS / "prove" / "references" / "safe-break.md",
 }
 LICENSE_HOLDERS = ("Pham Duy Tung", "Matt Pocock", "Lauren Tan")
+# A model-invoked description sits in every session, so it stays a pointer (DECISIONS 37).
+MAX_POINTER = 350
+# The sections every docs/skills page has, in this order (write-skill/references/release.md).
+DOC_SECTIONS = ("Nó làm gì", "Khi nào dùng", "Câu hỏi thường gặp", "Thấy nó chạy khi", "Nằm ở đâu")
+# Letters only Vietnamese uses. Skills are written in English, docs for people in Vietnamese (DECISIONS 17).
+VIETNAMESE_RE = re.compile(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", re.I)
+PEOPLE_DOCS = ("README.md", "CHANGELOG.md", "CREDITS.md", "docs", "eval-prompts")
 
 LOAD_RE = re.compile(r"\b[Ll]oad the `([a-z0-9-]+)` skill\b")
 MULTI_LOAD_RE = re.compile(r"\b[Ll]oad the `[a-z0-9-]+`(?: skill)?,? (?:and|or) (?:the )?`")
@@ -252,6 +267,13 @@ for d in sorted(p for p in SKILLS.iterdir() if p.is_dir() and not p.name.startsw
 user_invoked = {n for n, fm in skills.items() if fm.get("disable-model-invocation") == "true"}
 model_invoked = set(skills) - user_invoked
 
+# 1b. A model-invoked description is a short pointer: what the skill is, then when to use it
+for name in sorted(model_invoked):
+    desc = skills[name].get("description", "")
+    if len(desc) > MAX_POINTER:
+        fail(SKILLS / name / "SKILL.md", f"description is {len(desc)} characters; a model-invoked description sits in "
+             f"every session, so keep it to {MAX_POINTER}: what the skill is, then when to use it, with the steps in the body")
+
 # 2. Codex metadata agrees with the frontmatter
 for name in skills:
     y = SKILLS / name / "agents" / "openai.yaml"
@@ -368,7 +390,8 @@ if changelog.is_file():
 else:
     fail(changelog, "missing")
 
-# 6. Docs: one page per skill, every link resolves, the README names every skill
+# 6. Docs: one page per skill with the same sections, every link resolves, the README names every skill
+#    and its two tables follow the invocation flags
 docs = ROOT / "docs" / "skills"
 pages = {p.stem for p in docs.glob("*.md")} if docs.is_dir() else set()
 for missing in sorted(set(skills) - pages):
@@ -376,8 +399,15 @@ for missing in sorted(set(skills) - pages):
 for extra in sorted(pages - set(skills)):
     fail(docs / f"{extra}.md", "page for a skill that does not exist; archive or remove it")
 for page in sorted(docs.glob("*.md")):
-    if not page.read_text(encoding="utf-8").startswith("# "):
+    page_text = page.read_text(encoding="utf-8")
+    if not page_text.startswith("# "):
         fail(page, "start the page with an H1 title")
+    heads = re.findall(r"^## (.+?)\s*$", strip_fences(page_text), re.M)
+    found = [heads.index(s) for s in DOC_SECTIONS if s in heads]
+    for missing in [s for s in DOC_SECTIONS if s not in heads]:
+        fail(page, f"no '## {missing}' section; every page has: {', '.join(DOC_SECTIONS)}")
+    if found != sorted(found):
+        fail(page, f"put the sections in this order: {', '.join(DOC_SECTIONS)}")
 
 # Eval inputs and grading criteria ship with the skills but stay out of their prompts.
 prompts = ROOT / "eval-prompts"
@@ -391,12 +421,39 @@ if prompts.is_dir():
         if folder.is_dir() and not folder.name.startswith(".") and folder.name not in skills:
             fail(folder, "eval prompts for a skill that does not exist")
 
+
+def table_skills(text: str, marker: str) -> set[str] | None:
+    """Skill names in the first column of the table that follows a bold marker line; None without the marker."""
+    at = text.find(marker)
+    if at == -1:
+        return None
+    names, started = set(), False
+    for line in text[at:].splitlines()[1:]:
+        if line.startswith("|"):
+            started = True
+            m = re.match(r"^\|\s*`([a-z0-9-]+)`\s*\|", line)
+            if m:
+                names.add(m.group(1))
+        elif started:
+            break
+    return names
+
+
 readme = ROOT / "README.md"
 if readme.is_file():
     text = readme.read_text(encoding="utf-8")
     for name in sorted(skills):
         if f"`{name}`" not in text:
             fail(readme, f"does not mention `{name}`")
+    for marker, want, kind in (("**Lệnh**", user_invoked, "user-invoked"), ("**Kỷ luật**", model_invoked, "model-invoked")):
+        got = table_skills(text, marker)
+        if got is None:
+            fail(readme, f"no {marker} line; the skill tables follow it, one for each kind of invocation")
+            continue
+        for name in sorted(want - got):
+            fail(readme, f"`{name}` is {kind}: list it in the table under {marker}")
+        for name in sorted(got - want):
+            fail(readme, f"the table under {marker} lists `{name}`, which is not {kind}")
 else:
     fail(readme, "missing")
 
@@ -408,8 +465,53 @@ for f in md_files(ROOT):
     if EM_DASH in f.read_text(encoding="utf-8"):
         fail(f, "contains an em dash; rewrite the sentence with a colon, a semicolon or a full stop")
 
+# 7. Language: skills in English, docs for people in Vietnamese
+for f in sorted(SKILLS.rglob("*")):
+    if f.is_file() and f.suffix in (".md", ".yaml", ".sh", ".py") and VIETNAMESE_RE.search(f.read_text(encoding="utf-8")):
+        fail(f, "Vietnamese text in a skill; write skills in English and docs for people in Vietnamese")
+for entry in PEOPLE_DOCS:
+    target = ROOT / entry
+    for f in (md_files(target) if target.is_dir() else [target] if target.is_file() else []):
+        body = "\n".join(l for l in strip_code(f.read_text(encoding="utf-8")).splitlines() if not l.lstrip().startswith("#"))
+        if not VIETNAMESE_RE.search(body):
+            fail(f, "no Vietnamese outside headings and code; docs for people are written in Vietnamese")
+
+
+# 8. Release trail since --base: a version bump for every change, a changelog line for every skill removed
+def semver(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in re.findall(r"\d+", v or "")[:3])
+
+
+if OPTS.base:
+    def git(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+
+    if git("rev-parse", "--verify", "--quiet", OPTS.base + "^{commit}").returncode != 0:
+        fail(ROOT, f"--base {OPTS.base} is not a commit here; fetch it first (git fetch origin <branch>)")
+    else:
+        changed = git("diff", "--name-only", OPTS.base).stdout.split()
+        changed += git("ls-files", "--others", "--exclude-standard").stdout.split()
+        try:
+            base_version = json.loads(git("show", f"{OPTS.base}:package.json").stdout).get("version", "")
+        except json.JSONDecodeError:
+            base_version = ""
+        if changed and semver(version) <= semver(base_version):
+            fail(ROOT / "package.json", f"files changed since {OPTS.base} but the version is {version}, not above {base_version}; "
+                 "bump it in package.json and both .claude-plugin/ files, and add a CHANGELOG entry")
+        base_skills = set(git("ls-tree", "-d", "--name-only", f"{OPTS.base}:skills").stdout.split())
+        entries = re.split(r"^## ", changelog.read_text(encoding="utf-8"), flags=re.M) if changelog.is_file() else []
+        newest = entries[1] if len(entries) > 1 else ""
+        for gone in sorted(base_skills - set(skills)):
+            if f"`{gone}`" not in newest:
+                fail(changelog, f"`{gone}` was removed or renamed since {OPTS.base}: name it and what replaces it in the newest entry")
+
 # Report
 print(f"{len(skills)} skills: {len(user_invoked)} user-invoked, {len(model_invoked)} model-invoked")
+always_on = sum(len(skills[n].get("description", "")) for n in model_invoked)
+template = SKILLS / "setup" / "templates" / "agents-md.md"
+template_chars = len(template.read_text(encoding="utf-8")) if template.is_file() else 0
+print(f"always in context: model-invoked descriptions {always_on} characters (about {always_on // 4} tokens); "
+      f"AGENTS.md template {template_chars} characters (about {template_chars // 4} tokens)")
 if errors:
     print(f"{len(errors)} problem(s):")
     for e in errors:
