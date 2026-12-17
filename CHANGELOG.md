@@ -9,7 +9,7 @@ Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. 
 - `AGENTS.md` cho chính repo này, chỉ hai đoạn: repo là gì và chạy `scripts/check.py` thế nào. Bỏ câu bảo đọc DECISIONS trước khi sửa skill. Lý do ở quyết định 37 và [phép thử bỏ chữ](docs/ABLATION-0.8.1.md).
 - `scripts/check.py` kiểm thêm năm luật đang nằm trong chữ: trang docs có đủ năm mục theo thứ tự, hai bảng của README khớp cờ gọi, skill viết tiếng Anh và docs viết tiếng Việt, mô tả model-invoked không quá 350 ký tự, và vết phát hành khi chạy với `--base`. Script in thêm cỡ phần ngữ cảnh luôn bật.
 - `scripts/test_check.py` làm hỏng một bản sao của repo cho mỗi luật và thấy check đỏ. CI chạy các test này, và chạy `--base` trên pull request. `npm test` chạy chúng tại chỗ.
-- Trang docs của `grill` có lại đủ năm mục; check mới bắt được trang này thiếu ba mục từ 0.8.0. Mục 2 của DECISIONS trỏ tới bảng Kỷ luật thay vì chép lại tên skill.
+- Trang docs của `grill` có lại đủ năm mục; check mới bắt được trang này thiếu bốn mục từ 0.8.0. Thêm "Nó làm gì" và "Nằm ở đâu", hai mục còn lại có sẵn dưới tên khác nên chỉ đổi tên. Mục 2 của DECISIONS trỏ tới bảng Kỷ luật thay vì chép lại tên skill.
 
 ## 0.8.0
 
