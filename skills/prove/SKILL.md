@@ -26,11 +26,11 @@ Behaviour a user can see needs rung 5. Use the repo's `verify-<app>` skill to la
 
 ## 3. Capture before and after
 
-For a changed behaviour, compare the old and new results. Reuse an existing check if it covers the same claim, inputs, environment and final state. Rerun if any of those changed or cannot be confirmed. Take the old behaviour from output captured before the change, or from a separate worktree at the commit before it (`git worktree add <temp dir> <commit>`, removed afterwards with `git worktree remove`). The user's working tree is never checked out, stashed or reset for this.
+For a changed behaviour, compare the old and new results. Reuse a result from another step if you can confirm the same claim, inputs, environment, final state and required independence. When the revision changes, rerun affected checks. Carry forward unaffected evidence only if you can show the tested artifact and its inputs are unchanged. Keep the original revision on that evidence. Take the old behaviour from output captured before the change, or from a separate worktree at the commit before it (`git worktree add <temp dir> <commit>`, removed afterwards with `git worktree remove`). The user's working tree is never checked out, stashed or reset for this.
 
 After redaction, paste the failing and passing output or save the relevant captures where the verify skill says, by default `.work/<slug>/evidence/`, where `<slug>` is a short kebab-case name for the work, such as the branch or ticket. Before the first write there, run `git check-ignore -q .work/`; if it fails, add `.work/` to the file `git rev-parse --git-path info/exclude` names. Check side effects too: the row written, the file saved, the message sent.
 
-Before writing, pasting or forwarding any evidence, redact credentials, cookies, tokens, personal data and sensitive content, including in screenshots. Retain only relevant, sanitized output, the reproducible command and HTTP status where applicable. Record the tested commit and any working-tree changes by diff digest and relevant untracked inputs. Never attribute a dirty run to a clean commit. For a new revision recheck the final artifact, including after a review fix.
+Before writing, pasting or forwarding any evidence, redact credentials, cookies, tokens, personal data and sensitive content, including in screenshots. Retain only relevant, sanitized output, the reproducible command and HTTP status where applicable. Record the tested commit and any working-tree changes by diff digest and relevant untracked inputs. Never attribute a dirty run to a clean commit. After a review fix, verify the affected behaviour on the final artifact.
 
 When a check passes too easily, suspect the check before the system. A check you have never seen fail proves nothing: break the change on purpose once, as [references/safe-break.md](references/safe-break.md) describes, and watch the check catch it.
 
@@ -38,7 +38,7 @@ A number needs more than one run. Before you measure a speedup, a latency, a thr
 
 ## 4. Keep the author out of the verdict
 
-For hard-to-reverse changes, unattended runs or an explicit independence requirement, have a fresh agent verify steps 2 and 3 with only the claim, change and verify instructions. Use an authorized separate session if needed. For lower-risk work the author may check directly. State who actually checked. If required independence is unavailable, report INCONCLUSIVE and the gap. A fresh reader of the author's output alone does not establish independent execution.
+For high risk (auth, money, concurrency, public APIs, data migrations, destructive changes, irreversible choices or a diff too large for one sitting), unattended acceptance or an explicit independence requirement, have a fresh agent verify steps 2 and 3 with only the claim, change and verify instructions. For a routine change one independent reviewer can also verify by running the checks before reading the author's evidence. Separate verification from review when risk is high or project rules require it. Use an authorized separate session if needed. For other low-risk interactive work the author may check directly. State who actually checked. If required independence is unavailable, report INCONCLUSIVE and the gap. A fresh reader of the author's output alone does not establish independent execution.
 
 ## 5. Give the verdict
 
@@ -50,15 +50,4 @@ Run missing checks that can change the verdict. Hand the user only what needs th
 
 ## Reply
 
-Evidence comes before the verdict, and who checked comes before what they concluded:
-
-```
-Before: <raw output, screenshot or path, and the commit it ran on>
-After: <raw output, screenshot or path, and the commit it ran on>
-Not checked: <what you could not check, and why>
-Safe because: <the one fact the change's safety rests on, and how you proved it, or "unproven">
-Door: <one-way or two-way>; blast radius: <what else it could break>
-Verdict: <independent | self-checked>, rung <n>: <VERIFIED | NOT VERIFIED | INCONCLUSIVE>
-```
-
-Label every other claim in the same sentence: measured, inferred or guess.
+Give sanitized before and after evidence with the tested revision, missing checks and the material risks, if any. End with who ran the checks (independent or self-checked), the evidence rung and the verdict. Distinguish observed results from inferences.

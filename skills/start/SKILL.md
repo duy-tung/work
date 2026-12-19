@@ -20,9 +20,9 @@ Check the rows in order and take the first that fits; say which in one line. In 
 
 | The task | Do |
 |---|---|
-| Resuming earlier work | Read the handoff document, ticket or branch the user points to (handoffs live in `.work/<slug>/handoff.md`), then recheck the live branch, HEAD, working tree and relevant PRs and tickets. Report changes since the snapshot and flag anything unverifiable before relying on it. Check the rows below again. |
+| Resuming earlier work | Read the handoff, ticket or task record. Recheck branch, HEAD, worktree, relevant checks, PRs and tickets. Flag drift and unknown state. For an unattended contract in `.work/<slug>/`, read `progress.md` or legacy `decisions.tsv`, account for active work and remaining budget, then tell the user to run `away resume <slug>` if eligible. Stop there. For other work check the rows below again. |
 | The user is leaving the work to run alone | Tell the user to run `away`. |
-| Work too big for one session | Load the `grill` skill, then tell the user to run `spec` and then `tickets`. |
+| Work too big for one session | Reuse an existing plan or tickets. For unresolved requirements load the `grill` skill. If a breakdown is still needed, tell the user to run `spec` and then `tickets`. |
 | A ticket from the tracker | Read the ticket and its parent spec as described below before claiming it. Choose the flow that fits the ticket. |
 | A read-only question: how does X work, why is Y like this, are we sure, X or Y? | [flows/investigation.md](flows/investigation.md) |
 | Something is broken, failing or slow | [flows/bug-fix.md](flows/bug-fix.md) |
@@ -39,6 +39,25 @@ A standalone ticket can proceed on its own. If a linked spec is inaccessible or 
 
 ## Running a flow
 
-Use the flow as a guide. For multi-step work, track short outcomes, decision points and remaining checks in the existing todo list or a brief checklist. A one-step task needs no checklist. Preserve dependencies, required approvals and acceptance checks. Explain any check left undone. Use the flow's Reply headings in order.
+Do small, clear work directly. Delegate for parallel work, a separate context or an independent check. Give each agent the goal, scope, constraints, acceptance checks and relevant evidence paths. Keep a single writer in each working tree. Parallel changes need separate trees and a check of the combined result.
 
-When the work came from a ticket, finish it the way the tracker doc says: the commit SHAs, the verdict and the evidence paths, never the evidence itself. A local ticket becomes `done` at once. An issue on GitHub or GitLab closes when those commits reach the default branch: ask the user whether to push and open a pull request with `Closes #<n>`. A ticket finished in this session counts as done for the frontier.
+Track multi-step work with a short todo or the existing task record. Keep one list of outcomes, unresolved decisions and checks. Skip the list for a single edit.
+
+## Before finishing a change
+
+High risk takes precedence over flow type and change size. Assess risk before work and again when the scope changes. Record the starting commit and existing local edits for changes that may need review. Honor project checks and explicit requirements throughout.
+
+| Change | Checks |
+|---|---|
+| Routine, reversible edit or refactor | Run the narrowest check that can catch a regression. Self-check unless review is requested or required. |
+| Ordinary bug fix | Reproduce the failure and protect the fix. Add review for a material unresolved risk. |
+| Feature | Check the agreed behaviour and use one fresh reviewer for Standards and Spec. Without one, report incomplete review and keep the feature open. |
+| Auth, money, concurrency, public APIs, deletion or migration of data, a diff too large for one sitting or other high risk | Require independent verification and separate review contexts for Standards, Spec and Risk, even for a tiny bug fix. |
+
+For features, user-visible changes, high risk or an explicit proof request, load the `prove` skill. If the table, user or project calls for review, load the `code-review` skill with the starting commit. Reuse evidence only while it covers the same claim, inputs, environment, final state and independence requirement. After a fix, recheck affected behaviour and review affected findings on the final revision.
+
+When the ticket passes acceptance and all required reviews and verification pass, finish it per the tracker instructions with commit SHAs, verdict and evidence paths. Keep unresolved tickets open. A verified local ticket becomes `done`. For a remote issue, respect tracker permissions and ask before pushing or opening a PR unless already authorized. Use `Closes #<n>` for closure on merge. Count verified work once when selecting the next ticket.
+
+## Reply
+
+Use the flow's short reply. Include any missing checks and why. Report material defaults or choices outside the agreement, the effects and how to reverse them. Check new test names and review findings for assumptions about behaviour. Resolve open consequential choices before doing dependent work. Omit empty sections and routine local details.

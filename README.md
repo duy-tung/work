@@ -12,7 +12,7 @@ Bộ skill cho agent viết code, mang đi đâu cũng dùng được: Claude Co
 
 Chỉ thêm một skill hay một check khi cùng một lỗi đã xảy ra lần thứ hai, và khi hành vi cần có không ghép được từ những gì đã có. Cài cả bộ không có nghĩa là dùng cả bộ ngay: 12 trong 21 skill chỉ chạy khi bạn gọi. Pi và Codex đã được kiểm để bảo đảm chỉ 9 mô tả còn lại có mặt trong prompt mặc định. Bạn có thể bắt đầu theo thứ tự sau.
 
-1. **Ngày đầu**: `setup` cho repo, rồi giao việc qua `start`. Bên trong, `grill`, `tdd`, `prove` và `code-review` tự được nạp.
+1. **Ngày đầu**: `setup` cho repo, rồi giao việc qua `start`. Tùy công việc, `start` nạp `grill`, `tdd`, `prove` hoặc `code-review`. Việc nhỏ có thể làm trực tiếp và tự kiểm.
 2. **Khi có app để lái**: `create-verify`, để `prove` lên được nấc tái hiện trên app thật.
 3. **Sau một phiên tệ**: `retro`.
 4. **Khi việc vượt một phiên**: `spec`, `tickets`, `handoff`.
@@ -69,7 +69,7 @@ Bản 0.4.0 đổi tên bộ từ groundwork thành `work`. Tên các skill gi�
 | Claude Code, cài plugin | `/work:start <việc>` |
 | Claude Code, cài bằng skills.sh hay chép tay | `/start <việc>` |
 | Codex | gõ `$` rồi chọn skill (cài plugin thì tên đầy đủ là `work:start`), hoặc chọn trong `/skills` |
-| Pi | `/skill:start <việc>` |
+| Pi | `/skill:start <việc>` · [Cách dùng trong Pi, chạy vắng mặt và tiếp tục](docs/WORKFLOW.md#dùng-trong-pi) |
 | Copilot CLI | nêu tên skill trong câu, ví dụ `Use the /start skill: <việc>`; `copilot skill list` cho danh sách |
 | Agent khác | cách gọi skill của agent đó |
 
@@ -88,7 +88,7 @@ Chín skill model-invoked thì agent tự dùng khi cần; bạn cũng gọi tay
 | `spec` | Gom cuộc trò chuyện thành spec có Done means; đăng lên tracker khi bạn đồng ý. |
 | `tickets` | Cắt spec thành ticket lát dọc có cạnh chặn; `tickets next` cho frontier. |
 | `handoff` | Bàn giao kèm ngày giờ và những trạng thái cần kiểm tra lại khi tiếp tục. |
-| `away` | Chạy không người trông theo hợp đồng: Done means, worktree riêng, decision log, báo cáo buổi sáng. |
+| `away` | Chạy không người trông theo hợp đồng: điều kiện đạt, worktree riêng, ngân sách và checkpoint để tiếp tục. |
 | `formal-verify` | Kiểm chứng hình thức một thuộc tính quan trọng, kèm sync commit. |
 | `reframe` | Từ chuyên môn cho thứ bạn đang làm, mượn từ lĩnh vực lân cận, viết lại mô tả của bạn. |
 | `interrogate` | Ba người phản biện cùng xem một thiết kế, kế hoạch kiểm thử, số đo hay thay đổi. Chỉ giữ lỗi tái hiện được. |
@@ -119,7 +119,7 @@ Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, kh
 | 2. Một ngôn ngữ chung | `glossary` |
 | 3. Một cách chứng minh hành vi cho mỗi app | `create-verify`, `tdd`, lệnh tái hiện bug (chạy ra đỏ) trong flow sửa bug |
 | 4. Đòi bằng chứng | `prove`, mục Answers trong AGENTS.md |
-| 5. Đánh giá độc lập | `code-review` tách người viết khỏi người review. `prove` cần kiểm độc lập cho việc khó đảo ngược, chạy vắng mặt hoặc khi có yêu cầu. |
+| 5. Đánh giá độc lập | `code-review` tách người viết khỏi người review. `prove` cần kiểm độc lập cho việc rủi ro cao, nghiệm thu khi chạy vắng mặt hoặc khi có yêu cầu. |
 | 6. Lỗi lặp lại thành cấu trúc | `retro`, bảng luật trong AGENTS.md |
 | 7. Mặc định chỉ chạy khi gọi | 12 trên 21 skill; hai cờ của Claude Code và Codex khớp nhau, do `scripts/check.py` và `scripts/harness-check.mjs` kiểm |
 | 8. Một lối vào và vài flow nhỏ | `start` với bốn flow |
@@ -143,7 +143,7 @@ Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, kh
 | `GLOSSARY.md`, `docs/adr/` | `glossary` | Ngôn ngữ chung và quyết định khó đảo ngược, tạo khi cần. |
 | `.agents/skills/verify-<app>/` | `create-verify` | Skill lái app và feature map; bản con trỏ ở `.claude/skills/` cho Claude Code. |
 | `.agents/skills/formal-<area>/` | `formal-verify` | Kiểm tra hình thức và sync commit. |
-| `.work/<slug>/` | `away`, `prove`, `handoff` | Hợp đồng, decision log, bằng chứng, báo cáo, tệp bàn giao. Không vào git: setup thêm vào `.gitignore`, và mỗi skill tự thêm vào `.git/info/exclude` nếu chưa có. |
+| `.work/<slug>/` | `away`, `prove`, `handoff` | Hợp đồng, `progress.md`, bằng chứng, báo cáo khi dừng và tệp bàn giao khi cần. Không vào git: setup thêm vào `.gitignore`, và mỗi skill tự thêm vào `.git/info/exclude` nếu chưa có. |
 | `.scratch/<feature>/` | `spec`, `tickets` | Spec và ticket khi dùng tracker markdown cục bộ. |
 
 ## Ngữ cảnh luôn bật

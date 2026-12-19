@@ -4,6 +4,8 @@
 
 Nén phiên hiện tại thành một tệp bàn giao: mục tiêu, trạng thái kèm con trỏ (branch, commit, ticket), quyết định và lý do (cả những cách đã thử và bỏ), câu hỏi còn mở, bước tiếp theo, và skill nên dùng. Tệp nằm ở `.work/<slug>/handoff.md`, thư mục đã được gitignore, và trỏ tới spec, ticket, commit thay vì chép lại. Khi người đọc tiếp theo ở máy khác hay là người khác, handoff hỏi bạn nên đặt tệp ở đâu: một bình luận trên ticket, một tài liệu chung.
 
+Khi đã có hồ sơ nhiệm vụ, đọc `contract.md` và `progress.md` hoặc nhật ký cũ `decisions.tsv`. Tệp bàn giao trỏ tới bản gốc và ghi phần việc đang chạy, ngân sách còn lại, lý do dừng cùng thay đổi so với Git. Bàn giao không tự cấp quyền hay ngân sách mới.
+
 Đầu tệp ghi ngày giờ và múi giờ. Khi đọc lại, dùng `git status` và `git rev-parse HEAD`, kiểm tra trạng thái PR và ticket liên quan rồi đối chiếu với bản bàn giao. Nêu rõ điều gì đã thay đổi hoặc chưa thể kiểm tra.
 
 ## Khi nào dùng

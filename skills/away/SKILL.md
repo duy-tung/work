@@ -1,76 +1,61 @@
 ---
 name: away
-description: Run work unattended under a written contract, with a pass/fail done check, an append-only decision log and a morning report.
+description: Run or resume unattended work against a written goal, budget and independent acceptance checks.
 license: MIT
 disable-model-invocation: true
-argument-hint: "<goal, spec or tickets> [done: <check>]"
+argument-hint: "<goal, spec or tickets> [done: <check>] | resume <slug>"
 ---
 
 # Away
 
 Run this skill only when the user asked for it by name, as a command or in words. If you loaded it on your own, stop and tell the user what it does and how to start it.
 
-Make an unattended run auditable: a contract before it starts, a decision trail while it runs, and a report the user can read without opening the transcript.
+Store the run in the main checkout at `.work/<slug>/`. Choose a short kebab-case slug. Use absolute paths across worktrees. For `resume <slug>` or existing state, go to step 2 before writing. Never replace another run.
 
-Run state lives in `.work/<slug>/` in the main checkout, where `<slug>` is a short kebab-case name for the run: `contract.md`, `decisions.tsv`, `evidence/` and `report.md`. Before the first write there, run `git check-ignore -q .work/`; if it fails, add `.work/` to the file `git rev-parse --git-path info/exclude` names. Refer to these files by absolute path once work moves into the run worktree.
+## 1. Agree once
 
-## 1. Check the run has earned trust
+Before a new run, establish that the task has been done by hand or observed, the agent has the tools and signals to do it, each stage has a working check that can stop it, and repeated past failures have checks. Check the planned paths, available permissions and independent verification capability. If a prerequisite is missing, stop here and offer supervised work.
 
-All four must hold. Check what you can, and ask only about the rest:
+Run `git check-ignore -q .work/` before the first write. If needed, add `.work/` to the exclude file named by `git rev-parse --git-path info/exclude`. Confirm it is ignored. Write [contract.md](references/contract.md). For unresolved material choices, load the `grill` skill before the run. Read back the contract and wait for an explicit go. A request to review it grants no execution authority.
 
-1. The task has been done once by hand, or watched while an agent did it, so what good looks like is known.
-2. The agent has the tools and signals a person would use: the verify skill, the test command, the logs.
-3. Every stage can prove its work and stop the line: done means is a check that runs, and the verify skill works.
-4. Failures that repeated in earlier runs have become checks.
+After approval, record the go, the resolved base commit and any absolute deadline with time zone in [progress.md](references/progress.md). Check the budget and permission to create local commits before setup. Create a sibling worktree with `git worktree add -b away/<slug> ../<repo>-away-<slug> <base-sha>`. Confirm the path, branch and permissions before dispatch. If local commits or the required paths are unavailable, report the blocker and stop. Capture a baseline from this unmodified tree. Keep the contract and done check fixed throughout the run.
 
-If one does not hold, say which, and offer to run the work with the user watching instead.
+## 2. Resume safely
 
-## 2. Write the contract while the user is here
+On explicit resume, after compaction or after an interruption, reread the approved contract and progress. Treat stored notes as snapshots. Check the registered worktree, branch, HEAD, working changes, evidence, open tickets and relevant PRs against live state. Confirm the original approval and scope before acting. If the requested run is missing or already complete, report its status and stop. A draft with no work started needs approval in step 1. Resolve or defer drift without resetting branches or overwriting local edits.
 
-Fill [references/contract.md](references/contract.md) into `.work/<slug>/contract.md`. Resolve missing terms now. For consequential choices, load the `grill` skill before the run and record each pick in the standing orders. Read back the contract and wait for an explicit go. A request to see the plan is not approval.
+- Account for each running agent and shell job by ID before reassigning work. Collect existing results. An unknown or interrupted attempt stays charged. Investigate its diff and checks before deciding whether to retry. Never run two coordinators for one task. If another writer could still be active or the recorded branch is missing, stop and report the gap without changing the record. Once reconciled, resume only unfinished work and keep valid checkpoints.
+- Reuse the original deadline, reservations and per-unit counts. Resume grants no extra budget or permissions. If expired, stop and report. Resume a stopped run only on an explicit request after clearing the recorded blocker. A completion notification alone cannot restart it.
+- Older runs may have `decisions.tsv` instead of progress. Read the log, contract, report and Git history without editing the log. Carry forward only confirmed decisions, attempts and evidence into progress. If approval, budget or ownership cannot be established, report the gap and wait for clarification before dispatch.
 
-After the go, create the run branch in its own worktree beside the main checkout, `git worktree add ../<repo>-away-<slug> -b away/<slug> <base>`, so it never shows up as untracked files inside the repo. Write the worktree's absolute path into the contract.
+## 3. Select a unit
 
-## 3. Plan the units
+For a goal, group work into independently testable outcomes. Pilot the riskiest unknown first when the approach is uncertain. For tickets follow `docs/agents/tracker.md` or [the local tracker](references/tracker-local.md) in the main checkout. Skip spec cards. Read any linked parent spec before claiming or assigning, including decisions, test seams and acceptance criteria. A standalone ticket defines its own scope. Defer conflicting or missing linked requirements and their dependants.
 
-- **From tickets**: take the frontier as `docs/agents/tracker.md` says, in edge order, skipping anything labelled `spec`. Without that file, read tickets in the layout of [references/tracker-local.md](references/tracker-local.md), editing those files in the main checkout. Before claiming a ticket or assigning it, read its parent spec when one exists. Follow the tracker parent, `Part of` or the local feature’s `spec.md`. Pass the agreed decisions, test seams and acceptance checks into the worker brief. A standalone ticket sets its own scope. For a missing linked spec or conflicting requirements, log and defer that unit and its dependants. Claim ready tickets before workers start. On GitHub or GitLab, only claim or comment with the explicit tracker permission in the contract.
-- **From a goal**: split it into small units that each end in a check. Riskiest unknown first; the verification harness, and a baseline captured from the unchanged code, come before any feature.
+Use `progress.md` for the run and the tracker for requirements. Check eligibility and the budget in step 4 before claiming work. A local checkpoint may feed later work inside this run unless the tracker requires an accepted dependency. It never closes a ticket. Claim eligible tickets only with the granted permissions. Keep local tracker writes in the main checkout. Check for an existing claim before making a new one. Claiming or commenting on remote issues requires explicit permission.
 
-Run the first unit through the whole loop as a pilot, and tighten the brief with what it teaches, before the rest.
+## 4. Work within the budget
 
-## 4. Loop
+Before dispatch, retry, resume, ticket claim or starting a check, compare the clock and counters against every contract limit. Include in-flight work and reserve capacity for integration, verification and reporting. Charge each distinct unit once. Reserve each implementation attempt, including retries and review fixes, **before** dispatch and save progress. A unit cap limits new units. An attempt cap limits every implementation dispatch. Never exceed either limit. When only acceptance capacity remains, proceed to step 5 within the reserve and remaining time. Time checks here are cooperative. Set actual worker limits and shell timeouts within the remaining allowance where supported.
 
-Keep going without asking for confirmation: the contract already answers what you would ask. Begin every iteration by rereading the contract and the last rows of `decisions.tsv`, so the run survives compaction.
+1. Send a fresh worker the [brief](references/brief.md) for one unit. Write evidence only under this run's `evidence/<unit>/` in the main checkout. Keep one writer per worktree. Only parallelize disjoint units in separate worktrees off the run branch. Integrate one at a time and recheck the combined state. Track job and agent IDs as soon as issued. Disable completion triggers for passive servers and watchers where available.
+2. Inspect the diff and sanitized self-test results. Run the unit check and compare with baseline, reusing valid evidence. Reject regressions in the unit or the overall done check. Isolate a failed or ambiguous change before continuing independent work. Undo only changes known to belong to this attempt within the grant. If attribution is unclear, pause work in that tree.
+3. For a passing, low-risk unit, record the commit and evidence under `checkpointed`. For high risk (auth, money, data migration or deletion, concurrency, public APIs, hard-to-reverse or very large changes), require the independent checks below immediately before dependants may proceed. Record a passing early check as `checkpointed` with its evidence. It stays provisional for final acceptance.
+4. On failure, use the cause to change approach. After two unsuccessful attempts seek a fresh diagnosis if budget allows. Retry at most twice per unit altogether, including review fixes, and respect tighter contract limits. If permission is denied, block that unit and its dependants immediately. Do not retry the request, switch model or escalate access. Block exhausted units and their dependants. Continue only independent authorized work.
 
-Run one unit at a time in the run worktree. Units that share no files may run in parallel only when each worker has its own worktree branched from the run branch, merged back one at a time.
+Choose only reversible defaults within the grant. Record consequential defaults and how to reverse them. Defer unresolved choices outside the grant or without a safe reversible default. Log unrelated problems without expanding scope. Honor all stop conditions. Repeat from step 3 while independent work is eligible within budget. When the last eligible unit finishes or remaining units need an accepted dependency, take pending checkpoints to step 5 within the reserve. If no work or acceptance is possible, go to step 6.
 
-1. **Brief a subagent with a fresh context window** for the unit with [references/brief.md](references/brief.md). A new unit always gets a new worker. Use a separate session only when authorized. If the parent implements, still require independent verification.
-2. **Read the diff yourself.** Inspect the commits and checks. Retry only within the remaining budget. Narrow the scope after a context limit or replay the brief after a dropped connection. Report tool or permission failures without switching model or escalating privileges. After two retries at most, log and defer the unit.
-3. **Prove it independently.** Load the `prove` skill, and run its check in a subagent with a fresh context window, never the worker, giving it the unit's absolute evidence path.
-4. **Review.** Load the `code-review` skill on the unit's commits. Act-on findings go to a new worker with a full brief, and the unit is proved again: a verdict covers one commit. Each item on the review's Unasked list is a default you applied: log it.
-5. **Keep or discard.** Keep the unit when its own check is VERIFIED and the done check is no worse than before; otherwise revert it. A change that "might help" stays only once a check proves it.
-6. **Log** one row per unit, per pivot and per default you applied, each `choices made` line of a worker's report included: `<this skill's folder>/scripts/log.sh <absolute path to decisions.tsv> <phase> <decision> <why> <evidence> <result>`. Each cell is one plain line, and evidence is a pointer (a commit, a path, a `file:line`), never a paragraph. The log is append-only; a wrong call gets a new row that supersedes it.
-7. **Finish the ticket** the way the tracker doc says: commit SHAs, verdict and evidence paths, never the evidence itself. A local ticket becomes `done`; on GitHub or GitLab, comment only if the contract grants tracker comments. A ticket finished in this run counts as done for the run's frontier. Issues close when the run's commits reach the default branch: the run's pull request, if the contract grants one, carries `Closes #<n>` for each; otherwise the report lists them. Then recompute the frontier.
+## 5. Accept the integrated result
 
-Stay inside the contract. Log unrelated problems and their impact for later. For an unplanned reversible decision within the granted scope, choose a safe default and log how to reverse it. For hard-to-reverse, unauthorized or unresolved decisions with no safe default, defer the unit and its dependants. Report options and a recommendation. Continue only independent, authorized work. Always-stop actions require the user.
+When work is ready, no unit is eligible, or only acceptance capacity remains, check the integrated revision against the contract and each included unit. First collect or cancel the run's outstanding writers, including shell jobs that can change tested inputs. If the tree cannot be stabilized, stop without accepting it. Even a partial batch needs independent acceptance before any included ticket can finish. Never start acceptance past a hard limit.
 
-Before dispatch and retry, check the actual budget, including outstanding work. For time limits compare the clock to the deadline and reserve time for verification and reporting. For count limits reserve each unit or attempt before starting it. Never start work beyond the limit. Pass the remaining allowance to each worker and collect or cancel pending work on stop.
+- Load the `prove` skill. A fresh non-author must run the relevant acceptance checks on the real artifact. A worker's own evidence alone leaves the result INCONCLUSIVE.
+- Load the `code-review` skill against the original base for final acceptance, or the unit base for an early review. For ordinary work one fresh reviewer may run the proof first and then review Standards and Spec. For high risk keep proof and the three review axes independent. Respect stricter project requirements. Reuse independent evidence only when its scope, inputs, environment and tested state still apply.
+- A blocking finding or affected code change invalidates the relevant evidence, including dependants. Mark affected units pending or blocked. Return to step 4 only within each unit's original allowance. Review the fixes and recheck affected behaviour on the final state. Do not lower the done check.
+- Mark a unit `verified` only when its integrated checks pass, independent review is complete and no relevant blocker remains. If a verified batch unlocks more tickets, use that result inside the run and return to step 3 within budget. Where the tracker requires formally closed dependencies, finalize the verified batch first. Otherwise finish tickets after the final tree check in step 6. Close remote issues only on merge to the default branch, using `Closes #<n>` in a PR if granted. Never mark the run complete until the whole done check passes and every required unit is verified.
 
-## 5. Stop
+## 6. Stop and report
 
-- **The done check passes**: load the `prove` skill and prove the whole against the contract on the real artifact.
-- **Budget exhausted, escape hatch triggered or no eligible work left**: stop and report progress, evidence, remaining work and the reason. An unmet or unverified goal stays open.
+On success, exhausted budget, a stop request, an escape condition or no eligible work or acceptance left, record the stop before cleanup. Launch no further work. Collect or cancel only this run's agents and jobs. Record any unresolved activity and recheck the final tree for late changes. Invalidate stale verdicts and flag affected tickets. Leave unverified work open. For each still verified ticket, confirm its current state and finish it once with commit SHAs, verdict and evidence paths only within tracker grants, time and stop conditions. Report any deferred tracker updates.
 
-A plateau is a reason to change approach, not to stop. The done check stays exactly as the contract wrote it.
-
-## 6. Report
-
-1. **Audit the log against the transcript.** Every row maps to something that happened, and every evidence pointer resolves and shows what the row claims. A missing fork or pivot gets a new row; a wrong row gets a superseding one.
-2. **Second reader.** A fresh subagent or an authorized separate session reads the log against the transcript and lists what the user should look at first: weak evidence, skipped checks, risky calls, anything a skim would miss. Run it on another model family only if `docs/agents/review.md` allows that model to see transcripts. Without either, do the reading yourself and say so.
-3. **Write `<main checkout>/.work/<slug>/report.md`** and reply with it:
-   - the contract, and the done check's final state;
-   - units verified, not verified, inconclusive and blocked, each with its evidence path;
-   - commits, branches, the worktree path and pull requests, each pull request with its live state from the forge (`gh pr view` and `gh pr checks`, or their equivalents), not a worker's last report;
-   - defaults applied, each with the word that reverses it;
-   - open items, with the card of every choice waiting for the user, and the next action;
-   - **Attention**: the second reader's list, headed by the model that wrote it. "No flags" is a valid list.
+Write `report.md` and reply with the outcome, stop reason, revision and worktree, checks and evidence paths, blockers, remaining budget and next action. Include material defaults and any PR's live status when relevant. Flag unavailable information. Keep secrets and personal data out of all records. No transcript audit or second reader is needed unless requested.

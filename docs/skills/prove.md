@@ -10,7 +10,7 @@ Dùng khi bạn cần bằng chứng, còn nghi ngờ kết quả hoặc thay đ
 
 ## Ai kiểm
 
-Việc ít rủi ro có thể tự kiểm và ghi `self-checked`. Việc khó đảo ngược, chạy vắng mặt hoặc được yêu cầu kiểm độc lập cần một người khác thực sự chạy phép kiểm. Nếu thiếu, ghi INCONCLUSIVE. Chỉ đọc lại báo cáo của tác giả chưa đủ.
+Việc ít rủi ro có thể tự kiểm và ghi `self-checked`. Việc rủi ro cao, nghiệm thu lần chạy vắng mặt hoặc được yêu cầu kiểm độc lập cần một người khác thực sự chạy phép kiểm. Reviewer của việc thông thường có thể kiêm việc kiểm chứng nếu tự chạy trước khi xem kết quả của tác giả. Với rủi ro cao hoặc khi dự án yêu cầu, tách người kiểm chứng và người review. Nếu thiếu, ghi INCONCLUSIVE. Chỉ đọc lại báo cáo của tác giả chưa đủ.
 
 ## Câu trả lời trông thế nào
 
@@ -20,8 +20,6 @@ Bằng chứng đứng trước kết luận, và ai kiểm đứng trước đi
 Before: <đầu ra đã lọc hoặc ảnh an toàn, kèm trạng thái trước>
 After: <đầu ra đã lọc hoặc ảnh an toàn, kèm trạng thái sau>
 Not checked: <điều chưa kiểm, và vì sao>
-Safe because: <sự thật duy nhất mà độ an toàn dựa vào, và cách đã chứng minh>
-Door: two-way; blast radius: <những gì khác có thể hỏng>
 Verdict: independent, rung 5: VERIFIED
 ```
 
@@ -45,4 +43,4 @@ Nghi phép kiểm trước khi nghi hệ thống: cố ý làm hỏng một lầ
 
 ## Nằm ở đâu
 
-Cuối flow tính năng, cuối flow sửa bug khi bug hiện ra với người dùng, và trong mỗi vòng của `away`. Dùng `verify-<app>` do `create-verify` tạo.
+Cuối flow tính năng, cuối flow sửa bug khi bug hiện ra với người dùng, và khi `away` gặp phần rủi ro cao hoặc nghiệm thu phiên bản tích hợp. Dùng `verify-<app>` do `create-verify` tạo.
