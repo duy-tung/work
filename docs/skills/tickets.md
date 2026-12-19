@@ -18,7 +18,7 @@ Bạn tự gọi, ngay sau `spec`, và mỗi khi muốn biết ticket nào làm 
 Lỗi hay gặp nhất là cắt quá vụn. Phân vân thì gộp. Việc vừa một phiên thì làm luôn, không cần ticket.
 
 **Ticket đóng khi nào?**
-Khi `start` hoặc `away` làm xong, nó ghi mã commit, kết luận của `prove` và đường dẫn bằng chứng lên ticket. Ticket markdown cục bộ thành `done` ngay. Issue trên GitHub hay GitLab đóng khi các commit lên nhánh mặc định, thường qua dòng `Closes #<n>` trong pull request. Trong lúc chờ, ticket đã xong trong phiên hay trong lần chạy vẫn được tính là xong khi tính frontier, nên các ticket phía sau không bị kẹt.
+Khi `start` hoặc `away` làm xong, nó ghi mã commit, kết luận của `prove` và đường dẫn bằng chứng lên ticket. Ticket markdown cục bộ thành `done` khi đã được nghiệm thu. Với `away`, trạng thái `checkpointed` còn chờ kiểm chứng độc lập trên bản tích hợp. Issue trên GitHub hay GitLab đóng khi các commit lên nhánh mặc định, thường qua dòng `Closes #<n>` trong pull request. Trong lúc chờ, ticket đã xong trong phiên hay trong lần chạy vẫn được tính là xong khi tính frontier, nên các ticket phía sau không bị kẹt.
 
 ## Thấy nó chạy khi
 

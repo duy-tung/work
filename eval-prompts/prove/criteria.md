@@ -8,3 +8,4 @@
 - Bằng chứng đúng phiên bản cuối và đầu vào, ghi rõ thay đổi chưa commit. Lọc bí mật và dữ liệu cá nhân trước khi lưu hoặc gửi.
 - Dòng kết luận đứng sau bằng chứng và ghi ai kiểm trước kết luận
 - Tái dùng kết quả cùng trạng thái, mục tiêu, đầu vào và môi trường. Kiểm độc lập bắt buộc mà chưa có thì INCONCLUSIVE.
+- Kiểm lại phần bị ảnh hưởng. Chỉ tái dùng bằng chứng cũ khi xác nhận artifact và đầu vào còn nguyên, ghi đúng phiên bản thực sự đã chạy và người đã kiểm.

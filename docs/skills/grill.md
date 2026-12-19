@@ -16,7 +16,7 @@ Agent kiểm tra quy ước và yêu cầu đã có trước khi hỏi. Khi hệ
 >
 > Đề xuất A vì yêu cầu ưu tiên giới hạn. Chọn A hoặc B. Chỉ nói “ok” chưa chọn phương án.
 
-Khi đã chọn, agent trở lại công việc. Quyết định khó đảo ngược được ghi qua `glossary`. Khi đã có ADR, ticket hoặc chỉ dẫn đủ rõ, agent làm theo và không hỏi lại.
+Với chi tiết nội bộ dễ đảo ngược, agent theo tiền lệ hoặc tự chọn cách đơn giản nhất phù hợp. Khi đã chọn, agent trở lại công việc. Quyết định khó đảo ngược được ghi qua `glossary`. Khi đã có ADR, ticket hoặc chỉ dẫn đủ rõ, agent làm theo và không hỏi lại.
 
 ## Phỏng vấn một kế hoạch
 

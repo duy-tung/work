@@ -1,24 +1,11 @@
 # Worker brief
 
-Fill every field. A field you cannot fill means the unit is not scoped yet.
+Send only the context needed for this unit. Resolve missing constraints before dispatch.
 
-```
-GOAL: <the unit's outcome, in one sentence>
-WORKTREE: <absolute path of the worktree to work in; touch nothing outside it except the EVIDENCE folder>
-SCOPE: <the files or areas it may change>
-CONTEXT: <pointers only: ticket link, spec path, earlier commits, notes>
-ACCEPTANCE: <the criteria that fail today and must pass, including the agreed test seams from the parent spec if present>
-CHOICES: <the technical choices already picked for this unit>. For a reversible choice within the grant, use a safe default and report how to undo it. Otherwise block that unit and report the options.
-BUDGET: <remaining units or attempts assigned to this worker, or deadline with time zone and current time. Stop and report unfinished work at the limit>
-VERIFY: <the command or verify-skill drive that proves it>
-EVIDENCE: <absolute path to .work/<slug>/evidence/<unit>/ in the main checkout>
-FORBIDDEN: <what it must leave alone: other units' files, everything on the always-stop list>; skipping hooks with --no-verify
-STANDING ORDERS: <copied word for word from the contract>
-REPORT: return exactly these lines:
-  status: done | blocked | failed   (your claim; the verdict comes from an independent check)
-  commits: <shas>
-  verify output: <sanitized, failing before and passing after>
-  evidence: <paths>
-  choices made: <each technical choice CHOICES did not settle, the option taken and why, or "none">
-  unsure about: <anything, or "nothing">
-```
+- **Goal and scope**: <unit outcome, absolute worktree, allowed paths, excluded actions>.
+- **Context**: <ticket and parent spec, dependencies, chosen test seams, baseline and relevant decisions>.
+- **Acceptance**: <pass/fail checks, commands, absolute directory for sanitized evidence>.
+- **Budget**: <deadline with zone and applicable counts remaining, including the current reservation>. Stop and report unfinished work at the limit. The coordinator owns retries.
+- **Standing orders**: <copy the contract's orders and applicable grants>. Keep hooks enabled. Leave unrelated code, other workers' trees, task records and tracker alone.
+
+Return the outcome, commit or diff, actual checks and evidence paths, any material defaults with how to reverse them, and gaps or blockers. This is a self-check. Independent acceptance belongs to the coordinator.

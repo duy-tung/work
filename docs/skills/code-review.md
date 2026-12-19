@@ -2,11 +2,11 @@
 
 ## Nó làm gì
 
-Review mọi thay đổi kể từ một điểm cố định, cả phần đã commit lẫn phần chưa commit, theo hai trục tách biệt. Việc cục bộ dễ đảo ngược có thể dùng một reviewer mới cho cả hai trục. Khi rủi ro cao hoặc có yêu cầu riêng, tách reviewer theo từng trục. Standards: code có theo chuẩn đã viết của repo không, cộng một baseline code smell. Spec: code có làm đúng điều spec yêu cầu không (thiếu, làm thừa, làm sai). Người review trục này không đi từ spec mà đi từ diff: kê mọi hành vi người dùng hay nơi gọi nhận ra được và mọi lựa chọn một kỹ sư khác có thể làm khác, rồi đối chiếu từng mục với đúng dòng đã chốt. Mục không dòng nào chốt vào danh sách **Unasked**, mỗi mục kèm cách làm khác; mục đã chốt vào danh sách Settled kèm lời trích, để người xếp kiểm lại từng cặp. Điều đã chốt trong phiên được đưa cho người review nguyên văn, không qua lời tóm tắt của tác giả. Trục thứ ba, Risk, thêm khi được yêu cầu hoặc có rủi ro cao như auth, tiền, xoá hay migrate dữ liệu, xử lý đồng thời, API công khai. Mỗi phát hiện của Risk phải được chứng minh bằng một lần chạy: một test hỏng, một script tái hiện, hay output của một lệnh. Repro chạy trong bản sao hay worktree riêng, không bao giờ trong thư mục làm việc của bạn. Điều không chạy được nằm ở mục Unproven và không được xếp cao hơn Consider; người xếp chạy lại lệnh của từng phát hiện trước khi nhận. Phát hiện được xếp trong từng trục thành Act on, Consider, Noted và Dismissed; người xếp cũng không phải tác giả. Khi không có ai khác để xếp, báo cáo mang nhãn `self-judged` và liệt kê đủ mọi phát hiện bị gạt đi để bạn xét lại. Không bao giờ trộn trục hay xếp hạng chéo trục.
+Review mọi thay đổi kể từ một điểm cố định, cả phần đã commit lẫn phần chưa commit, theo hai trục tách biệt. Việc thông thường dùng một reviewer mới cho cả hai trục. Người đó được phân loại phát hiện và có thể chạy phép kiểm độc lập trước khi đọc kết quả của tác giả. Nếu đã có review cùng phạm vi, yêu cầu và trạng thái cuối thì dùng lại. Khi có bản sửa, xem lại phần bị ảnh hưởng. Khi rủi ro cao hoặc có yêu cầu riêng, tách reviewer theo từng trục. Standards: code có theo chuẩn đã viết của repo không, cộng một baseline code smell. Spec: code có làm đúng điều spec yêu cầu không (thiếu, làm thừa, làm sai). Người review trục này không đi từ spec mà đi từ diff: kê mọi hành vi người dùng hay nơi gọi nhận ra được và mọi lựa chọn một kỹ sư khác có thể làm khác, rồi đối chiếu từng mục với đúng dòng đã chốt. Mục không dòng nào chốt vào danh sách **Unasked**, mỗi mục kèm cách làm khác; mục đã chốt vào danh sách Settled kèm lời trích, để người xếp kiểm lại từng cặp. Điều đã chốt trong phiên được đưa cho người review nguyên văn, không qua lời tóm tắt của tác giả. Trục thứ ba, Risk, thêm khi được yêu cầu hoặc có rủi ro cao như auth, tiền, xoá hay migrate dữ liệu, xử lý đồng thời, API công khai. Mỗi phát hiện của Risk phải được chứng minh bằng một lần chạy: một test hỏng, một script tái hiện, hay output của một lệnh. Repro chạy trong bản sao hay worktree riêng, không bao giờ trong thư mục làm việc của bạn. Điều không chạy được nằm ở mục Unproven và không được xếp cao hơn Consider; người xếp chạy lại lệnh của từng phát hiện trước khi nhận. Phát hiện được xếp trong từng trục thành Act on, Consider, Noted và Dismissed; người xếp cũng không phải tác giả. Khi không có ai khác để xếp, báo cáo mang nhãn `self-judged` và liệt kê đủ mọi phát hiện bị gạt đi để bạn xét lại. Không bao giờ trộn trục hay xếp hạng chéo trục.
 
 ## Khi nào dùng
 
-Gõ tên, hoặc agent tự dùng khi bạn bảo review một branch, một PR hay việc đang làm. Flow tính năng của `start` nạp nó sau `prove`.
+Gõ tên, hoặc agent tự dùng khi bạn bảo review một branch, một PR hay việc đang làm. Luồng tính năng và các thay đổi rủi ro cao của `start` nạp skill này. Mỗi trục chỉ liệt kê các nhóm có phát hiện hoặc ghi rõ không có phát hiện.
 
 ## Model khác họ
 
@@ -14,7 +14,7 @@ Mặc định mọi trục chạy trên cùng một họ model, và báo cáo n�
 
 ## Harness không có subagent
 
-Dùng ngữ cảnh mới cho reviewer. Khi không có subagent, chỉ dùng phiên khác nếu được phép. Nếu phải tự review, ghi `self-reviewed` và đánh dấu thiếu phần kiểm độc lập bắt buộc.
+Dùng ngữ cảnh mới cho reviewer. Khi không có subagent, chỉ dùng phiên khác nếu được phép. Nếu phải tự review, ghi `self-reviewed`. Với tính năng, việc rủi ro cao, nghiệm thu vắng mặt hoặc yêu cầu độc lập rõ ràng, đánh dấu review chưa hoàn tất và giữ việc ở trạng thái mở.
 
 ## Câu hỏi thường gặp
 
@@ -35,4 +35,4 @@ Code có thể đúng mọi chuẩn mà làm sai thứ cần làm, hoặc làm �
 
 ## Nằm ở đâu
 
-Sau `prove` trong flow tính năng, và trong mỗi vòng của `away`.
+Sau `prove` trong flow tính năng, và khi `away` gặp phần rủi ro cao hoặc nghiệm thu phiên bản tích hợp.

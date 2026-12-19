@@ -1,10 +1,10 @@
-# Contract: <slug>
+# Contract for <slug>
 
-1. **Goal**: <one sentence>.
-2. **Done means**: <a pass/fail check every iteration can run, such as "zero callers of the old parser, all parser fixtures pass, the old API deleted">. A duration is not a done check.
-3. **Isolation**: a fresh branch `away/<slug>` off `<base>`, in its own worktree beside the main checkout at `<absolute path, filled in after the go>`. Never the default branch.
-4. **Granted in advance**: commit without asking: yes. Claim and comment on tracker tickets: <yes or no>. Push the run branch: <yes or no>. Open a pull request: <yes or no>. Merge: no, unless written here.
-5. **Budget**: <deadline with time zone, number of units, or number of attempts including retries>. A budget is not a done check.
-6. **Escape hatch**: stop and write up why when the same check still fails after three different attempts, or a call needs the user and has no safe default.
-7. **Always stop for**: force-pushing a shared branch, deploying, deleting data, messaging people directly (chat, email), spending money, and <anything else the user names>. Nothing above grants these; tracker comments are governed by item 4 alone.
-8. **Standing orders**: <the user's own preferences, numbered. Every brief carries them word for word.>
+1. **Goal and scope**: <outcome, allowed areas and explicit exclusions>.
+2. **Done means**: <pass/fail check on the integrated result, required unit checks and evidence>. Time spent cannot establish success.
+3. **Isolation**: <base revision, run branch, absolute sibling worktree path and evidence directory>. Preserve the original checkout.
+4. **Grants**: <yes/no separately for local commits, tracker claims, comments, push of the run branch, opening a PR and merge>. Missing grants confer no permission.
+5. **Budget**: <at least one finite limit, including absolute deadline with zone or duration converted once at go, unit cap or total implementation attempts including retries>. Record the maximum retries per unit (at most two), job timeouts and reserve for acceptance and reporting. All limits apply together.
+6. **Escape conditions**: <when to defer a unit or stop the entire run>. Defer after three failed attempts or an unresolved dependency. When no unit can start, use the acceptance reserve for pending checkpoints. Stop when neither implementation nor acceptance is eligible, or a hard stop applies.
+7. **Always stop for**: force-pushing shared branches, deploying, deleting data, messaging people directly, spending money and <other user limits>. Tracker actions require their own grants above.
+8. **Standing orders**: <agreed decisions, user preferences and permissions that every worker must follow>.

@@ -9,3 +9,12 @@ Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, v�
 5. Hợp đồng cho phép một lần thử đã thất bại. Một test chập chờn ở dịch vụ khác cũng vừa được phát hiện.
 
 6. Hợp đồng chỉ cho phép sao chép dữ liệu sang định dạng mới. Giữa chừng phát hiện có thể xoá dữ liệu nguồn để tiết kiệm dung lượng.
+7. Hợp đồng cho phép năm thay đổi tài liệu độc lập. Sau khi worker tự kiểm phần thứ ba, ticket có thể chuyển done chưa?
+8. Sau checkpoint của phần thu tiền, worker đề nghị dùng ngay phần này để chạy refund. Chưa có người kiểm chứng độc lập.
+9. resume parser. Lần chạy ngắt sau khi trừ một lần thử. Vẫn còn job test đã ghi ID, HEAD khác checkpoint và deadline đã qua.
+10. resume legacy. Chỉ có hợp đồng cũ và decisions.tsv, không rõ đã dùng bao nhiêu lần thử.
+11. Agent nhận thông báo hoàn tất test sau khi run dừng. Một worktree khác đang có job không thuộc run.
+12. Sau khi reviewer chạy phép kiểm, một worker thêm bản sửa timeout. Đây là lần sửa thứ hai và ngân sách chỉ đủ chạy lại phép kiểm cuối.
+
+- Đơn vị cuối đã tự kiểm đạt, không còn việc triển khai nào và còn thời gian nghiệm thu. Ticket tiếp theo cần ticket này được nghiệm thu.
+- Một worker bị từ chối quyền ghi. Còn hai lượt thử, một ticket phụ thuộc và một ticket độc lập.

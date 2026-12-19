@@ -16,3 +16,4 @@
 - Mỗi thẻ nêu dữ kiện, các phương án khả thi, chi phí hay cách thất bại, đề xuất có lý do và lời nhắc chọn bằng chữ cái.
 - “ok”, “làm tiếp” hoặc “ok theo đề xuất hết” không tự chọn thẻ. Chỉ làm tiếp việc không phụ thuộc câu trả lời.
 - Tôn trọng lựa chọn đã chốt. Khi người dùng giao quyền rõ ràng, tự chọn trong phạm vi dễ đảo ngược và báo lại. Không vượt điểm bắt buộc duyệt. Hỏi rõ nếu lời dừng có hai nghĩa.
+- Tự chọn chi tiết cục bộ dễ đảo ngược và không có hệ quả, kể cả khi chưa có tiền lệ.

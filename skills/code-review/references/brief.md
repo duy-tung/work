@@ -1,6 +1,6 @@
 # Reviewer brief
 
-Give each reviewer subagent this brief, filled in for its axis.
+Give each reviewer the brief for each assigned axis. One routine reviewer can return both Standards and Spec in separate sections. When the same reviewer also verifies the change, supply the claim and reproduction steps and ask them to run these independently before reading the author's results.
 
 ---
 

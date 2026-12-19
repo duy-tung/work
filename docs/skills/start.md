@@ -14,19 +14,25 @@ start xét tình huống trước, loại việc sau:
 
 | Tình huống | start làm gì |
 |---|---|
-| Tiếp tục việc cũ | Đọc bàn giao và đối chiếu với trạng thái hiện tại của nhánh, commit, PR và ticket trước khi chọn flow. |
+| Tiếp tục việc cũ | Đọc bàn giao hoặc tiến độ, đối chiếu với nhánh, commit, worktree, phép kiểm, PR và ticket. Với hợp đồng chạy vắng mặt, kiểm tra ngân sách và gợi ý `away resume <slug>` nếu còn đủ điều kiện. Chỉ lệnh của bạn mới tiếp tục lần chạy. |
 | Bạn sắp đi vắng | Bảo bạn chạy `away`. |
-| Việc lớn hơn một phiên | Chạy grill, rồi bảo bạn chạy `spec` và `tickets`. |
-| Một ticket trên tracker | Đọc ticket và spec cha nếu có trước khi nhận việc. Khi có mâu thuẫn, làm rõ trước khi sửa. Chọn flow phù hợp và cuối cùng ghi lên ticket mã commit, kết luận và đường dẫn bằng chứng (không đăng chính bằng chứng). Ticket markdown cục bộ thành `done` ngay. Issue trên GitHub hay GitLab đóng khi commit lên nhánh mặc định: start hỏi bạn có push và mở pull request kèm `Closes #<n>` không. Trong phiên, ticket đã xong được tính là xong khi tính frontier. |
+| Việc lớn hơn một phiên | Dùng lại kế hoạch hiện có. Nếu còn thiếu thì chốt phần chưa rõ và gợi ý `spec`, `tickets`. |
+| Một ticket trên tracker | Đọc ticket và spec cha nếu có trước khi nhận việc. Khi có mâu thuẫn, làm rõ trước khi sửa. Chọn flow phù hợp và cuối cùng ghi lên ticket mã commit, kết luận và đường dẫn bằng chứng (không đăng chính bằng chứng). Ticket markdown cục bộ thành `done` khi đã qua các phép kiểm và review bắt buộc. Issue trên GitHub hay GitLab đóng khi commit lên nhánh mặc định: start hỏi bạn có push và mở pull request kèm `Closes #<n>` không. Trong phiên, ticket đã xong được tính là xong khi tính frontier. |
 
 Rồi tới bốn flow:
 
 | Flow | Lập trường | Câu trả lời cuối có |
 |---|---|---|
 | Điều tra | Bạn sở hữu câu trả lời, không sửa code. | Evidence, Not checked, Answer |
-| Sửa bug | Tái hiện triệu chứng, kiểm nguyên nhân theo bằng chứng, giữ test hồi quy. | Not asked, Evidence, Cause, Guard |
+| Sửa bug | Tái hiện triệu chứng, kiểm nguyên nhân theo bằng chứng, giữ test hồi quy. | Bằng chứng, nguyên nhân và test hồi quy |
 | Thay đổi nhỏ | Theo tiền lệ khi dễ đảo ngược. Chuyển sang tính năng khi hành vi có thể thay đổi. | Evidence, Change |
-| Tính năng | Chốt mục tiêu và quyết định quan trọng, làm từng lát, kiểm chứng và review theo rủi ro. | Not asked, Evidence, Open, Changed, Choices, Door |
+| Tính năng | Chốt mục tiêu và quyết định quan trọng, làm từng lát, kiểm chứng và review theo rủi ro. | Bằng chứng, kết luận, thay đổi và điểm còn mở nếu có |
+
+## Ai làm và kiểm tra
+
+Việc nhỏ đã rõ thì agent chính tự làm. Chỉ tách việc để đọc song song, có ngữ cảnh riêng hoặc kiểm độc lập. Mỗi cây làm việc chỉ có một người ghi. Các phần ghi song song cần cây riêng và kiểm lại khi ghép.
+
+Lỗi thông thường cần tái hiện và test hồi quy. Tính năng cần kiểm hành vi và một reviewer mới cho cả Standards và Spec. Nếu có rủi ro cao như auth, thanh toán, migration, concurrency hay API công khai, tách ba trục review và kiểm chứng độc lập, kể cả khi chỉ sửa một dòng. Tôn trọng các yêu cầu xác minh bổ sung của dự án.
 
 ## Câu hỏi thường gặp
 
@@ -39,7 +45,7 @@ start đọc SKILL.md của một skill trước khi mô tả nó, nên luôn n�
 ## Thấy nó chạy khi
 
 - Bạn chỉ cần nhớ một lệnh.
-- Câu trả lời cuối của mỗi flow luôn có đủ các mục của flow đó.
+- Báo cáo ghi lựa chọn có hệ quả hoặc điểm chưa kiểm. Chi tiết nội bộ theo tiền lệ và mục trống được bỏ qua.
 
 ## Nằm ở đâu
 

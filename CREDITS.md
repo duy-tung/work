@@ -44,7 +44,7 @@ Lauren Tan, MIT. Trong `cursor/plugins`, commit `99b609a` (24/10/2026), pstack 0
 |---|---|
 | `create-verify` và ví dụ feature map | `create-verification-skill`, `maintain-verification-skill`, `references/feature-map-example/` |
 | `prove` | `principle-prove-it-works`, thang chắc chắn của `blast-radius`; phần con số theo `principle-explain-the-number` |
-| `away`, `scripts/log.sh` | `figure-it-out`, playbook `autonomous-run`, `show-me-your-work` và `log.sh`, chương 7 của guide (hợp đồng qua đêm, bốn điều kiện); playbook `orchestrate` 0.15.36 (thử lại theo nguyên nhân, kết luận theo commit, trạng thái pull request trực tiếp) |
+| `away`, `scripts/log.sh` của bản cũ | `figure-it-out`, playbook `autonomous-run`, `show-me-your-work` và `log.sh`, chương 7 của guide (hợp đồng qua đêm, bốn điều kiện); playbook `orchestrate` 0.15.36 (thử lại theo nguyên nhân, kết luận theo commit, trạng thái pull request trực tiếp) |
 | `code-review/references/risk.md`, phân loại phát hiện | `interrogate`: rubric và `lead-judgment.md`; 0.15.35: phát hiện phải được chứng minh bằng một lần chạy |
 | `start` | `poteto-mode`: câu lập trường, chép bước vào todo, dòng `skip:`, khuôn Reply; `in-your-own-words`: nêu mục tiêu bằng lời của agent |
 | `formal-verify` | `create-formal-verification-skill`, `maintain-formal-verification-skill` |

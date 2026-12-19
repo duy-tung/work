@@ -6,7 +6,7 @@ license: MIT
 
 # Code review
 
-Keep review independent of the author. For a routine, reversible change one fresh reviewer may cover Standards and Spec, reporting them separately. For high risk, explicit multi-axis requests or project requirements, give each axis its own fresh context, without the author's reasoning or other reports.
+Keep review independent of the author. For a routine, reversible change use one fresh reviewer for Standards and Spec, reported separately. That reviewer can also verify by running the acceptance checks independently when permitted. Reuse a completed review only for the same scope, requirements, review depth and tested state (including uncommitted and untracked inputs). After a fix, revisit affected findings and changed paths. For high risk, explicit multi-axis requests or project requirements, give each axis its own fresh context, without the author's reasoning or other reports.
 
 ## 1. Pin the fixed point
 
@@ -14,7 +14,7 @@ Use what the user named: a commit, branch, tag, `main`, `HEAD~3`. If they named 
 
 ## 2. Find the spec
 
-In this order: issue references in the commit messages (fetched the way `docs/agents/tracker.md` says; skip this source when that file is missing), a path the user gave, a spec file matching the branch, the done means agreed in this session. Add the technical choices the user picked, from the spec's Decisions, the ticket, the commit messages or this session; in an unattended run, the defaults its decision log records count as picks. Give the reviewer what was agreed in this session word for word, the closing summary the user confirmed and each later pick, not your summary of it. If none exists, the Spec axis reports "no spec" and does not run.
+In this order: issue references in the commit messages (fetched the way `docs/agents/tracker.md` says; skip this source when that file is missing), a path the user gave, a spec file matching the branch, the done means agreed in this session. Add the technical choices the user picked, from the spec's Decisions, the ticket, the commit messages or this session; in an unattended run check logged defaults against the authority granted by the contract. Flag choices beyond that authority. Give the reviewer what was agreed in this session word for word, the closing summary the user confirmed and each later pick, not your summary of it. If none exists, the Spec axis reports "no spec" and does not run.
 
 ## 3. Find the standards
 
@@ -31,11 +31,11 @@ High risk includes auth, money, deletion or migration of data, concurrency, publ
 
 If `docs/agents/review.md` names a second model family and allows it to see code, run one axis on it. Otherwise every axis shares one model family; say so in the report, because their blind spots overlap.
 
-If subagents are unavailable, use separate sessions only when permitted. Otherwise label the result self-reviewed. If independence is required, mark that check incomplete.
+If subagents are unavailable, use separate sessions only when permitted. Otherwise label the result self-reviewed. Independent review is mandatory for features, high risk, unattended acceptance and explicit requirements. If unavailable, mark review incomplete and keep the work open.
 
 ## 5. Judge within each axis
 
-Findings are hypotheses: open the cited line before accepting one, and rerun each Risk finding's command. A Risk finding whose rerun does not show the failure is Dismissed; an Unproven one goes no higher than Consider. The judge is not the author either: if you wrote the change, give the axis reports and the diff to a subagent with a fresh context window, or an authorized separate session, to sort. Without either, sort them yourself, label the report self-judged, and list every Dismissed finding in full so the user can overrule you. The Spec axis's lists are not sorted. Check each Settled line and move the item to Unasked when the quoted words do not say it; drop an Unasked item only when you can quote the source line that settles it. Sort each axis's findings into:
+Findings are hypotheses: open the cited line before accepting one, and rerun each Risk finding's command. A Risk finding whose rerun does not show the failure is Dismissed; an Unproven one goes no higher than Consider. For routine work the same independent reviewer can judge the findings. For high risk or required separation, have a non-author outside the review contexts judge them, using a fresh agent if needed. If no such judge is available, mark required separation incomplete, sort findings provisionally, label the report self-judged, and list every Dismissed finding in full so the user can overrule you. The Spec axis's lists are not sorted. Check each Settled line and move the item to Unasked when the quoted words do not say it; drop an Unasked item only when you can quote the source line that settles it. Sort each axis's findings into:
 
 - **Act on**: real problems that would block a merge.
 - **Consider**: legitimate, but fixing now may cost more than it saves.
@@ -44,4 +44,4 @@ Findings are hypotheses: open the cited line before accepting one, and rerun eac
 
 ## Report
 
-One section per axis, `## Standards`, `## Spec`, and `## Risk` when it ran, each with its four buckets. The Spec section ends with its Unasked list in full: those choices are the user's to keep or reverse. End with one line per axis: how many findings, and the worst one in that axis. Keep the axes apart and rank only within an axis: code can meet every standard and build the wrong thing, or build the right thing and break every standard.
+Report each axis separately. Include populated buckets only, or state that the axis had no findings. The Spec section ends with its Unasked list in full: those choices are the user's to keep or reverse. End with one line per axis: how many findings, and the worst one in that axis. Keep the axes apart and rank only within an axis: code can meet every standard and build the wrong thing, or build the right thing and break every standard.
