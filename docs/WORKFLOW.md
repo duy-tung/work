@@ -9,7 +9,7 @@ Lệnh viết theo cú pháp Claude Code khi cài dạng plugin: `/work:<skill> 
 Chọn phần cần thiết theo mục tiêu và rủi ro của việc đang làm.
 
 1. **Hiểu nhau.** Agent chốt phạm vi và quyết định quan trọng bằng `grill`. Khi chỉ còn một lựa chọn, agent hỏi đúng điểm đó.
-2. **Làm từng lát mỏng.** Kiểm một hành vi đỏ rồi xanh, commit khi được phép (`tdd`).
+2. **Làm từng lát mỏng.** Gom các ca của một hành vi để kiểm đỏ rồi xanh, commit khi được phép (`tdd`).
 3. **Chứng minh.** Chạy trên app thật, có output trước và sau (`prove`).
 4. **Review.** Tách người viết khỏi người đánh giá. Tách các trục thành nhiều reviewer khi rủi ro cao (`code-review`).
 5. **Học từ lỗi.** Lỗi lặp lại lần thứ hai thành một check (`retro`).
@@ -320,9 +320,9 @@ Buổi phỏng vấn bằng tiếng Anh:
 
 Gõ yêu cầu bình thường cho việc rõ ràng. Dùng `/skill:start` để chọn luồng, `/skill:away` cho lần chạy vắng mặt và `/skill:handoff` khi cần bàn giao. Cài bộ skill theo một cách duy nhất để tránh nạp trùng.
 
-Nếu có extension Agent với ba vai, phiên chính giữ mục tiêu, ngân sách và kết luận. Giao phần tra cứu cho `researcher`, phần triển khai cho `worker`, phần kiểm độc lập cho `reviewer`. Khi cần ghi để kiểm chứng, dùng một worker mới trong bản sao riêng, chỉ cấp phạm vi thử và lưu bằng chứng. Người viết thay đổi không tự kiểm độc lập. Mỗi brief cần đường dẫn tuyệt đối tới worktree và tài liệu đang dùng vì agent con có ngữ cảnh riêng.
+Nếu có extension Agent với ba vai, phiên chính giữ mục tiêu, ngân sách và kết luận. Phiên chính tự xử lý việc nhỏ đã khoanh vùng. Dùng `researcher` khi còn câu hỏi lớn cần khảo sát riêng, `worker` cho phần triển khai tách được và `reviewer` cho kiểm độc lập. Khi cần ghi để kiểm chứng, dùng một worker mới trong bản sao riêng, chỉ cấp phạm vi thử và lưu bằng chứng. Người viết thay đổi không tự kiểm độc lập. [Brief ngắn](skills/start.md#ai-làm-và-kiểm-tra) cần đường dẫn tuyệt đối tới worktree và tài liệu cần dùng vì agent con có ngữ cảnh riêng.
 
-Trước khi rời máy, kiểm tra mode trong `/permissions`, quyền của worktree, thư mục bằng chứng và phép kiểm thực tế. Nếu thiếu quyền, xử lý khi còn giám sát. Mỗi worktree chỉ có một người ghi. Dùng `bg_run` cho lệnh shell, đặt `timeoutSeconds` trong thời gian còn lại và `triggerOnCompletion: false` cho watcher hoặc server. Theo dõi ID đã giao bằng `/agents` và `/jobs`.
+Trước khi rời máy, kiểm tra mode trong `/permissions`, quyền của worktree, thư mục bằng chứng và phép kiểm thực tế. Nếu thiếu quyền, xử lý khi còn giám sát. Với thay đổi độc lập đã chốt giao diện, có thể giao worker chạy nền ở worktree riêng và chuẩn bị kiểm tích hợp ở cây của mình. Mỗi worktree chỉ có một người ghi. Dùng `bg_run` cho lệnh shell, đặt `timeoutSeconds` trong thời gian còn lại và `triggerOnCompletion: false` cho watcher hoặc server. Theo dõi ID đã giao bằng `/agents` và `/jobs`.
 
 Khi mở lại Pi, dùng `/skill:away resume <slug>` ở checkout chính. [Quy trình away](skills/away.md) đối chiếu Git với trạng thái trên đĩa và giữ ngân sách cũ. Đóng Pi có thể dừng agent và job. Lưu trạng thái không tự khởi động lại tiến trình.
 

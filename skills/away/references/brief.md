@@ -1,11 +1,11 @@
 # Worker brief
 
-Send only the context needed for this unit. Resolve missing constraints before dispatch.
+Aim for 600 characters per unit. Use the fields below as a checklist. Verify each referenced section exists and is readable in the assigned scope before giving its absolute path. Include missing context directly. Resolve unclear constraints before dispatch. Never truncate the scope, budget, acceptance criteria or grants.
 
 - **Goal and scope**: <unit outcome, absolute worktree, allowed paths, excluded actions>.
 - **Context**: <ticket and parent spec, dependencies, chosen test seams, baseline and relevant decisions>.
 - **Acceptance**: <pass/fail checks, commands, absolute directory for sanitized evidence>.
 - **Budget**: <deadline with zone and applicable counts remaining, including the current reservation>. Stop and report unfinished work at the limit. The coordinator owns retries.
-- **Standing orders**: <copy the contract's orders and applicable grants>. Keep hooks enabled. Leave unrelated code, other workers' trees, task records and tracker alone.
+- **Standing orders**: <give the absolute path to the approved contract and require reading its standing orders before starting, or quote them in full if unavailable. State applicable grants and prohibitions explicitly>. Keep hooks enabled. Leave unrelated code, other workers' trees, task records and tracker alone.
 
 Return the outcome, commit or diff, actual checks and evidence paths, any material defaults with how to reverse them, and gaps or blockers. This is a self-check. Independent acceptance belongs to the coordinator.

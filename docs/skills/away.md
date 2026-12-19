@@ -17,7 +17,9 @@ Agent chốt các điểm còn mở và viết [hợp đồng](../../skills/away
 
 ## Trong khi chạy
 
-Agent đọc spec cha nếu có và giao mỗi đơn vị độc lập cho một worker mới. Trong một cây làm việc chỉ một worker ghi tại một thời điểm. Nếu chạy song song, dùng worktree riêng và kiểm lại khi ghép. Tiến độ nằm trong [progress.md](../../skills/away/references/progress.md) cạnh hợp đồng. Chỉ agent chính cập nhật tệp này, gồm số lượt, công việc còn chạy, quyết định có hệ quả và bước tiếp theo.
+Mỗi [brief](../../skills/away/references/brief.md) nhắm tới 600 ký tự. Luôn ghi rõ phạm vi, quyền, điều cấm, giới hạn và phép kiểm. Yêu cầu worker đọc phần chỉ dẫn đã duyệt trong hợp đồng qua đường dẫn tuyệt đối. Nếu worker không truy cập được, gửi nguyên văn phần đó dù brief dài hơn. Agent chính đối chiếu diff với kết quả worker đã chạy. Nếu đúng phiên bản, đầu vào và môi trường, không cần chạy lặp lại ở bước này. Nghiệm thu vẫn cần kiểm chứng độc lập.
+
+Agent đọc spec cha nếu có và giao mỗi đơn vị độc lập cho một worker mới. Trong một cây làm việc chỉ một worker ghi tại một thời điểm. Chỉ giao chạy nền các đơn vị độc lập đã chốt giao diện, mỗi đơn vị trong worktree riêng. Trừ ngân sách từng phần trước khi giao, lưu ID và chuẩn bị kiểm tích hợp trong lúc chờ. Thu kết quả, ghép lần lượt rồi kiểm lại. Tiến độ nằm trong [progress.md](../../skills/away/references/progress.md) cạnh hợp đồng. Chỉ agent chính cập nhật tệp này, gồm số lượt, công việc còn chạy, quyết định có hệ quả và bước tiếp theo.
 
 | Trạng thái | Ý nghĩa |
 |---|---|

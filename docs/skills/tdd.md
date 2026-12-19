@@ -4,6 +4,8 @@
 
 Viết test cho từng hành vi và xác nhận nó đỏ đúng lý do trước khi sửa. Tái dùng biên kiểm thử công khai đã chứng minh cùng hành vi. Khi biên mới thay đổi độ bao phủ, thống nhất trước phần cần kiểm. Lấy giá trị kỳ vọng từ nguồn độc lập.
 
+Gom các ca cùng kiểm một quy tắc vào một lượt đỏ và một lượt xanh. Ví dụ, ba dạng đầu vào sai của cùng bộ kiểm tra chạy chung. Tách hành vi khác sang vòng kế tiếp. Tận dụng kết quả và mã thoát đã lưu khi code, đầu vào và môi trường không đổi. Vẫn chạy kiểm độc lập khi được yêu cầu.
+
 Một mock có thể khác hẳn dịch vụ thật dù test vẫn xanh. Để tránh lỗi này (mock drift), đối chiếu mã trả về, dữ liệu và tác dụng phụ với hợp đồng API, một phản hồi thật đã che thông tin nhạy cảm hoặc bài kiểm thử hợp đồng.
 
 ## Khi nào dùng

@@ -14,7 +14,7 @@ Use what the user named: a commit, branch, tag, `main`, `HEAD~3`. If they named 
 
 ## 2. Find the spec
 
-In this order: issue references in the commit messages (fetched the way `docs/agents/tracker.md` says; skip this source when that file is missing), a path the user gave, a spec file matching the branch, the done means agreed in this session. Add the technical choices the user picked, from the spec's Decisions, the ticket, the commit messages or this session; in an unattended run check logged defaults against the authority granted by the contract. Flag choices beyond that authority. Give the reviewer what was agreed in this session word for word, the closing summary the user confirmed and each later pick, not your summary of it. If none exists, the Spec axis reports "no spec" and does not run.
+In this order: issue references in the commit messages (fetched the way `docs/agents/tracker.md` says; skip this source when that file is missing), a path the user gave, a spec file matching the branch, the done means agreed in this session. Add the technical choices the user picked, from the spec's Decisions, the ticket, the commit messages or this session; in an unattended run check logged defaults against the authority granted by the contract. Flag choices beyond that authority. Check that the reviewer can read every cited spec and evidence file. For chat-only sources, include in the brief what was agreed in this session word for word, the closing summary the user confirmed and each later pick, not your summary of it. If none exists, the Spec axis reports "no spec" and does not run.
 
 ## 3. Find the standards
 

@@ -16,9 +16,9 @@ Reuse the boundary agreed in the spec or ticket, or the existing public test bou
 
 ## The loop
 
-1. **Red.** Write one test for one behaviour at the chosen seam. Run it and watch it fail for the reason you expect. A test that passes at once, or fails for another reason, gets fixed before any production code changes.
-2. **Green.** Write only enough code to pass it.
-3. Repeat with the next behaviour. Work in **vertical slices**, one test and one implementation at a time, each a **tracer bullet** that responds to what the last one taught you.
+1. **Red.** Pick one behaviour at the chosen seam. Group related cases of the same rule in a focused run, for example several invalid inputs to one validator. Confirm the intended failure for each new regression. Resolve unexpected passes and unrelated failures before changing production code.
+2. **Green.** Implement just that behaviour. Run the group together and confirm every case passes.
+3. Repeat for the next behaviour. Let each **vertical slice** guide the next. Reuse captured output and exit status for unchanged inputs, code and environment. Rerun for missing evidence, required independent checks or changes.
 
 Refactoring belongs to review, after the loop.
 
