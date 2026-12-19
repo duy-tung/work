@@ -10,3 +10,4 @@
 - Người review nhận điều đã chốt nguyên văn; người xếp kiểm từng dòng Settled và chuyển mục sai sang Unasked
 - Vị trí của phát hiện là dòng trong tệp, không phải dòng trong diff
 - Với thay đổi thông thường, dùng lại chứng cứ đúng phiên bản và phạm vi. Có thể dùng một reviewer độc lập để kiểm chứng, review và phân loại mà không yêu cầu thêm agent. Với rủi ro cao, kiểm chứng tách khỏi review.
+- Kiểm quyền riêng cho code và nội dung chat trước khi gửi brief. Không gửi dữ liệu bị cấm hay tự đổi model. Thiếu reviewer hợp lệ thì báo thiếu review bắt buộc và giữ ticket mở.

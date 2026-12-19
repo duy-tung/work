@@ -12,7 +12,7 @@ Bộ skill cho agent viết code, mang đi đâu cũng dùng được: Claude Co
 
 Chỉ thêm một skill hay một check khi cùng một lỗi đã xảy ra lần thứ hai, và khi hành vi cần có không ghép được từ những gì đã có. Cài cả bộ không có nghĩa là dùng cả bộ ngay: 12 trong 21 skill chỉ chạy khi bạn gọi. Pi và Codex đã được kiểm để bảo đảm chỉ 9 mô tả còn lại có mặt trong prompt mặc định. Bạn có thể bắt đầu theo thứ tự sau.
 
-1. **Ngày đầu**: `setup` cho repo, rồi giao việc qua `start`. Tùy công việc, `start` nạp `grill`, `tdd`, `prove` hoặc `code-review`. Việc nhỏ có thể làm trực tiếp và tự kiểm.
+1. **Ngày đầu**: `setup` cho repo, rồi giao việc qua `start`. Tùy công việc, `start` nạp `grill`, `tdd`, `prove` hoặc `code-review`. Mặc định agent chính tự làm và kiểm chứng. Review độc lập khi được yêu cầu, có rủi ro đáng kể hoặc cần nghiệm thu vắng mặt.
 2. **Khi có app để lái**: `create-verify`, để `prove` lên được nấc tái hiện trên app thật.
 3. **Sau một phiên tệ**: `retro`.
 4. **Khi việc vượt một phiên**: `spec`, `tickets`, `handoff`.
@@ -153,7 +153,7 @@ Trên Pi và Codex đã kiểm, model thấy 9 mô tả ngay từ đầu. 12 l�
 ## Cố ý không có
 
 - **Hook, status line, settings.** Chúng gắn với từng harness. Việc cưỡng chế thuộc về repo của bạn: `retro` đề xuất check theo stack của repo. Cần bản đầy đủ cho Claude Code thì dùng tstack.
-- **Gửi code tới một hãng model thứ hai khi chưa được phép.** Chỉ khi `docs/agents/review.md` cho phép.
+- **Gửi code hoặc nội dung chat khi chưa được phép.** Kiểm quyền theo từng nhà cung cấp và loại dữ liệu. Tuân thủ `docs/agents/review.md` của dự án.
 - **Hội đồng nhiều model cho mọi PR.** Trục Risk dành cho rủi ro cao hoặc khi được yêu cầu.
 - **Định nghĩa subagent riêng.** Skill dùng subagent mặc định của harness. Chỉ dùng phiên khác khi được phép. Nếu thiếu kiểm độc lập bắt buộc, báo phần chưa đạt.
 - **Tải lên claude.ai.** Trình tải ở đó từ chối khoá `disable-model-invocation`, và các skill này cần repo cùng shell.

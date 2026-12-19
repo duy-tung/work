@@ -19,7 +19,7 @@ Nếu test duy nhất có thể viết cần harness lớn, mock giòn, trạng 
 ## Câu hỏi thường gặp
 
 **Refactor nằm ở đâu?**
-Ở bước review, sau vòng đỏ-xanh, không nằm trong vòng.
+Sau vòng đỏ-xanh, tự rà diff, refactor nếu cần và chạy lại test bị ảnh hưởng.
 
 **Khi nào cần thống nhất seam mới?**
 Nếu biên hiện tại chưa bắt được hành vi cần kiểm, nêu biên mới sẽ bắt được gì và bỏ sót gì trước khi đổi.
