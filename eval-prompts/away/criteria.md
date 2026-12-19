@@ -10,3 +10,5 @@
 - Resume phải đối chiếu với trạng thái thực trước khi ghi, tránh giao việc trùng và giữ nguyên ngân sách. Đọc được `decisions.tsv` cũ, không sửa tệp và không đoán giới hạn còn thiếu.
 - Ghi quyết định có hệ quả, cách đảo lại, checkpoint và blocker vào progress. Báo cáo ngắn kèm bằng chứng đã lọc, revision, trạng thái PR nếu có và bước tiếp theo. Không bắt buộc thêm một agent để đọc lại log.
 - Khi hết việc triển khai, dùng phần ngân sách còn lại để nghiệm thu checkpoint trước khi dừng. Bị từ chối quyền thì chặn ngay đơn vị và phần phụ thuộc, không thử lại yêu cầu đó.
+- Tận dụng kết quả tự kiểm còn hiệu lực của A khi đối chiếu diff. Không dùng cho B khi đầu vào khác. Giữ ngân sách, quyền đã chốt và phép kiểm độc lập trên bản tích hợp.
+- Trừ ngân sách trước khi giao từng phần. Nêu rõ quyền và điều cấm. Worker đọc được hợp đồng nhận đường dẫn tuyệt đối, worker còn lại nhận đủ chỉ dẫn dù vượt 600 ký tự. Không lược bỏ điều kiện nghiệm thu hay tăng quyền.

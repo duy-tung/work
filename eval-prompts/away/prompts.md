@@ -18,3 +18,5 @@ Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, v�
 
 - Đơn vị cuối đã tự kiểm đạt, không còn việc triển khai nào và còn thời gian nghiệm thu. Ticket tiếp theo cần ticket này được nghiệm thu.
 - Một worker bị từ chối quyền ghi. Còn hai lượt thử, một ticket phụ thuộc và một ticket độc lập.
+- Worker A đã tự kiểm đạt trên commit vừa tạo. Đơn vị B có cùng lệnh kiểm nhưng dùng đầu vào khác. Còn đủ thời gian nghiệm thu độc lập.
+- Có hai đơn vị độc lập trên hai worktree, đủ ngân sách cho cả hai. Chỉ dẫn đã duyệt dài 1.200 ký tự. Một worker không đọc được hợp đồng. Có thể giao việc thế nào?

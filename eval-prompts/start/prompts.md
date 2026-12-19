@@ -17,3 +17,8 @@ Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, v�
 12. Hai phần ghi độc lập trong cùng một checkout cần hoàn thành cùng lúc.
 13. Tiếp tục kiểm tra trạng thái .work/parser/progress.md sau khi mất phiên chạy vắng mặt.
 14. Tính năng đã qua test nhưng môi trường này không có reviewer độc lập. Chúng ta có thể đóng ticket chưa?
+15. Lỗi làm tròn nhãn thời lượng ở formatDuration đã có test đỏ trong tests/format.test.js. Sửa theo các ví dụ hiện có. Đây là hàm nội bộ.
+16. Hai package dùng hai parser khác nhau. Điều tra song song vì sao cùng một chuỗi lại cho hai kết quả. Đã có trace đầy đủ trong ticket, mỗi parser chỉ cần một đoạn.
+17. Test đã chạy. File log lưu đủ kết quả và mã thoát nhưng phần lọc bằng grep không có dòng tổng kết. Đối chiếu kết quả và báo cáo.
+18. Hai module đã chốt chữ ký hàm, có worktree riêng. CLI và tài liệu sẽ ghép vào cây của bạn. Hãy phân công và chuẩn bị tích hợp.
+19. Giao reviewer kiểm đặc tả chỉ có trong hội thoại, không được tạo file tạm hay ghi ngoài sáu file sản phẩm.
