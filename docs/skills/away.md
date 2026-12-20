@@ -48,3 +48,22 @@ Trước khi hết ngân sách, agent dành thời gian cho nghiệm thu. Khi d�
 Agent đối chiếu hợp đồng, Git, công việc còn chạy và quyền cấp trước. Giữ deadline và số lần thử đã dùng. Nếu deadline đã qua, agent chỉ báo trạng thái. Một thông báo từ job cũ không được phép mở lại công việc đã dừng. Muốn tiếp tục khi máy khởi động lại, bạn gọi lệnh trên.
 
 Lần chạy cũ có thể chỉ còn `decisions.tsv`. Agent đọc nhật ký, hợp đồng, báo cáo và Git, giữ nguyên tệp cũ và chỉ chuyển dữ kiện kiểm được vào `progress.md`. Khi chưa xác nhận được quyền, ngân sách hoặc ai đang xử lý công việc, agent chờ bạn làm rõ trước khi tiếp tục.
+
+## Tránh gửi trùng khi tiếp tục
+
+Khi được cấp quyền thay đổi tracker, push, mở hoặc merge PR, chỉ điều phối viên gửi yêu cầu. Worker gửi lại đề xuất. Dùng [bảng biên nhận](../../skills/away/references/progress.md#external-actions) ngay trong `progress.md`. Nếu chỉ làm việc cục bộ thì bỏ bảng này.
+
+1. Trước khi gửi, kiểm tra quyền, thời hạn, ngân sách và trạng thái đích. Ghi `planned` bằng tệp tạm rồi đổi tên trong cùng thư mục. Giữ một khóa cho mỗi thao tác, đích và mục đích đã duyệt trong lần chạy. Khi lần push trước đã xác nhận, một bản sửa mới được duyệt có mục đích riêng và giữ nguyên biên nhận cũ. Lưu riêng SHA của bản được duyệt và dấu kiểm SHA-256 của nội dung yêu cầu.
+2. Sau khi gửi hoặc khi tiếp tục, đọc trạng thái thật. Tìm cả PR đã đóng và đã merge. Nếu khớp duy nhất, lưu `confirmed` kèm ID, trạng thái và bằng chứng. Không gửi lại khi người khác đã thay đổi kết quả sau đó.
+3. Nếu chưa xác định được kết quả, giữ `planned`, hoãn việc đó và các phần phụ thuộc. Mất kết nối hoặc tìm không thấy chưa chứng minh yêu cầu thất bại. Chỉ gửi lại yêu cầu y hệt nếu dịch vụ xác nhận chưa thực hiện hoặc còn bảo đảm chống lặp với cùng khóa. Đợi kiểm tra quyền, ngân sách và SHA đạt rồi mới gửi. Khóa chống lặp phải được dùng từ lần gửi đầu.
+4. Sau hạn chót, chỉ báo cáo. Lần chạy đã hoàn tất không nhận thêm thay đổi khi resume. Nếu biên nhận bắt buộc còn thiếu thì không đánh dấu hoàn tất. Biên nhận cũng không thay thế kiểm chứng và review độc lập.
+
+Ví dụ, Pi bị ngắt sau khi dịch vụ đã tạo PR nhưng trước khi trả ID. Khi tiếp tục, nếu đúng một PR khớp repo, hai nhánh, người gửi, SHA và nội dung đã duyệt, Pi ghi lại ID đó. Nếu SHA đã đổi, Pi chặn bước merge và báo phần cần xem lại.
+
+Đây là hướng dẫn cho điều phối viên. Không có dịch vụ tự khởi động sau sự cố hay bảo đảm gửi đúng một lần từ phía máy chủ. Nếu tệp bị hỏng hoặc quyền sở hữu không rõ, giữ nguyên hiện trạng và kiểm tra thủ công trước khi tiếp tục.
+
+## Theo dõi môi trường chạy
+
+Ở lần bắt đầu đã được duyệt và khi đủ điều kiện tiếp tục, Pi ghi một dòng về môi trường chạy từ `pi-doctor --fingerprint` vào hồ sơ tiến độ. Nếu thiếu lệnh hoặc bản cũ chỉ trả văn bản thường, ghi chưa biết và không lưu nguyên văn chẩn đoán. Giữ dấu ban đầu, ghi thêm khi có thay đổi.
+
+Ví dụ, nếu đổi model kiểm tra, xem lại bằng chứng phụ thuộc vào model đó. Chỉ chạy lại phần bị ảnh hưởng trong phạm vi còn được phép. Luôn kiểm tra hợp đồng, quyền và giới hạn gốc. Dấu này không cấp thêm lượt và không thay thế biên nhận thao tác.

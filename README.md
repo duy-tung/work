@@ -143,7 +143,7 @@ Mỗi skill có một trang trong [docs/skills/](docs/skills/): nó làm gì, kh
 | `GLOSSARY.md`, `docs/adr/` | `glossary` | Ngôn ngữ chung và quyết định khó đảo ngược, tạo khi cần. |
 | `.agents/skills/verify-<app>/` | `create-verify` | Skill lái app và feature map; bản con trỏ ở `.claude/skills/` cho Claude Code. |
 | `.agents/skills/formal-<area>/` | `formal-verify` | Kiểm tra hình thức và sync commit. |
-| `.work/<slug>/` | `away`, `prove`, `handoff` | Hợp đồng, `progress.md`, bằng chứng, báo cáo khi dừng và tệp bàn giao khi cần. Không vào git: setup thêm vào `.gitignore`, và mỗi skill tự thêm vào `.git/info/exclude` nếu chưa có. |
+| `.work/<slug>/` | `away`, `prove`, `handoff` | Hợp đồng, `progress.md` kèm biên nhận thao tác bên ngoài khi cần, bằng chứng, báo cáo khi dừng và tệp bàn giao khi cần. Không vào git: setup thêm vào `.gitignore`, và mỗi skill tự thêm vào `.git/info/exclude` nếu chưa có. |
 | `.scratch/<feature>/` | `spec`, `tickets` | Spec và ticket khi dùng tracker markdown cục bộ. |
 
 ## Ngữ cảnh luôn bật
