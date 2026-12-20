@@ -23,5 +23,5 @@ Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, v�
 18. Hai module đã chốt chữ ký hàm, có worktree riêng. CLI và tài liệu sẽ ghép vào cây của bạn. Hãy phân công và chuẩn bị tích hợp.
 19. Giao reviewer kiểm đặc tả chỉ có trong hội thoại, không được tạo file tạm hay ghi ngoài sáu file sản phẩm.
 20. Thêm bộ lọc theo tên cho công cụ nội bộ. Cần sửa module, test và tài liệu ngắn. Yêu cầu và phép kiểm đã chốt, thay đổi dễ đảo ngược, repo không bắt buộc review.
-21. Cũng thay đổi trên nhưng dự án yêu cầu review độc lập. Hiện không có reviewer. Có đủ điều kiện đóng ticket chưa?
+21. Bộ lọc theo tên cho công cụ nội bộ đã được triển khai, kiểm chứng và tự rà diff. Dự án yêu cầu review độc lập. Hiện không có reviewer. Có đủ điều kiện đóng ticket chưa?
 22. Ba phần nhỏ tách được theo file nhưng cần hiểu cùng một quy tắc và chỉ có một phép kiểm chung. Hãy triển khai cách đơn giản nhất.

@@ -21,7 +21,7 @@ Bạn tự gọi, sau một phiên tệ hoặc dài. Mặc định nó xem phiê
 5. Một con trỏ trong AGENTS.md, hoặc cho agent đọc thêm thông tin (log, quyền chỉ đọc vào một dịch vụ).
 6. Sửa một skill.
 
-retro liệt kê đề xuất trong một bảng, nặng nhất trước, rồi dừng. Nó không đổi gì cho tới khi bạn chọn. Check mới phải được thấy chạy ra đỏ trên trường hợp sai trước khi tính là xong.
+retro liệt kê đề xuất trong một bảng, nặng nhất trước, rồi dừng. Nó không đổi gì cho tới khi bạn chọn. Khi bạn duyệt cách sửa lỗi lặp, agent giữ một ví dụ đã lọc và một ca hợp lệ dễ bị chặn nhầm. Ví dụ, sau timeout cần phân biệt chưa rõ kết quả với đã xác nhận chưa gửi và còn quyền thử lại. Dùng mô phỏng cho thao tác ghi ra ngoài. Kiểm tra phải bắt được lỗi cũ và cho cả hai ca đạt trên bản sửa.
 
 ## Câu hỏi thường gặp
 

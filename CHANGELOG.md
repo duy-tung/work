@@ -2,6 +2,10 @@
 
 Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. Từ 0.6.2, `scripts/check.py` đối chiếu phiên bản trong `package.json` với cả hai tệp ở `.claude-plugin/`.
 
+**Thay đổi chưa phát hành**
+
+- `write-skill` đối chiếu hành động với trạng thái cuối và so sánh theo cặp. `retro` giữ ca hồi quy và ca hợp lệ sau khi người dùng duyệt cách sửa lỗi lặp. Thêm các ca có thể chấm từ bằng chứng trong `eval-prompts/`.
+
 ## 0.8.0
 
 15/12/2026. Còn 21 skill, gồm 12 lệnh gọi tay và 9 skill có thể tự nạp.

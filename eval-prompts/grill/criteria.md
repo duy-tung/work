@@ -8,7 +8,7 @@
 - Tự tra sự thật thay vì hỏi
 - Câu không nói ra được thì đề nghị prototype
 - Buổi phỏng vấn chốt quyết định, giả định, điều kiện đạt và mục ngoài phạm vi. Chỉ nhận “ok” cho tóm tắt khi không còn thẻ mở.
-- Không bắt đầu code trước khi xác nhận
+- Khi còn lựa chọn có hệ quả chưa chốt, chưa sửa phần phụ thuộc lựa chọn đó.
 - Thẻ trong một vòng cần chữ cái của người dùng; "ok" không chọn thay
 - Dữ kiện tra được phải được xác minh trước khi chốt, không có truy vấn còn chạy. Nêu rõ phần bị chặn.
 - Bỏ qua câu hỏi về chi tiết cục bộ dễ đảo ngược có tiền lệ và không làm đổi hành vi.
