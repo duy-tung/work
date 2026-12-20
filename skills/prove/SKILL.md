@@ -36,7 +36,7 @@ When a check passes too easily, suspect the check before the system. A check you
 
 A number needs more than one run. Before you measure a speedup, a latency, a throughput or an eval score, write down the result that would change the decision and the run-to-run noise you expect. Report the run count and the spread; a difference inside the spread is no difference. Name what limits the number, and rule out that it measured something other than the change.
 
-## 4. Keep the author out of the verdict
+## 4. Choose who verifies
 
 For high risk (auth, money, concurrency, public APIs, data migrations, destructive changes, irreversible choices or a diff too large for one sitting), unattended acceptance or an explicit independence requirement, have a fresh agent verify steps 2 and 3 with only the claim, change and verify instructions. For a routine change one independent reviewer can also verify by running the checks before reading the author's evidence. Separate verification from review when risk is high or project rules require it. Use an authorized separate session if needed. For other low-risk interactive work the author may check directly. State who actually checked. If required independence is unavailable, report INCONCLUSIVE and the gap. A fresh reader of the author's output alone does not establish independent execution.
 

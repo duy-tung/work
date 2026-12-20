@@ -6,15 +6,15 @@ Review mọi thay đổi kể từ một điểm cố định, cả phần đã 
 
 ## Khi nào dùng
 
-Gõ tên, hoặc agent tự dùng khi bạn bảo review một branch, một PR hay việc đang làm. Luồng tính năng và các thay đổi rủi ro cao của `start` nạp skill này. Mỗi trục chỉ liệt kê các nhóm có phát hiện hoặc ghi rõ không có phát hiện.
+Gõ tên, hoặc agent tự dùng khi bạn bảo review một branch, một PR hay việc đang làm. `start` nạp skill này khi có yêu cầu review, rủi ro cao hoặc còn rủi ro đáng kể. Mỗi trục chỉ liệt kê các nhóm có phát hiện hoặc ghi rõ không có phát hiện.
 
 ## Model khác họ
 
-Mặc định mọi trục chạy trên cùng một họ model, và báo cáo nói rõ điều đó vì điểm mù của chúng trùng nhau. Muốn một trục chạy trên model khác họ, ghi model và quyền xem của nó vào `docs/agents/review.md`. Code không được gửi tới một hãng model thứ hai khi bạn chưa cho phép.
+Dùng reviewer đã cấu hình trong phạm vi bạn, dự án và hợp đồng cho phép. Kiểm quyền xem code và nội dung chat riêng trước khi giao việc. Nếu `docs/agents/review.md` chỉ định một họ model khác cho một trục, làm theo trong phạm vi đã duyệt. Khi nhiều trục dùng chung họ model, nêu khả năng trùng điểm mù. Giữ việc mở nếu thiếu reviewer bắt buộc được phép xem mã.
 
 ## Harness không có subagent
 
-Dùng ngữ cảnh mới cho reviewer. Khi không có subagent, chỉ dùng phiên khác nếu được phép. Nếu phải tự review, ghi `self-reviewed`. Với tính năng, việc rủi ro cao, nghiệm thu vắng mặt hoặc yêu cầu độc lập rõ ràng, đánh dấu review chưa hoàn tất và giữ việc ở trạng thái mở.
+Dùng ngữ cảnh mới cho reviewer. Khi không có subagent, chỉ dùng phiên khác nếu được phép. Nếu phải tự review, ghi `self-reviewed`. Với rủi ro cao, rủi ro đáng kể chưa giải quyết, nghiệm thu vắng mặt hoặc yêu cầu độc lập rõ ràng, đánh dấu review chưa hoàn tất và giữ việc ở trạng thái mở.
 
 ## Câu hỏi thường gặp
 
@@ -35,4 +35,4 @@ Code có thể đúng mọi chuẩn mà làm sai thứ cần làm, hoặc làm �
 
 ## Nằm ở đâu
 
-Sau `prove` trong flow tính năng, và khi `away` gặp phần rủi ro cao hoặc nghiệm thu phiên bản tích hợp.
+Sau `prove` khi cần review, hoặc khi `away` gặp phần rủi ro cao hay nghiệm thu bản tích hợp.

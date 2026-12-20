@@ -30,11 +30,11 @@ Rồi tới bốn flow:
 
 ## Ai làm và kiểm tra
 
-Nếu đã biết vị trí lỗi và có test đỏ, agent chính có thể sửa ngay. Chỉ giao điều tra riêng khi còn câu hỏi lớn đáng tách ngữ cảnh hoặc làm song song. Mỗi cây làm việc chỉ có một người ghi. Với các phần độc lập đã chốt giao diện và có worktree riêng, giao worker chạy nền nếu có hỗ trợ. Trong lúc đó, agent chính chuẩn bị phần tích hợp và phép kiểm ở cây của mình. Thu kết quả theo ID, ghép lần lượt rồi kiểm bản chung. Khi cần kết quả trước khi làm tiếp, chờ worker.
+Mặc định agent chính tự triển khai và kiểm tra, kể cả khi tính năng chạm nhiều file. Tôn trọng phân công cụ thể. Chỉ giao điều tra riêng khi còn câu hỏi lớn. Chỉ tách phần triển khai lớn, độc lập và có giao diện cùng phép kiểm rõ ràng khi làm song song tiết kiệm đủ thời gian bàn giao và ghép. Mỗi worktree chỉ có một người ghi. Nếu có thể chuẩn bị tích hợp trong lúc chờ, dùng worker nền. Thu kết quả theo ID, ghép lần lượt rồi kiểm bản chung.
 
 Mỗi brief nhắm tới khoảng 600 ký tự. Nêu kết quả cần đạt, phạm vi, ràng buộc, ngân sách còn lại và phép kiểm. Chỉ rõ đường dẫn tuyệt đối đến worktree, tài liệu và bằng chứng cần thiết. Viết dài hơn nếu cần để giữ đủ quyền, điều cấm và tiêu chí nghiệm thu. Nếu trạng thái, đầu vào và môi trường vẫn khớp, dùng lại kết quả đã kiểm. Vẫn đọc phần cần sửa và chạy các phép kiểm độc lập bắt buộc. Chạy trực tiếp test ngắn. Với log dài, giữ mã thoát và đầu ra gốc trước khi lọc.
 
-Lỗi thông thường cần tái hiện và test hồi quy. Tính năng cần kiểm hành vi và một reviewer mới cho cả Standards và Spec. Nếu có rủi ro cao như auth, thanh toán, migration, concurrency hay API công khai, tách ba trục review và kiểm chứng độc lập, kể cả khi chỉ sửa một dòng. Tôn trọng các yêu cầu xác minh bổ sung của dự án.
+Lỗi thông thường cần tái hiện và test hồi quy. Tính năng ít rủi ro vẫn phải kiểm chứng hành vi trên bản cuối. Agent chính tự rà diff. Dùng reviewer độc lập khi còn rủi ro đáng kể hoặc khi người dùng hay dự án yêu cầu. Thiếu review bắt buộc thì giữ việc mở. Nếu có rủi ro cao như auth, thanh toán, migration, concurrency hay API công khai, tách ba trục review và kiểm chứng độc lập, kể cả khi chỉ sửa một dòng. Tôn trọng các yêu cầu xác minh bổ sung của dự án.
 
 ## Câu hỏi thường gặp
 

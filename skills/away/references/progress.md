@@ -8,7 +8,7 @@ Keep this file in the main checkout beside the approved contract. The coordinato
 - Local changes: <diff digest and relevant untracked inputs or clean>
 - Deadline: <absolute time with zone or no time limit per contract>
 - Counters: <distinct units started / cap, total implementation attempts used / cap, acceptance reserve>
-- Active work: <unit, agent/job IDs and absolute paths or none>
+- Active work: <unit, author (coordinator or worker), absolute paths and any agent/job IDs, or none>
 - Next action or stop reason: <what remains, including unknown activity>
 
 | Unit or ticket | State | Attempts used | Checkpoint | Evidence, review or blocker |

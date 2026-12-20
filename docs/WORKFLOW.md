@@ -11,7 +11,7 @@ Chọn phần cần thiết theo mục tiêu và rủi ro của việc đang là
 1. **Hiểu nhau.** Agent chốt phạm vi và quyết định quan trọng bằng `grill`. Khi chỉ còn một lựa chọn, agent hỏi đúng điểm đó.
 2. **Làm từng lát mỏng.** Gom các ca của một hành vi để kiểm đỏ rồi xanh, commit khi được phép (`tdd`).
 3. **Chứng minh.** Chạy trên app thật, có output trước và sau (`prove`).
-4. **Review.** Tách người viết khỏi người đánh giá. Tách các trục thành nhiều reviewer khi rủi ro cao (`code-review`).
+4. **Review khi cần.** Tách người viết khỏi người đánh giá độc lập. Tách các trục thành nhiều reviewer khi rủi ro cao (`code-review`).
 5. **Học từ lỗi.** Lỗi lặp lại lần thứ hai thành một check (`retro`).
 
 Bạn chỉ cần nhớ `start`: nó chọn flow và tự nạp các skill trên ở đúng bước.
@@ -88,7 +88,7 @@ Flow dài nhất, và là chỗ bạn quyết nhiều nhất:
 4. **Biên kiểm thử.** Dùng lại biên công khai đã kiểm được cùng hành vi. Thống nhất khi thay đổi độ bao phủ.
 5. **Build.** Làm từng lát đỏ rồi xanh. Commit khi được phép và giữ hook.
 6. **prove.** Dùng bằng chứng trên đúng phiên bản cuối. Ghi phần chưa kiểm, che dữ liệu nhạy cảm trước khi lưu hoặc gửi.
-7. **code-review.** Một reviewer độc lập có thể xét Standards và Spec riêng với thay đổi nhỏ. Rủi ro cao cần tách từng trục và bổ sung Risk. Xử lý các phát hiện Act on rồi kiểm lại hành vi bị ảnh hưởng.
+7. **code-review khi cần.** Mặc định tự rà diff của tính năng ít rủi ro. Khi được yêu cầu hoặc còn rủi ro đáng kể, giao một reviewer độc lập xét Standards và Spec. Rủi ro cao cần tách từng trục và bổ sung Risk. Xử lý các phát hiện Act on rồi kiểm lại hành vi bị ảnh hưởng.
 
 Việc của bạn: đọc hàng rào ở vòng đầu, trả lời câu hỏi, chọn phương án, rồi đọc câu trả lời cuối như mục [Đọc kết quả](#đọc-kết-quả).
 
@@ -110,7 +110,7 @@ Việc của bạn: đọc hàng rào ở vòng đầu, trả lời câu hỏi, 
 
 ## Đọc kết quả
 
-Khi đọc kết quả tính năng, đối chiếu bằng chứng với trạng thái cuối. Báo cáo nêu kết luận, thay đổi có thể quan sát, lựa chọn có hệ quả chưa được chốt và phần chưa kiểm. Chi tiết cục bộ theo tiền lệ và mục trống có thể bỏ. Nếu nghi có giả định mới, đọc tên các test mới và danh sách Unasked của reviewer.
+Khi đọc kết quả tính năng, đối chiếu bằng chứng với trạng thái cuối. Báo cáo nêu kết luận, thay đổi có thể quan sát, lựa chọn có hệ quả chưa được chốt và phần chưa kiểm. Chi tiết cục bộ theo tiền lệ và mục trống có thể bỏ. Nếu nghi có giả định mới, đọc tên các test mới và danh sách Unasked nếu có review.
 
 Mở ít nhất một tệp bằng chứng thay vì chỉ đọc dòng kết luận. Trong lần chạy ở ví dụ dưới, bản tóm tắt ghi "22/22 test xanh", nhưng tệp kết quả test đã lưu là của một commit trước đó và chỉ có 21 test. Vì vậy từ bản 0.5.0, mọi bằng chứng được trích phải lấy từ commit cuối.
 
@@ -195,7 +195,7 @@ Thiếu điều nào, away nói ra và đề nghị chạy khi bạn ngồi xem.
 done: không còn caller cũ, mọi fixture của parser pass, API cũ đã xoá.
 ```
 
-Sau khi bạn duyệt hợp đồng, `away` tạo worktree riêng và ghi tiến độ vào `.work/<slug>/progress.md` ở checkout chính. Các phần thông thường qua kiểm tra cục bộ thì được lưu tạm. Kiểm độc lập ngay phần rủi ro cao. Trước khi kết thúc, review và kiểm chứng độc lập bản tích hợp. Chỉ đánh dấu ticket đã xong nếu có đủ bằng chứng trên bản này.
+Sau khi bạn duyệt hợp đồng, `away` tạo worktree riêng và ghi tiến độ vào `.work/<slug>/progress.md` ở checkout chính. Agent chính mặc định tự làm. Mỗi lần tự triển khai hay giao việc đều tính vào cùng ngân sách. Các phần thông thường qua kiểm tra cục bộ thì được lưu tạm. Kiểm độc lập ngay phần rủi ro cao. Trước khi kết thúc, review và kiểm chứng độc lập bản tích hợp. Chỉ đánh dấu ticket đã xong nếu có đủ bằng chứng trên bản này.
 
 Khi hết ngân sách, agent dừng giao việc, thu hoặc hủy công việc nền của lần chạy và ghi `report.md`. Đọc kết quả, bằng chứng, phần bị chặn và bước kế tiếp. Để tiếp tục sau gián đoạn, dùng `/work:away resume <slug>`. Agent đối chiếu trạng thái thực và giữ hạn giờ cùng số lần thử đã dùng. Xem [cách dừng và tiếp tục](skills/away.md).
 
@@ -222,7 +222,7 @@ Agent có thể tự nạp chín skill dưới đây. Bạn cũng có thể gọ
 | `glossary` | Một thuật ngữ được đặt ra hay đổi nghĩa, hoặc một quyết định khó đảo ngược vừa chốt. Nó hỏi bạn một lần trước khi tạo GLOSSARY.md hay `docs/adr/` |
 | `tdd` | Build hay sửa hành vi bằng test trước |
 | `prove` | Trước khi nói xong, đã sửa, đã chạy |
-| `code-review` | Bạn bảo review, khi làm tính năng hoặc khi thay đổi có rủi ro cao |
+| `code-review` | Bạn hay dự án yêu cầu, có rủi ro đáng kể hoặc cần nghiệm thu vắng mặt |
 | `write-skill` | Viết hay sửa một skill, AGENTS.md, CLAUDE.md |
 | `teach` | Bạn hỏi X chạy thế nào, vì sao Y như vậy, hoặc nói câu trả lời khó hiểu |
 | `research` | Tra cứu tài liệu về thư viện, giao thức hoặc API |
@@ -320,9 +320,9 @@ Buổi phỏng vấn bằng tiếng Anh:
 
 Gõ yêu cầu bình thường cho việc rõ ràng. Dùng `/skill:start` để chọn luồng, `/skill:away` cho lần chạy vắng mặt và `/skill:handoff` khi cần bàn giao. Cài bộ skill theo một cách duy nhất để tránh nạp trùng.
 
-Nếu có extension Agent với ba vai, phiên chính giữ mục tiêu, ngân sách và kết luận. Phiên chính tự xử lý việc nhỏ đã khoanh vùng. Dùng `researcher` khi còn câu hỏi lớn cần khảo sát riêng, `worker` cho phần triển khai tách được và `reviewer` cho kiểm độc lập. Khi cần ghi để kiểm chứng, dùng một worker mới trong bản sao riêng, chỉ cấp phạm vi thử và lưu bằng chứng. Người viết thay đổi không tự kiểm độc lập. [Brief ngắn](skills/start.md#ai-làm-và-kiểm-tra) cần đường dẫn tuyệt đối tới worktree và tài liệu cần dùng vì agent con có ngữ cảnh riêng.
+Nếu có extension Agent với ba vai, phiên chính giữ mục tiêu, ngân sách và kết luận. Phiên chính mặc định tự làm và tự kiểm. Dùng `researcher` khi còn câu hỏi lớn cần khảo sát riêng, `worker` cho phần việc lớn đáng tách chạy song song và `reviewer` khi cần đánh giá độc lập. Khi cần ghi để kiểm chứng, dùng một worker mới trong bản sao riêng, chỉ cấp phạm vi thử và lưu bằng chứng. Người viết thay đổi không tự kiểm độc lập. [Brief ngắn](skills/start.md#ai-làm-và-kiểm-tra) cần đường dẫn tuyệt đối tới worktree và tài liệu cần dùng vì agent con có ngữ cảnh riêng.
 
-Trước khi rời máy, kiểm tra mode trong `/permissions`, quyền của worktree, thư mục bằng chứng và phép kiểm thực tế. Nếu thiếu quyền, xử lý khi còn giám sát. Với thay đổi độc lập đã chốt giao diện, có thể giao worker chạy nền ở worktree riêng và chuẩn bị kiểm tích hợp ở cây của mình. Mỗi worktree chỉ có một người ghi. Dùng `bg_run` cho lệnh shell, đặt `timeoutSeconds` trong thời gian còn lại và `triggerOnCompletion: false` cho watcher hoặc server. Theo dõi ID đã giao bằng `/agents` và `/jobs`.
+Trước khi rời máy, kiểm tra mode trong `/permissions`, quyền của worktree, thư mục bằng chứng và phép kiểm thực tế. Nếu thiếu quyền, xử lý khi còn giám sát. Khi đã chốt giao diện và phép kiểm, chỉ tách phần việc lớn, độc lập nếu thời gian tiết kiệm được xứng đáng với công bàn giao và ghép. Có thể chuẩn bị kiểm tích hợp trong lúc worker chạy nền ở worktree riêng. Mỗi worktree chỉ có một người ghi. Dùng `bg_run` cho lệnh shell, đặt `timeoutSeconds` trong thời gian còn lại và `triggerOnCompletion: false` cho watcher hoặc server. Theo dõi ID đã giao bằng `/agents` và `/jobs`.
 
 Khi mở lại Pi, dùng `/skill:away resume <slug>` ở checkout chính. [Quy trình away](skills/away.md) đối chiếu Git với trạng thái trên đĩa và giữ ngân sách cũ. Đóng Pi có thể dừng agent và job. Lưu trạng thái không tự khởi động lại tiến trình.
 

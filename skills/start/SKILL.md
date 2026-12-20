@@ -39,28 +39,28 @@ A standalone ticket can proceed on its own. If a linked spec is inaccessible or 
 
 ## Running a flow
 
-Handle a localized task directly. Skip a research agent when the target and failing check are known. Delegate investigation only for a substantial open question that benefits from parallel work or separate context. Keep required independent checks.
+Implement and check the change yourself by default, including features spanning several files. Follow explicit assignments. Delegate research only for a substantial open question that benefits from separate investigation. Delegate implementation only for substantial independent work with agreed interfaces and checks when parallel progress outweighs handoff and integration costs.
 
 Aim for 600 characters per brief. Give the outcome, absolute worktree, allowed paths, constraints, remaining budget and acceptance check. Reference only existing, verified sections and evidence the agent can read. Otherwise include the exact requirements directly. Never trim permissions, exclusions or acceptance criteria to fit. Reuse current findings and read gaps, changes and anything needed for safe edits or independent checks.
 
 Run short checks directly. Keep the exit status and useful output before filtering long logs. A filter can hide a failure or discard the summary. Reuse captured output before rerunning a check.
 
-Keep one writer per worktree. Use foreground for dependent work. When interfaces are agreed and independent edits have separate worktrees, request background workers if supported. Track their IDs and prepare integration or checks in your own tree while they run. If calls block, continue after they return. Collect results before integrating one at a time and check the combined state.
+Keep one writer per worktree. When delegating, use separate trees for parallel edits. Run workers in the background if supported and you can make progress independently. Otherwise wait. Track IDs, collect results, integrate one at a time and check the combined state.
 
 Track multi-step work with a short todo or the existing task record. Keep one list of outcomes, unresolved decisions and checks. Skip the list for a single edit.
 
 ## Before finishing a change
 
-High risk takes precedence over flow type and change size. Assess risk before work and again when the scope changes. Record the starting commit and existing local edits for changes that may need review. Honor project checks and explicit requirements throughout.
+High risk takes precedence over flow type and change size. Assess risk before work and when scope changes. Record the starting commit and existing local edits for changes that may need review. Honor explicit user and project checks. For a material unresolved risk, ask a fresh reviewer to check the specific failure mode. Keep work open if required review is unavailable.
 
 | Change | Checks |
 |---|---|
 | Routine, reversible edit or refactor | Run the narrowest check that can catch a regression. Self-check unless review is requested or required. |
-| Ordinary bug fix | Reproduce the failure and protect the fix. Add review for a material unresolved risk. |
-| Feature | Check the agreed behaviour and use one fresh reviewer for Standards and Spec. Without one, report incomplete review and keep the feature open. |
+| Ordinary bug fix | Reproduce the failure, protect the fix and check the final diff. Review any material unresolved risk independently. |
+| Low-risk feature | Verify the agreed behaviour on the final artifact. Review your diff yourself unless independent review is required. |
 | Auth, money, concurrency, public APIs, deletion or migration of data, a diff too large for one sitting or other high risk | Require independent verification and separate review contexts for Standards, Spec and Risk, even for a tiny bug fix. |
 
-For features, user-visible changes, high risk or an explicit proof request, load the `prove` skill. If the table, user or project calls for review, load the `code-review` skill with the starting commit. Reuse checks across steps when the claim, inputs, environment, final state and required independence match. Repeat for gaps or required reruns. After a fix, recheck affected behaviour and findings on the final revision.
+For features, user-visible changes, high risk or an explicit proof request, load the `prove` skill. If risk, the user or the project calls for review, load the `code-review` skill with the starting commit. Reuse checks across steps when the claim, inputs, environment, final state and required independence match. Repeat for gaps or required reruns. After a fix, recheck affected behaviour and findings on the final revision.
 
 When the ticket passes acceptance and all required reviews and verification pass, finish it per the tracker instructions with commit SHAs, verdict and evidence paths. Keep unresolved tickets open. A verified local ticket becomes `done`. For a remote issue, respect tracker permissions and ask before pushing or opening a PR unless already authorized. Use `Closes #<n>` for closure on merge. Count verified work once when selecting the next ticket.
 

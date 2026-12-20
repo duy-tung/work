@@ -20,7 +20,7 @@ Reuse the boundary agreed in the spec or ticket, or the existing public test bou
 2. **Green.** Implement just that behaviour. Run the group together and confirm every case passes.
 3. Repeat for the next behaviour. Let each **vertical slice** guide the next. Reuse captured output and exit status for unchanged inputs, code and environment. Rerun for missing evidence, required independent checks or changes.
 
-Refactoring belongs to review, after the loop.
+After the loop, inspect your diff and refactor as needed. Rerun affected tests.
 
 ## A good test
 

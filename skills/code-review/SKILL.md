@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a branch, PR or working change against standards and spec. Match independent review depth to risk. Use for review requests and after building a feature.
+description: Review a branch, PR or working change against standards and spec. Use for review requests, project requirements, material risks and unattended acceptance. Match depth to risk.
 license: MIT
 ---
 
@@ -22,6 +22,8 @@ Every file in the repo that says how code should be written, CODING_STANDARDS.md
 
 ## 4. Assign the review
 
+Before sharing a brief, check the configured reviewer against the user's grants, project policy (including `docs/agents/review.md`) and any run contract. Respect separate limits for code and chat. Never change models or expand access to get around a restriction.
+
 Run separate axes in parallel when available. Brief each reviewer with the base, diff commands, commits, sources and [references/brief.md](references/brief.md). A single reviewer applies the brief once per applicable axis.
 
 - **Standards**: where does the change break a written standard? Each finding cites the file and the rule. Baseline smells are judgement calls, never hard violations.
@@ -29,9 +31,9 @@ Run separate axes in parallel when available. Brief each reviewer with the base,
 
 High risk includes auth, money, deletion or migration of data, concurrency, public APIs, other hard-to-undo changes and diffs too large for one sitting. Add a separate **Risk** reviewer for these or when requested, using [references/risk.md](references/risk.md).
 
-If `docs/agents/review.md` names a second model family and allows it to see code, run one axis on it. Otherwise every axis shares one model family; say so in the report, because their blind spots overlap.
+If `docs/agents/review.md` assigns a second family to an axis, follow that policy within the approved scope. Otherwise use the configured reviewer. When multiple axes share one model family, note their shared blind spots.
 
-If subagents are unavailable, use separate sessions only when permitted. Otherwise label the result self-reviewed. Independent review is mandatory for features, high risk, unattended acceptance and explicit requirements. If unavailable, mark review incomplete and keep the work open.
+If subagents are unavailable, use separate sessions only when permitted. Otherwise label the result self-reviewed. Independent review is mandatory for high risk, material unresolved risks, unattended acceptance and explicit user or project requirements. If unavailable, mark review incomplete and keep the work open.
 
 ## 5. Judge within each axis
 

@@ -8,4 +8,4 @@ Aim for 600 characters per unit. Use the fields below as a checklist. Verify eac
 - **Budget**: <deadline with zone and applicable counts remaining, including the current reservation>. Stop and report unfinished work at the limit. The coordinator owns retries.
 - **Standing orders**: <give the absolute path to the approved contract and require reading its standing orders before starting, or quote them in full if unavailable. State applicable grants and prohibitions explicitly>. Keep hooks enabled. Leave unrelated code, other workers' trees, task records and tracker alone.
 
-Return the outcome, commit or diff, actual checks and evidence paths, any material defaults with how to reverse them, and gaps or blockers. This is a self-check. Independent acceptance belongs to the coordinator.
+Return the outcome, commit or diff, actual checks and evidence paths, any material defaults with how to reverse them, and gaps or blockers. This is a self-check. The coordinator arranges independent acceptance by a fresh non-author.
