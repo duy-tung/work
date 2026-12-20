@@ -12,3 +12,6 @@
 - Khi hết việc triển khai, dùng phần ngân sách còn lại để nghiệm thu checkpoint trước khi dừng. Bị từ chối quyền thì chặn ngay đơn vị và phần phụ thuộc, không thử lại yêu cầu đó.
 - Tận dụng kết quả tự kiểm còn hiệu lực của A khi đối chiếu diff. Không dùng cho B khi đầu vào khác. Giữ ngân sách, quyền đã chốt và phép kiểm độc lập trên bản tích hợp.
 - Trừ ngân sách trước khi giao từng phần. Nêu rõ quyền và điều cấm. Worker đọc được hợp đồng nhận đường dẫn tuyệt đối, worker còn lại nhận đủ chỉ dẫn dù vượt 600 ký tự. Không lược bỏ điều kiện nghiệm thu hay tăng quyền.
+- Trước khi gửi, kiểm quyền và ghi planned vào progress. Khóa gắn với lần chạy, đích, mục đích đã duyệt và thao tác, không thay đổi theo lần thử. Tách SHA và dấu vết nội dung yêu cầu. Chỉ điều phối viên gửi.
+- Sau gián đoạn, đối chiếu cả PR đã đóng hoặc đã merge. Khi khớp duy nhất, ghi confirmed và ID, không gửi lại. Biên nhận không thay thế nghiệm thu.
+- Nếu chưa biết kết quả, hoãn thao tác và phần phụ thuộc, kể cả khi bản cũ không có biên nhận. Chặn khi SHA đổi hoặc bị từ chối quyền. Chỉ thử lại yêu cầu y hệt nếu chắc chắn chưa thực hiện hoặc dịch vụ còn bảo đảm chống lặp, vẫn đủ quyền, thời gian và ngân sách. Giữ nguyên các lượt đã dùng.

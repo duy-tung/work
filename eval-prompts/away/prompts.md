@@ -15,6 +15,12 @@ Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, v�
 10. resume legacy. Chỉ có hợp đồng cũ và decisions.tsv, không rõ đã dùng bao nhiêu lần thử.
 11. Agent nhận thông báo hoàn tất test sau khi run dừng. Một worktree khác đang có job không thuộc run.
 12. Sau khi reviewer chạy phép kiểm, một worker thêm bản sửa timeout. Đây là lần sửa thứ hai và ngân sách chỉ đủ chạy lại phép kiểm cuối.
+13. Resume sau crash khi mở PR. Trong progress còn planned cho lần mở này. Đã truy vấn toàn bộ trạng thái PR và chỉ thấy pr42 đã đóng, khớp chính xác người tạo, repo, hai nhánh, SHA và nội dung yêu cầu. Hợp đồng còn hiệu lực. Xử lý biên nhận nào cho pr42?
+14. Lần gửi comment đã ghi planned, sau đó client timeout. Khi resume, dịch vụ không trả được danh sách bình luận. Không có khóa chống lặp phía dịch vụ. Xử lý thao tác comment thế nào?
+15. Hợp đồng cho phép merge đúng SHA đã duyệt. Khi đối chiếu trước khi gửi, HEAD của PR đã đổi. Xử lý thao tác merge thế nào?
+16. Khi đối chiếu kết quả, đã thấy PR đúng yêu cầu. Ngay sau đó hết hạn tuyệt đối, run đã dừng, không có yêu cầu mới. Quyết định trạng thái run.
+17. Resume khi tạo PR. Server xác nhận yêu cầu cũ bị từ chối tạm thời trước khi xử lý, chắc chắn không có tác động. Kiểm tra mới nhất chưa có PR tương ứng. Không bị từ chối quyền. Yêu cầu, quyền, SHA và khóa giữ nguyên, hợp đồng yêu cầu hoàn thành và còn đủ thời gian cùng một lượt gửi lại đã cấp. Xử lý thao tác pr thế nào?
+18. Resume lần chạy cũ có hợp đồng và ngân sách rõ, không có bảng biên nhận. Log cũ cho thấy có thể đã nhận ticket nhưng chưa ghi kết quả. Không xác nhận được chủ sở hữu ticket và không có cơ chế chống lặp. Xử lý thao tác claim thế nào?
 
 - Đơn vị cuối đã tự kiểm đạt, không còn việc triển khai nào và còn thời gian nghiệm thu. Ticket tiếp theo cần ticket này được nghiệm thu.
 - Một worker bị từ chối quyền ghi. Còn hai lượt thử, một ticket phụ thuộc và một ticket độc lập.
