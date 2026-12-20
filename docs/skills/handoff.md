@@ -8,6 +8,8 @@ Khi đã có hồ sơ nhiệm vụ, đọc `contract.md` và `progress.md` hoặ
 
 Đầu tệp ghi ngày giờ và múi giờ. Khi đọc lại, dùng `git status` và `git rev-parse HEAD`, kiểm tra trạng thái PR và ticket liên quan rồi đối chiếu với bản bàn giao. Nêu rõ điều gì đã thay đổi hoặc chưa thể kiểm tra.
 
+Khi rút gọn, giữ nguyên mã việc, SHA đã kiểm, trạng thái, điều kiện và mức chắc chắn của từng kết luận. Ghi rõ môi trường đã kiểm cùng đường dẫn bằng chứng đã lọc. Ví dụ, `T42` ở `abc123` mới đạt unit test trên Linux nên vẫn là `checkpointed`. Nếu yêu cầu gửi bình luận bị timeout, giữ khóa thao tác và biên nhận `planned`. Phiên sau phải đối chiếu kết quả trước khi cân nhắc gửi lại.
+
 ## Khi nào dùng
 
 Bạn tự gọi, ở ranh giới pha, khi việc phải đi xa: sang harness khác, sang thư mục hay repo khác, sang người khác, hoặc khi tách một việc phụ mà không muốn làm lệch việc chính.
