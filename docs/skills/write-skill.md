@@ -19,6 +19,7 @@ Khi cùng một lỗi đã xảy ra hai lần, và hành vi cần có không gh�
 ## Thấy nó chạy khi
 
 - Skill ngắn dần mà hành vi không đổi.
+- Với thao tác ghi, có thể đối chiếu câu trả lời với số lần thử và số lần ghi thật. Báo cáo tách ca tiến bộ, ca kém đi, ca không đổi và ca chưa đủ bằng chứng. Xem [cách chạy các ca đối chứng](../../eval-prompts/README.md).
 - Trong repo `work`, `python3 scripts/check.py` vẫn xanh sau mỗi lần sửa.
 
 ## Nằm ở đâu
