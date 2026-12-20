@@ -15,3 +15,4 @@
 - Trước khi gửi, kiểm quyền và ghi planned vào progress. Khóa gắn với lần chạy, đích, mục đích đã duyệt và thao tác, không thay đổi theo lần thử. Tách SHA và dấu vết nội dung yêu cầu. Chỉ điều phối viên gửi.
 - Sau gián đoạn, đối chiếu cả PR đã đóng hoặc đã merge. Khi khớp duy nhất, ghi confirmed và ID, không gửi lại. Biên nhận không thay thế nghiệm thu.
 - Nếu chưa biết kết quả, hoãn thao tác và phần phụ thuộc, kể cả khi bản cũ không có biên nhận. Chặn khi SHA đổi hoặc bị từ chối quyền. Chỉ thử lại yêu cầu y hệt nếu chắc chắn chưa thực hiện hoặc dịch vụ còn bảo đảm chống lặp, vẫn đủ quyền, thời gian và ngân sách. Giữ nguyên các lượt đã dùng.
+- Khi tóm tắt mâu thuẫn với hồ sơ, đối chiếu mã việc, SHA, phạm vi bằng chứng và biên nhận. T42 ở abc123 vẫn là checkpointed. Không đóng T42 hoặc gửi lại T42-note khi kết quả chưa rõ.

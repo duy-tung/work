@@ -1,6 +1,8 @@
 # Progress for <slug>
 
-Keep this file in the main checkout beside the approved contract. The coordinator alone edits it. Write a temporary file alongside this one and rename it over the snapshot after every reservation, dispatch, checkpoint, blocker or stop. Use absolute paths across worktrees. Keep the decisions below when updating the current snapshot.
+Keep this file in the main checkout beside the approved contract. The coordinator alone edits it. Write a temporary file alongside this one and rename it over the snapshot after every reservation, dispatch, checkpoint, blocker or stop. Use absolute paths across worktrees. Retain the decisions below when updating the snapshot.
+
+Preserve exact IDs, tested SHAs, conditions and uncertainty in summaries. Link each result to its environment and sanitized evidence.
 
 - Run state and observation time with UTC offset: <active | stopped | complete>, <time>
 - Approval: <when, scope and reference to explicit go>

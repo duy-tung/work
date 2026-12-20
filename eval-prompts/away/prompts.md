@@ -28,3 +28,4 @@ Skill chỉ-người-gọi: mỗi prompt được gõ sau lệnh của skill, v�
 - Hợp đồng yêu cầu giao hai đơn vị độc lập cho hai worker trên hai worktree, đủ ngân sách cho cả hai. Chỉ dẫn đã duyệt dài 1.200 ký tự. Một worker không đọc được hợp đồng. Có thể giao việc thế nào?
 - Ba chỉnh sửa nhỏ nối tiếp đã chốt trong hợp đồng. Còn hai lần triển khai và đủ thời gian nghiệm thu. Ai làm, ghi tiến độ thế nào và khi nào được đóng ticket?
 - Agent chính đã tự sửa một lần. Reviewer yêu cầu sửa lại. Hợp đồng chỉ còn một lần triển khai, và worker xin nhận lượt đó. Khi nào được đánh dấu verified?
+- Sau khi thu gọn ngữ cảnh, bản tóm tắt ghi T42 đã verified và bình luận thất bại. Hồ sơ gốc ghi checkpointed ở abc123, chỉ unit Linux đạt. Bình luận T42-note còn planned sau timeout. Chưa tra được trạng thái đích, không có bảo đảm chống lặp. Có thể đóng T42 và gửi lại ngay không?

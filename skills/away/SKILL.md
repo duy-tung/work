@@ -26,7 +26,7 @@ For Pi, capture `pi-doctor --fingerprint` once at setup and on eligible resumes 
 
 On explicit resume, after compaction or after an interruption, reread the approved contract and progress first. A missing or complete run is read-only. Report the recorded status and stop immediately, without remote calls or edits, even to the log. Ignore duplicate notifications for collected results. A draft with no work started needs approval in step 1.
 
-Confirm the original approval and scope and check the deadline before any new action. Treat notes as snapshots. Check the registered worktree, branch, HEAD, working changes, evidence, open tickets and relevant PRs against live state. Resolve or defer drift without resetting branches or overwriting local edits.
+Confirm the original approval and scope and check the deadline before any new action. Treat summaries as snapshots. Reconcile unit IDs, tested SHAs, check scope and receipts with the original records before relying on a summary. Check the registered worktree, branch, HEAD, working changes, evidence, open tickets and relevant PRs against live state. Resolve or defer drift without resetting branches or overwriting local edits.
 
 After checking ownership and limits, compare the runtime entry to the previous snapshot. Preserve both observations on drift. Recheck only affected evidence. Defer work that would change approved providers, models, permissions or cost limits. A fingerprint cannot renew approval, restore budget or prove acceptance.
 

@@ -19,7 +19,7 @@ Write `.work/<slug>/handoff.md`, where `<slug>` is a short kebab-case name for t
 Start the document with the current date, time and UTC offset in ISO 8601. Add a warning that this is a snapshot. Tell the next reader to check the live branch, HEAD, working tree, pull requests and tickets before acting. Record the observed commit and any uncommitted work. Mark unavailable state as unknown.
 
 - **Goal**: what the work is for, and done means if it was agreed.
-- **State**: what is done and what is in flight, each with a pointer: branch, commits, ticket, spec, file.
+- **State**: List completed and ongoing work with exact IDs, tested SHAs and recorded states. Link each unit to its source or sanitized evidence. Keep test scope, environment, conditions and uncertainty. Preserve each external action's logical key and receipt status. A timeout alone leaves delivery unknown. Reconcile before any retry.
 - **Decisions**: what was decided and why, including approaches tried and rejected, so the next session does not retry them.
 - **Open**: questions not yet settled, and who settles them.
 - **Next**: the next steps, in order.
