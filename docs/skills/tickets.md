@@ -17,6 +17,9 @@ Bạn tự gọi, ngay sau `spec`, và mỗi khi muốn biết ticket nào làm 
 **Bao nhiêu ticket là vừa?**
 Lỗi hay gặp nhất là cắt quá vụn. Phân vân thì gộp. Việc vừa một phiên thì làm luôn, không cần ticket.
 
+**Không còn ticket sẵn sàng thì spec đã xong chưa?**
+Có thể vẫn còn ticket bị chặn hoặc đã có người nhận. Khi mọi ticket đã xong, `next` đối chiếu điều kiện nghiệm thu với spec, bình luận và quyết định về sau. Nếu cần chốt một điều để nghiệm thu, agent nêu rõ điều đó và giữ spec mở. Ý tưởng đã hoãn sang phiên bản khác không cản việc hoàn tất. Lệnh này chỉ báo trạng thái, không ghi lên tracker.
+
 **Ticket đóng khi nào?**
 Khi `start` hoặc `away` làm xong, nó ghi mã commit, kết luận của `prove` và đường dẫn bằng chứng lên ticket. Ticket markdown cục bộ thành `done` khi đã được nghiệm thu. Với `away`, trạng thái `checkpointed` còn chờ kiểm chứng độc lập trên bản tích hợp. Issue trên GitHub hay GitLab đóng khi các commit lên nhánh mặc định, thường qua dòng `Closes #<n>` trong pull request. Trong lúc chờ, ticket đã xong trong phiên hay trong lần chạy vẫn được tính là xong khi tính frontier, nên các ticket phía sau không bị kẹt.
 

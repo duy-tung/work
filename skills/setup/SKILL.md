@@ -16,9 +16,9 @@ Explore, ask in one round, show drafts, then write. Edit what exists and keep ev
 Read the repo instead of assuming:
 
 - `git remote -v`: GitHub, GitLab, another host, or none.
-- AGENTS.md and CLAUDE.md at the root, and whether CLAUDE.md already imports AGENTS.md.
+- Check AGENTS.md, CLAUDE.md, CONTEXT.md and CONTEXT-MAP.md at the root for links before reading or proposing changes. Run `git ls-files --stage -- AGENTS.md CLAUDE.md CONTEXT.md CONTEXT-MAP.md` on its own. Mode `120000` identifies a tracked symlink. Check the working files too, including untracked links. Inspect local targets and whether CLAUDE.md already imports AGENTS.md.
 - CODING_STANDARDS.md, CONTRIBUTING.md and any other file that says how code is written.
-- GLOSSARY.md, GLOSSARY-MAP.md and `docs/adr/`, and a legacy CONTEXT.md or CONTEXT-MAP.md from older Matt Pocock skills: offer to `git mv` it to its GLOSSARY name.
+- GLOSSARY.md, GLOSSARY-MAP.md and `docs/adr/`. If CONTEXT.md or CONTEXT-MAP.md exists, inspect its contents and references. Offer a rename to the corresponding GLOSSARY name only for a legacy domain glossary or map. Include affected references in the draft. Keep agent instructions and mixed-purpose files in place.
 - Evidence of different meanings for the same term. For example, “account” may mean a login in Identity and a ledger in Billing. Folder count alone says little about the vocabulary.
 - `docs/agents/`: the output of an earlier run of this skill.
 - The checks that exist: lint, typecheck and test commands, pre-commit hooks, CI workflows, and which of them run automatically.
@@ -35,6 +35,8 @@ Number the questions, give each a recommended answer, and skip any that explorin
 4. **Glossary layout** (only for multiple bounded contexts with distinct vocabularies). Offer a root `GLOSSARY-MAP.md` mapping each context to its own glossary and ADR folder. Explain the terms that diverge. Confirm the layout and preserve any existing map. For a single context keep one glossary and skip the question.
 
 ## 3. Show the drafts, then write
+
+Preserve links and their targets. If a link is unresolved or a change would break a reference or write outside the repo, flag the conflict and leave that change pending.
 
 Show every file below, let the user edit, then write:
 

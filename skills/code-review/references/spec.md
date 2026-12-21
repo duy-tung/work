@@ -8,5 +8,3 @@ Work from an inventory of the change, not from what the sources happen to mentio
    - Findings in the brief's format: what the sources ask for that is missing or partial, what contradicts a source, and what looks implemented but wrong.
    - **Unasked**: every item no source settles, the costliest to undo first, one line each: `<file:line> <what the change does> (other way: <what it could do instead>)`. A new dependency, datastore, script or failure behaviour nobody picked belongs here.
    - **Settled**: every other item, one line each: `<what the change does>: "<the source words that settle it>"`.
-
-The two lists do not count toward the word limit.

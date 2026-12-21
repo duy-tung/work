@@ -14,7 +14,9 @@ Read `docs/agents/tracker.md` for every tracker operation below. If it does not 
 
 ## `next`: the frontier
 
-First find open tickets whose posted commits are already on the default branch (`git merge-base --is-ancestor <sha> <default branch>`) and offer to close them. Then list the tickets ready to start: open, every blocker done or closed, nobody assigned. Show each with its title and what it delivers, lowest number first. A spec with no open tickets left is done: say so. Then stop.
+First find open tickets whose posted commits are already on the default branch (`git merge-base --is-ancestor <sha> <default branch>`) and offer to close them. Then list the tickets ready to start: open, every blocker done or closed, nobody assigned. Show each with its title and what it delivers, lowest number first. If no ticket is ready, distinguish blocked or claimed work from an empty backlog.
+
+When all tickets are done, read the spec and later comments. Report completion from the tracker, using recorded acceptance without repeating the review. If a decision still needed for acceptance is unresolved, name it and report the spec as unfinished. Ignore ideas deferred beyond this spec or marked out of scope. If the spec is inaccessible, say what remains unknown. Keep any gaps in the audit trail separate from the list of open decisions. Stop without changing the tracker.
 
 ## Split a spec
 

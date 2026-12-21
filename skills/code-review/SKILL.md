@@ -46,4 +46,4 @@ Findings are hypotheses: open the cited line before accepting one, and rerun eac
 
 ## Report
 
-Report each axis separately. Include populated buckets only, or state that the axis had no findings. The Spec section ends with its Unasked list in full: those choices are the user's to keep or reverse. End with one line per axis: how many findings, and the worst one in that axis. Keep the axes apart and rank only within an axis: code can meet every standard and build the wrong thing, or build the right thing and break every standard.
+Report each axis separately. Include all supported findings and any unchecked scope. Omit empty buckets. Distinguish a clean review from an incomplete one. The Spec section ends with its Unasked list in full: those choices are the user's to keep or reverse. End with one line per axis: how many findings, and the worst one in that axis. Keep the axes apart and rank only within an axis: code can meet every standard and build the wrong thing, or build the right thing and break every standard.

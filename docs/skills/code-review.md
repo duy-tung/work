@@ -30,7 +30,7 @@ Code có thể đúng mọi chuẩn mà làm sai thứ cần làm, hoặc làm �
 ## Thấy nó chạy khi
 
 - Review bắt được lỗi mà agent viết code đã bỏ qua.
-- Bạn lần được mọi phát hiện về tới một luật hay một dòng spec.
+- Mỗi phát hiện có vị trí và bằng chứng. Reviewer viết gọn từng mục, không giới hạn số từ của cả báo cáo. Nếu chưa đọc hết diff thì ghi rõ phần còn thiếu.
 - Danh sách Unasked có những hành vi bạn chưa từng thấy trong cuộc trò chuyện.
 
 ## Nằm ở đâu

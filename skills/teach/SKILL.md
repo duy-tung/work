@@ -17,6 +17,8 @@ Read from the conversation why they ask (about to change it, reviewing it, debug
 - **How**: trace the path through the code. Explain it yourself when the relevant pieces fit. For independent, substantial investigations, a fresh read-only agent can return a map with source locations. Reconcile the results before explaining.
 - **Why**: answer from the record, not the code: the commits, pull requests, issues, ADRs and docs that introduced the thing and each later change. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer. Keep those hedges when you reword; they are findings.
 
+Cite a URL only after opening it this session and checking that the cited section supports the claim. This includes links from earlier lessons. If the page or anchor fails, verify a replacement or explain the gap and omit the citation.
+
 A small change may need only one direction. When the topic is outside the repo (a protocol, a paper, a library), load the `research` skill instead of answering from memory.
 
 ## 3. Explain
