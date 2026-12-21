@@ -4,6 +4,7 @@ Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. 
 
 **Thay đổi chưa phát hành**
 
+- `grill` giữ thẻ mở khi người dùng chỉ đồng ý chung với đề xuất. `start` kiểm tra quyết định còn thiếu trước khi sửa cả test và mã phụ thuộc, kể cả khi tiếp tục phiên.
 - `write-skill` đối chiếu hành động với trạng thái cuối và so sánh theo cặp. `retro` giữ ca hồi quy và ca hợp lệ sau khi người dùng duyệt cách sửa lỗi lặp. Thêm các ca có thể chấm từ bằng chứng trong `eval-prompts/`.
 
 ## 0.8.0

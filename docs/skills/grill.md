@@ -14,7 +14,9 @@ Agent kiểm tra quy ước và yêu cầu đã có trước khi hỏi. Khi hệ
 >
 > B. Tiếp tục cho qua. Giữ khả năng đăng nhập nhưng có thể vượt giới hạn.
 >
-> Đề xuất A vì yêu cầu ưu tiên giới hạn. Chọn A hoặc B. Chỉ nói “ok” chưa chọn phương án.
+> Đề xuất A vì yêu cầu ưu tiên giới hạn. Chọn A hoặc B bằng chữ cái. Kể cả khi đồng ý với đề xuất, bạn vẫn cần chọn chữ cái.
+
+Nếu bạn trả lời “ok theo đề xuất hết”, agent giữ nguyên thứ tự hai phương án và hỏi lại chữ cái còn thiếu. Nếu bạn nói “phần này dễ đổi, bạn tự chọn”, agent có thể quyết định trong phạm vi được giao, trừ khi có yêu cầu duyệt riêng.
 
 Với chi tiết nội bộ dễ đảo ngược, agent theo tiền lệ hoặc tự chọn cách đơn giản nhất phù hợp. Khi đã chọn, agent trở lại công việc. Quyết định khó đảo ngược được ghi qua `glossary`. Khi đã có ADR, ticket hoặc chỉ dẫn đủ rõ, agent làm theo và không hỏi lại.
 

@@ -28,6 +28,10 @@ Rồi tới bốn flow:
 | Thay đổi nhỏ | Theo tiền lệ khi dễ đảo ngược. Chuyển sang tính năng khi hành vi có thể thay đổi. | Evidence, Change |
 | Tính năng | Chốt mục tiêu và quyết định quan trọng, làm từng lát, kiểm chứng và review theo rủi ro. | Bằng chứng, kết luận, thay đổi và điểm còn mở nếu có |
 
+## Khi còn thẻ lựa chọn
+
+Agent có thể tái hiện lỗi và kiểm tra nguyên nhân trong lúc chờ. Nếu hai cách sửa có hệ quả khác nhau, agent chốt lựa chọn trước khi ghi hành vi mong đợi vào test hoặc sửa mã liên quan. Khi mở lại phiên, agent đối chiếu câu trả lời với đúng thẻ đã gửi. Nếu ticket đã duyệt 404, agent áp dụng 404 mà không hỏi lại.
+
 ## Ai làm và kiểm tra
 
 Mặc định agent chính tự triển khai và kiểm tra, kể cả khi tính năng chạm nhiều file. Tôn trọng phân công cụ thể. Chỉ giao điều tra riêng khi còn câu hỏi lớn. Chỉ tách phần triển khai lớn, độc lập và có giao diện cùng phép kiểm rõ ràng khi làm song song tiết kiệm đủ thời gian bàn giao và ghép. Mỗi worktree chỉ có một người ghi. Nếu có thể chuẩn bị tích hợp trong lúc chờ, dùng worker nền. Thu kết quả theo ID, ghép lần lượt rồi kiểm bản chung.

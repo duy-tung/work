@@ -12,9 +12,13 @@ For one decision, use **Technical choices** and return to the current task. For 
 
 Check the request, spec, ticket, ADRs and code first. Honor settled decisions. For a local reversible detail with no material effect, follow the nearest precedent or pick the simplest consistent implementation and return to work. No decision card is needed. When at least two viable options remain, ask about differences that change user-visible behaviour, failure handling, concurrency guarantees, security, data, public APIs, cost, infrastructure, dependencies or reversibility. Always respect approval requirements set by the user or project.
 
-Before committing to such a choice, give a short card with the relevant evidence, viable options A/B (more only if useful), the cost or failure mode of each, and your recommendation with its reason. End each card with `Pick A/B. “OK” alone does not choose.` Adapt the letters and language. If a reply is ambiguous, ask only for the missing choice. Wait for the user's letter before doing dependent work. A blanket “OK” or “continue” leaves the card open. Continue independent work. Record the pick with the task. For hard-to-reverse decisions, load the `glossary` skill and apply its ADR criteria.
+Before committing to such a choice, give a short card with the relevant evidence, viable options A/B (more only if useful), the cost or failure mode of each, and your recommendation with its reason. End the card with `Pick A or B by letter. Even “follow all your recommendations” leaves this choice open.` Adapt the letters and language.
 
-If the user explicitly delegates a reversible choice, choose within that scope and report it. Required approvals and hard-to-reverse decisions still need explicit consent. Clarify if a reply could mean either stop asking or stop working.
+**On each reply, check the cards still in scope before acting.**
+
+- If the user picks a letter, match it to the options as displayed. Record the choice with the task and resume the affected work. For hard-to-reverse decisions, load the `glossary` skill and apply its ADR criteria.
+- If the user explicitly delegates a reversible choice (“you decide”), choose within that scope and report it. Required approvals and hard-to-reverse decisions still need explicit consent.
+- Otherwise keep the card open. Even agreement with every recommendation leaves the choice with the user. Ask only for the missing letter, restating the same options briefly. Leave dependent tests and code untouched. Continue independent work. Clarify if a reply could mean either stop asking or stop working.
 
 ## Interview
 
