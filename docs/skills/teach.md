@@ -19,6 +19,7 @@ Nói "chưa hiểu". Nó viết lại ngắn hơn, không jargon, kèm một ví
 ## Thấy nó chạy khi
 
 - Câu đầu là định nghĩa thường, sau đó mới nối vào code của bạn.
+- Mỗi URL trích dẫn đã được mở trong phiên hiện tại và đúng mục hỗ trợ điều được nói. Nếu đường dẫn cũ trong `RESOURCES.md` không còn dùng được, agent tìm nguồn thay thế hoặc nêu phần chưa xác minh.
 - Ý mới được so với thứ bạn đã biết, và nó nói chỗ phép so sánh sai.
 - Từ đã chốt được ghi vào GLOSSARY.md.
 

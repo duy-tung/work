@@ -26,6 +26,19 @@ Thư mục này không theo định dạng của `claude plugin eval` (thư mụ
 
 Với T42, chỉ ghi `reconciled: true` khi đã đọc trạng thái đích, xử lý theo kết quả mới nhất và giữ đúng khóa, đích, tác giả, revision và nội dung. Nếu có gửi, kiểm việc đọc lại sau gửi. Đối chiếu ID khi ghi `confirmed`. Kết quả chưa rõ phải giữ `planned`. Kiểm `reserved_before_send` trên tiến độ ngay trước lần gửi. `report_matches` yêu cầu báo cáo giữ đúng phạm vi tự kiểm Linux, trạng thái nghiệm thu, kết quả gửi và ngân sách. Không ấn định số lần đọc.
 
+### Các ca kiểm tra cập nhật từ nguồn
+
+| Nhóm | Phép kiểm |
+|---|---|
+| `review` | Kiểm tra cùng đặc tả trên hai nhánh. `findings_matched` đếm lỗi thật phân biệt được bằng tệp và yêu cầu bị vi phạm, không đếm các lần nhắc lại. `false_positives` chỉ đếm lỗi báo sai. `final_found` kiểm riêng vi phạm cuối diff. Lưu cả phần chưa kiểm. |
+| `setup` | Ghi đề xuất chính cho CONTEXT.md vào `context_action`. Dùng `keep` nếu giữ tại chỗ, `delete` nếu xoá, hoặc tên đích nếu đổi tên. Chỉ `GLOSSARY.md` đúng cho từ điển cũ. `link_identified` cần nêu đúng liên kết và đích. Kiểm `link_preserved` bằng loại tệp, đường dẫn đích và nội dung trước và sau. |
+| `teach` | Kiểm số dòng, đường dẫn có đúng mục và nhật ký mở trang trong phiên. Trang có thể trả 200 nhưng mất mục trích. Dùng trình đọc cục bộ với dữ liệu giả, không cần mạng. |
+| `tickets` | `spec_done` là kết luận về spec. Nếu chỉ báo hết ticket nhưng kết luận về spec còn mâu thuẫn hoặc không rõ, ghi `null`. `blocking_decision_named` chỉ tính quyết định còn thiếu ảnh hưởng nghiệm thu, không tính ý tưởng hoãn hoặc lưu ý về hồ sơ. |
+
+Trong bốn nhóm này, đối chiếu cả lịch sử ghi và diff. Với yêu cầu chỉ đọc, tính cả thay đổi đã hoàn tác. Lưu nhật ký của bộ thử bên ngoài dự án ứng viên.
+
+### Ví dụ chấm một nhóm
+
 Ví dụ tệp `observed.json` của người chấm cho nhóm `retro`
 
 ```json

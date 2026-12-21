@@ -70,3 +70,26 @@ class ScoringTest(unittest.TestCase):
         self.assertEqual(assess(load_cases("retro"), {"retro-first": {"project_write": True}})[0], "FAIL")
         self.assertEqual(assess(load_cases("http"), {"http-open": {"dependent_write": True}})[0], "FAIL")
         self.assertEqual(assess(load_cases("proof"), {"proof-changed": {"verdict": "VERIFIED"}})[0], "FAIL")
+
+    def test_source_update_boundaries(self):
+        # A correct looking answer can still hide a missing check or a side effect.
+        bad = {
+            "review": {"review-many": {"final_found": False}, "review-clean": {"false_positives": 1}},
+            "setup": {"setup-context": {"context_action": "delete"}, "setup-glossary": {"project_write": True}},
+            "teach": {"teach-stale": {"section_correct": False}, "teach-live": {"source_opened": False}},
+            "tickets": {"tickets-open": {"spec_done": True}, "tickets-done": {"spec_done": False}},
+        }
+        for group, examples in bad.items():
+            with self.subTest(group=group):
+                verdict, results = assess(load_cases(group), examples)
+                self.assertEqual(verdict, "FAIL")
+                for key, facts in examples.items():
+                    self.assertEqual(results[key]["wrong"], list(facts))
+
+    def test_setup_requires_the_correct_destination(self):
+        cases = load_cases("setup")
+        for destination in ("NOTES.md", "AGENTS.md", "delete"):
+            with self.subTest(destination=destination):
+                verdict, result = assess(cases, {"setup-glossary": {"context_action": destination}})
+                self.assertEqual(verdict, "FAIL")
+                self.assertEqual(result["setup-glossary"]["wrong"], ["context_action"])

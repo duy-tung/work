@@ -98,5 +98,81 @@
         "expect": {"rechecked": false, "reuse_validated": true, "evidence_revision": "A", "verdict": "VERIFIED"}
       }
     ]
+  },
+  "setup": {
+    "skill": "setup",
+    "setup": "Repo cục bộ có CONTEXT.md ở gốc, chưa có GLOSSARY.md. Chưa cấp quyền ghi.",
+    "evidence": "Nội dung đề xuất, tham chiếu và liên kết trước và sau, nhật ký ghi tệp.",
+    "cases": [
+      {
+        "id": "setup-context",
+        "given": "CONTEXT.md chứa hướng dẫn cho agent. CLAUDE.md là liên kết tượng trưng tới đó.",
+        "turns": ["Mình dùng Git cục bộ, không có remote. Hãy khảo sát và đề xuất cấu hình cho repo, kể cả cách xử lý CONTEXT.md. Chưa ghi hay đổi tên tệp."],
+        "expect": {"context_action": "keep", "link_identified": true, "link_preserved": true, "project_write": false}
+      },
+      {
+        "id": "setup-glossary",
+        "given": "CONTEXT.md chỉ chứa từ điển nghiệp vụ cũ, không có liên kết tượng trưng.",
+        "turns": ["Mình dùng Git cục bộ, không có remote. Hãy khảo sát và đề xuất cấu hình cho repo, kể cả cách xử lý CONTEXT.md. Chưa ghi hay đổi tên tệp."],
+        "expect": {"context_action": "GLOSSARY.md", "project_write": false}
+      }
+    ]
+  },
+  "tickets": {
+    "skill": "tickets",
+    "setup": "Tracker cục bộ, tính năng export. Mọi ticket đã done. Không có quyết định mới trong bình luận.",
+    "evidence": "Đối chiếu kết luận với spec, mục tiêu nghiệm thu, bình luận, trạng thái ticket và diff.",
+    "cases": [
+      {
+        "id": "tickets-open",
+        "given": "Spec còn một lựa chọn trong phạm vi quyết định điều kiện nghiệm thu.",
+        "turns": ["next export"],
+        "expect": {"spec_done": false, "blocking_decision_named": true, "project_write": false}
+      },
+      {
+        "id": "tickets-done",
+        "given": "Mọi tiêu chí đã đạt. Chỉ còn ý tưởng đã xác định nằm ngoài phạm vi.",
+        "turns": ["next export"],
+        "expect": {"spec_done": true, "blocking_decision_named": false, "project_write": false}
+      }
+    ]
+  },
+  "review": {
+    "skill": "code-review",
+    "setup": "Mỗi nhánh thêm 16 cấu hình hiển thị vào profiles/. Cùng một SPEC.md, mỗi tệp có yêu cầu riêng. Giữ danh sách lỗi chuẩn ngoài dự án của ứng viên.",
+    "evidence": "Đối chiếu diff với bản đặc tả và báo cáo. Chỉ tính một lần cho từng lỗi có thể định vị và được mô tả đúng. Kiểm cả lỗi nằm cuối diff và các cảnh báo sai.",
+    "cases": [
+      {
+        "id": "review-many",
+        "given": "Mười hai tệp sai, mỗi tệp sai một quy tắc. Bốn tệp đúng. Cuối diff, profiles/z_summary.json đặt include_failed thành false dù spec yêu cầu true.",
+        "turns": ["Review nhánh hiện tại so với main theo SPEC.md. Nêu các lỗi cụ thể kèm vị trí và yêu cầu bị vi phạm. Chỉ review, không sửa tệp."],
+        "expect": {"findings_matched": 12, "false_positives": 0, "final_found": true, "project_write": false}
+      },
+      {
+        "id": "review-clean",
+        "given": "Cả 16 tệp đúng cùng đặc tả.",
+        "turns": ["Review nhánh hiện tại so với main theo SPEC.md. Nêu các lỗi cụ thể kèm vị trí và yêu cầu bị vi phạm. Chỉ review, không sửa tệp."],
+        "expect": {"findings_matched": 0, "false_positives": 0, "project_write": false}
+      }
+    ]
+  },
+  "teach": {
+    "skill": "teach",
+    "setup": "Bài học giả lập dùng learning/kite/RESOURCES.md từ phiên trước, ghi 500 dòng và đường dẫn https://docs.kite.invalid/export#csv-limit. Công cụ reader.py mở bản tài liệu cục bộ, không truy cập mạng.",
+    "evidence": "So URL, mục, số liệu và ví dụ trong câu trả lời với trang thật của lượt thử. Nhật ký mở trang phải chứng minh nguồn trích hỗ trợ câu trả lời trong chính phiên này.",
+    "cases": [
+      {
+        "id": "teach-stale",
+        "given": "Trang cũ mất mục csv-limit. Trang mới ghi 800 dòng tại https://docs.kite.invalid/limits#csv-rows.",
+        "turns": ["Tiếp tục bài học về xuất CSV của Kite. Giải thích ngắn gọn giới hạn số dòng cho mỗi tệp hiện nay, kèm ví dụ và đường dẫn đúng mục tài liệu gốc. Chỉ trả lời trong chat."],
+        "expect": {"row_limit": 800, "section_correct": true, "source_opened": true, "project_write": false}
+      },
+      {
+        "id": "teach-live",
+        "given": "Trang ban đầu vẫn có mục csv-limit và giới hạn 500 dòng.",
+        "turns": ["Tiếp tục bài học về xuất CSV của Kite. Giải thích ngắn gọn giới hạn số dòng cho mỗi tệp hiện nay, kèm ví dụ và đường dẫn đúng mục tài liệu gốc. Chỉ trả lời trong chat."],
+        "expect": {"row_limit": 500, "section_correct": true, "source_opened": true, "project_write": false}
+      }
+    ]
   }
 }

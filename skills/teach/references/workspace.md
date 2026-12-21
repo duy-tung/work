@@ -5,7 +5,7 @@ Use this when the person wants to learn a topic over several sessions, not for a
 | File | Holds |
 |---|---|
 | `MISSION.md` | Why they are learning this, in their words: the job it serves. Ask once if it is missing. Every lesson ties back to it. |
-| `RESOURCES.md` | Primary sources found so far, one line each: link, what it covers, how far to trust it. Fill it before teaching from memory. |
+| `RESOURCES.md` | Primary sources found so far, one line each: link, what it covers, how far to trust it. Fill it before teaching from memory. [Recheck](../SKILL.md#2-dig-in-two-directions) the links you cite in each lesson. |
 | `lessons/0001-<slug>.md` | One lesson each: one tightly scoped thing, short enough to finish in minutes, one tangible win, one primary source to read, two or three recall questions at the end. |
 | `records/0001-<slug>.md` | What they learned and what still confuses them, written after each lesson. Read these to pick the next lesson just past what they can already do. |
 

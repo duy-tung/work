@@ -36,6 +36,15 @@ Ngày 13/12/2026, kiểm lại [mattpocock/skills ở `8497ce4`](https://github.
 | `setup` | Từ điển theo ngữ cảnh [#1550](https://github.com/mattpocock/skills/pull/1550) |
 | Marketplace | Đồng bộ phiên bản [#1571](https://github.com/mattpocock/skills/pull/1571) |
 
+Ngày 21/12/2026, đối chiếu [15 commit mới trên main](https://github.com/mattpocock/skills/compare/8497ce434abe59d36dc159ef47d46b4f84912c4f...6634aff3416b6cd9cc6ac825ab68349096ff35eb). Phiên bản phát hành gần nhất vẫn là 1.3.2.
+
+| Work | Điều áp dụng |
+|---|---|
+| `code-review` | Bỏ giới hạn số từ của báo cáo [#1605](https://github.com/mattpocock/skills/pull/1605). |
+| `setup` | Phân biệt từ điển với tệp hướng dẫn agent [#1598](https://github.com/mattpocock/skills/pull/1598). Giữ liên kết và kiểm phạm vi sau khi xem [#1616](https://github.com/mattpocock/skills/pull/1616). |
+| `teach` | Chỉ dẫn URL đã mở trong phiên [#1603](https://github.com/mattpocock/skills/pull/1603). |
+| `tickets` | Áp dụng ý tưởng từ `wayfinder` [#1621](https://github.com/mattpocock/skills/pull/1621) cho quyết định còn thiếu ảnh hưởng nghiệm thu. |
+
 ## pstack
 
 Lauren Tan, MIT. Trong `cursor/plugins`, commit `99b609a` (24/10/2026), pstack 0.15.32; cập nhật theo commit `c742dd6` (27/10/2026), pstack 0.15.36. Kiểm lại ngày 11/11/2026 ở commit `5866df5` của `cursor/plugins`: thư mục `pstack` không đổi từ `c742dd6`. Kiểm lại ngày 29/11/2026 ở commit `4d5593e` (28/11/2026), pstack 0.15.49: các skill ghi trong bảng không đổi, hoặc chỉ đổi một dòng về model. Upstream đã rút gọn `poteto-mode`, bỏ dòng `skip:` và bỏ playbook `orchestrate`; `work` giữ những phần đã phỏng theo.
@@ -56,9 +65,13 @@ Lauren Tan, MIT. Trong `cursor/plugins`, commit `99b609a` (24/10/2026), pstack 0
 
 Ngày 13/12/2026, đối chiếu [pstack 0.15.51 ở `aa9d1df`](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb). `write-skill` và `retro` phỏng theo `no-prose` và playbook `eval` về kiểm tra tự động, thử bỏ từng câu, ca đối chứng và chấm mù hai chiều. Hai đề xuất đang mở của cộng đồng cũng gợi ý cách giữ đầu vào khi kiểm lại lỗi trong `interrogate` ([#1471](https://github.com/cursor/plugins/pull/1471)) và thu kết quả trước khi kết thúc `swarm` ([#1513](https://github.com/cursor/plugins/pull/1513)).
 
+Ngày 21/12/2026, [thư mục pstack](https://github.com/cursor/plugins/tree/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack) vẫn cùng nội dung ở mốc trên.
+
 ## tstack
 
 Pham Duy Tung, MIT. Bản 1.0.0: các mục của hợp đồng trong `afk` (danh sách luôn dừng, chỉ thị thường trực, dừng nhận việc mới ở 70% ngân sách). Kiểm lại ngày 13/12/2026, vẫn là bản 1.0.0 tại [`bde75c0`](https://github.com/duy-tung/tstack/commit/bde75c04ab).
+
+Kiểm lại ngày 21/12/2026, nhánh chính vẫn ở cùng commit.
 
 ## Giấy phép gốc
 

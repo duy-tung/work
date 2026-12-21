@@ -28,4 +28,4 @@ Suggestion: <optional: what to do instead>
 - `warning`: a correctness or maintainability problem that will hurt later.
 - `nit`: style or naming.
 
-Name a problem, not a preference. If you find nothing, answer "no findings". Stay under 400 words.
+Report every concrete issue. Leave out personal preferences. Keep each entry concise and preserve its evidence. If coverage is incomplete, name the unchecked scope. Say "no findings" only for work you reviewed.
