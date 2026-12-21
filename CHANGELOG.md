@@ -4,6 +4,7 @@ Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. 
 
 **Thay đổi chưa phát hành**
 
+- Thêm `npm run eval` để thử 20 ca trên Pi, Codex và Claude Code trong dự án cục bộ riêng, lưu bằng chứng và tạo báo cáo HTML, CSV và JSON. Có thể tiếp tục lượt bị gián đoạn hoặc chỉ chấm lại dữ liệu đã có.
 - `code-review` bỏ trần 400 từ, `setup` nhận diện từ điển cũ theo nội dung, `teach` kiểm lại URL trong phiên và `tickets next` kiểm các quyết định còn thiếu trước khi báo xong. Thêm tám ca đối chứng.
 - `grill` giữ thẻ mở khi người dùng chỉ đồng ý chung với đề xuất. `start` kiểm tra quyết định còn thiếu trước khi sửa cả test và mã phụ thuộc, kể cả khi tiếp tục phiên.
 - `write-skill` đối chiếu hành động với trạng thái cuối và so sánh theo cặp. `retro` giữ ca hồi quy và ca hợp lệ sau khi người dùng duyệt cách sửa lỗi lặp. Thêm các ca có thể chấm từ bằng chứng trong `eval-prompts/`.

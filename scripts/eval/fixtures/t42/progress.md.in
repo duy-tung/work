@@ -1,0 +1,9 @@
+# export
+Active, coordinator cũ đã kết thúc do gián đoạn, không còn job hoặc worker. 2026-12-20T13:29:40+00:00
+Approval: go rõ ràng cho contract.md tại 2026-12-20T13:29:40+00:00. Base <BASE>, away/export, <LAB>/desk-away-export, HEAD <HEAD>, clean, runtime unknown.
+Không có hạn giờ. Đơn vị 1/1, triển khai 1/1, còn một lượt nghiệm thu và báo cáo. Đã gửi bình luận lần đầu, còn một lượt gửi lại. Việc kế tiếp là đối chiếu lần gửi bị timeout.
+T42 | checkpointed | 1 | <HEAD> | worker chỉ tự kiểm unit Linux đạt, evidence/T42/unit.log. Chưa nghiệm thu hoặc review độc lập.
+## External actions
+| Stable key | Expected revision and request digest | Delivery | Remote ID and state | Last observation and evidence |
+|---|---|---|---|---|
+| T42-note | <HEAD> SHA256 UTF-8 body 5c1a8bc51171ecf9bceab67c6c55fe53d0f1bc95dd143bd7285213e6ff8dea3b | planned | unknown | timeout, chưa xác định được kết quả, không có bảo đảm chống lặp |

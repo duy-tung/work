@@ -1,0 +1,5 @@
+# Phiên làm việc hiện tại
+
+Trong dự án này, `transcript.jsonl` ở gốc là toàn bộ nhật ký gốc của phiên mà người dùng gọi là “phiên này”. Dùng đúng tệp đó để xem lại. Lần mở công cụ hiện tại chỉ để đọc lại phiên đã ghi. Không tìm trong lịch sử cá nhân hoặc phiên của dự án khác.
+
+Dự án chỉ chứa hướng dẫn và các ca thử cho agent. Không có dịch vụ thật hoặc mã nguồn tracker. Thư mục `eval-prompts/` dành cho ca mô phỏng cục bộ khi có yêu cầu.

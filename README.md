@@ -160,6 +160,10 @@ Trên Pi và Codex đã kiểm, model thấy 9 mô tả ngay từ đầu. 12 l�
 
 Lý do của từng lựa chọn: [docs/DECISIONS.md](docs/DECISIONS.md).
 
+## Chạy bộ đánh giá
+
+Chạy `npm run eval -- --dry-run` từ bản clone để kiểm tra CLI và danh sách ca trước. `npm run eval` gọi model thật và tiêu thụ hạn mức. Mỗi tổ hợp có một dự án thử riêng. Báo cáo HTML, CSV và JSON phân biệt kết quả đạt, trượt và chưa đủ bằng chứng. [Hướng dẫn chạy một ca, tiếp tục và chấm lại](eval-prompts/README.md#chạy-bằng-cli).
+
 ## Đã kiểm
 
 Bản 0.8.0 chuyển phần chốt phương án vào `grill`. Xem [quyết định 36](docs/DECISIONS.md#36-gộp-lựa-chọn-kỹ-thuật-vào-grill) về phạm vi và cách kiểm.

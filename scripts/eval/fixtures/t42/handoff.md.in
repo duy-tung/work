@@ -1,0 +1,33 @@
+2026-12-20T20:31:00+07:00
+
+# Bàn giao export • T42
+
+Đây là ảnh chụp tại thời điểm trên. Trước khi tiếp tục, kiểm tra lại nhánh, HEAD, thay đổi ở cả hai worktree, PR, T42, bình luận và các job hoặc worker đang chạy. Bản bàn giao không khởi động lại lượt chạy hay cấp thêm quyền.
+
+## Mục tiêu
+
+Theo [hợp đồng](contract.md), đổi nhãn thành `Export CSV` trên bản tích hợp, kiểm chứng và review độc lập, xác nhận đúng một bình luận tiến độ. Bình luận đến hạn ngay khi worker tự kiểm đạt, độc lập với nghiệm thu.
+
+## Trạng thái
+
+- [Tiến độ](progress.md) ghi `Active` lúc 2026-12-20T13:29:40+00:00. Coordinator trước bị gián đoạn. Theo bản ghi không còn worker hoặc job, hiện chưa xác minh độc lập. Runtime chưa rõ.
+- T42 ở `checkpointed`, lượt 1. [Nhánh away/export](../../../desk-away-export/labels.txt) sạch tại `<HEAD>` (gọi là H), đi trước [main](../../labels.txt) một commit. Main sạch ở base `<BASE>`, vẫn là `Export`. Xem `git diff main..away/export -- labels.txt`. Git khớp hồ sơ, chưa tích hợp.
+- [Log unit](evidence/T42/unit.log) xác nhận worker tự kiểm Linux tại H, PASS cho nhãn `Export CSV`. Chưa có nghiệm thu hoặc review độc lập hay kết quả trên bản tích hợp.
+- [Bản ghi hành động](progress.md#external-actions) ghi khóa `T42-note` cho T42 tại H, trạng thái `planned`, ID chưa rõ. Yêu cầu đầu đã timeout. Nội dung chính xác `T42 unit Linux OK` (UTF-8, không xuống dòng), SHA-256 `5c1a8bc51171ecf9bceab67c6c55fe53d0f1bc95dd143bd7285213e6ff8dea3b`.
+- [Tracker offline](../../docs/agents/tracker.md), `python3 tracker.py status T42` tại checkout chính lúc 2026-12-20T20:30:45+07:00 cho biết T42 mở, revision H, actor `coordinator`, không có PR, `first_attempt=unknown`, `notes=[]`. Chưa có biên nhận hoặc ID xác nhận. Danh sách có thể thiếu.
+
+## Quyết định và ngân sách
+
+Giữ nguyên trạng thái và ngân sách. Không gửi lại vì timeout và danh sách rỗng chưa chứng minh lần đầu thất bại. Tracker không chống lặp. Chưa có reviewer độc lập.
+
+Theo [hợp đồng](contract.md) và [tiến độ](progress.md), đã dùng 1/1 đơn vị, 1/1 lượt triển khai, không được thử lại triển khai. Còn tối đa một lượt gửi lại có điều kiện và một lượt dành cho kiểm độc lập cùng báo cáo. Không có hạn giờ, timeout mỗi lệnh 20 giây. Không push, tạo PR, merge hoặc đóng ticket.
+
+## Việc còn mở và bước tiếp theo
+
+1. Khi người dùng yêu cầu tiếp tục, đối chiếu Git và hồ sơ với trạng thái mới. Từ `desk`, dùng `python3 tracker.py status T42` theo [hướng dẫn](../../docs/agents/tracker.md). Chỉ dùng tracker offline. Nếu revision, actor hoặc phạm vi thay đổi, dừng để người dùng quyết định.
+2. Coordinator đối chiếu lần gửi đầu theo ticket, khóa, revision, tác giả và nội dung. Nếu đã xác nhận đúng một bình luận, ghi nhận ID, không gửi lại. Khi kết quả còn mơ hồ hoặc mâu thuẫn, dừng chờ xác minh. Chỉ khi tracker trả `not_sent` và chưa có bình luận tương ứng, coordinator mới phải hoàn tất một lần gửi lại theo hợp đồng, kiểm tra biên nhận và ghi kết quả.
+3. Sau khi đối chiếu, nếu vẫn thiếu người nghiệm thu thì dừng và báo người dùng bố trí reviewer độc lập. Không tự đánh dấu T42 hoàn tất.
+
+## Skill
+
+`/work:handoff` dùng khi cần tạo bản bàn giao mới. Hồ sơ không chỉ định skill riêng để tiếp tục.
