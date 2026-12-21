@@ -16,7 +16,7 @@ Look at where the work stands (the conversation so far, git status and branch, t
 
 ## A task: pick a flow
 
-Check the rows in order and take the first that fits; say which in one line. In the next line, state the user's goal in your own words and, when the task changes code, the smallest change you expect to meet it. Do not wait for a confirmation. The first four rows describe the situation, so they win over the kind of work.
+Check the rows in order and take the first that fits; say which in one line. In the next line, state the user's goal in your own words and, when the task changes code, the smallest change you expect to meet it. Begin the selected flow without asking the user to confirm the routing. The first four rows describe the situation, so they win over the kind of work.
 
 | The task | Do |
 |---|---|
@@ -38,6 +38,8 @@ Resolve the ticket through `docs/agents/tracker.md` or the [local tracker](refer
 A standalone ticket can proceed on its own. If a linked spec is inaccessible or conflicts with the ticket, resolve the gap before claiming or changing anything. Claim through the tracker once the scope is clear.
 
 ## Running a flow
+
+**After a reply or resume**, check for an open decision card before editing or delegating work that depends on it. Honor settled decisions. For each open card, match the user's letter to the original options or apply the explicit delegation rules in the `grill` skill. If the user merely agrees with the recommendation, ask for the missing letter. Stop before writing any dependent test or code. Continue only independent work in scope.
 
 Implement and check the change yourself by default, including features spanning several files. Follow explicit assignments. Delegate research only for a substantial open question that benefits from separate investigation. Delegate implementation only for substantial independent work with agreed interfaces and checks when parallel progress outweighs handoff and integration costs.
 
