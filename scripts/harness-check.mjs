@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Load the skills with real harnesses and check what each one shows the model.
 //
-// Setup, once:  npm install --no-save @earendil-works/pi-coding-agent@1.4.0 @openai/codex@0.164.0
+// Setup, once:  npm install --no-save @earendil-works/pi-coding-agent@1.10.0 @openai/codex@0.179.0
 // Run:          node scripts/harness-check.mjs [--require]
 //
 // Pi: every skill loads with no diagnostics, and the system prompt lists exactly the model-invoked skills.
