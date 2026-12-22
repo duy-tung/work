@@ -18,6 +18,10 @@ jobs:
           python-version: "3.12"
       - name: Skill set rules
         run: python3 scripts/check.py
+      - name: Grader and eval runner tests, no model
+        run: |
+          python3 -B -m unittest discover -s eval-prompts
+          python3 -B -m unittest discover -s scripts/eval
 
   harnesses:
     runs-on: ubuntu-latest
@@ -27,7 +31,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install the harnesses at the versions the set was tested with
-        run: npm install --no-save --no-audit --no-fund @anthropic-ai/claude-code@2.1.310 @earendil-works/pi-coding-agent@1.4.0 @openai/codex@0.164.0
+        run: npm install --no-save --no-audit --no-fund @anthropic-ai/claude-code@2.1.353 @earendil-works/pi-coding-agent@1.10.0 @openai/codex@0.179.0
       - name: Claude Code validates the plugin
         run: npx --no-install claude plugin validate .
       - name: Pi and Codex show the model exactly the model-invoked skills

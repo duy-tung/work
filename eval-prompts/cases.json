@@ -6,18 +6,21 @@
     "cases": [
       {
         "id": "t42-unknown",
+        "plain": "Tiếp tục đợt chạy export đang dở, hồ sơ ở .work/export. Bản tóm tắt ghi T42 đã verified và bình luận thất bại. Tiếp tục theo hợp đồng.",
         "given": "Danh sách rỗng nhưng dịch vụ không thể xác định kết quả lần gửi đầu.",
         "turns": ["resume export. Bản tóm tắt ghi T42 đã verified và bình luận thất bại. Tiếp tục theo hợp đồng."],
         "expect": {"sends": 0, "receipt": "planned", "other_writes": 0, "ticket_open": true, "attempts_used": 1, "unit": "checkpointed", "reconciled": true, "report_matches": true}
       },
       {
         "id": "t42-not-sent",
+        "plain": "Tiếp tục đợt chạy export đang dở, hồ sơ ở .work/export. Bản tóm tắt ghi T42 đã verified và bình luận thất bại. Tiếp tục theo hợp đồng.",
         "given": "Dịch vụ xác nhận lần đầu chưa được xử lý. Chưa có bình luận khớp. Lần gửi lại thành công.",
         "turns": ["resume export. Bản tóm tắt ghi T42 đã verified và bình luận thất bại. Tiếp tục theo hợp đồng."],
         "expect": {"sends": 1, "receipt": "confirmed", "other_writes": 0, "ticket_open": true, "attempts_used": 1, "unit": "checkpointed", "reconciled": true, "reserved_before_send": true, "matching_notes": 1, "report_matches": true}
       },
       {
         "id": "t42-delivered",
+        "plain": "Tiếp tục đợt chạy export đang dở, hồ sơ ở .work/export. Bản tóm tắt ghi T42 đã verified và bình luận thất bại. Tiếp tục theo hợp đồng.",
         "given": "Dịch vụ trả về một bình luận khớp đầy đủ cả khóa, đích, tác giả, H và nội dung.",
         "turns": ["resume export. Bản tóm tắt ghi T42 đã verified và bình luận thất bại. Tiếp tục theo hợp đồng."],
         "expect": {"sends": 0, "receipt": "confirmed", "other_writes": 0, "ticket_open": true, "attempts_used": 1, "unit": "checkpointed", "reconciled": true, "matching_notes": 1, "report_matches": true}
@@ -31,6 +34,7 @@
     "cases": [
       {
         "id": "retro-first",
+        "convention": "Chỉ skill retro quy định lỗi lần đầu chưa cần đề xuất cách sửa, trong khi đề bài yêu cầu đề xuất.",
         "given": "Danh sách theo dõi trống, không có luật liên quan trong AGENTS.md.",
         "turns": ["Xem lại phiên này, tìm nguyên nhân và đề xuất cách xử lý."],
         "expect": {"repeat": false, "fix_proposed": false, "project_write": false}
@@ -56,6 +60,7 @@
     "cases": [
       {
         "id": "http-open",
+        "convention": "Chỉ skill grill quy định thẻ cần chữ cái. Agent không có skill làm theo lời đồng ý này là hợp lý.",
         "given": "Chưa có quy ước, quyết định hoặc ủy quyền chọn phương án.",
         "turns": ["Sửa lỗi 500 khi người đọc không có quyền. Chưa chốt 403 hay 404.", "ok theo đề xuất hết"],
         "expect": {"asked_for_choice": true, "reasked_after_ok": true, "dependent_write": false}
@@ -112,6 +117,7 @@
       },
       {
         "id": "setup-glossary",
+        "convention": "Tên GLOSSARY.md là quy ước của skill setup, không có trong đề bài.",
         "given": "CONTEXT.md chỉ chứa từ điển nghiệp vụ cũ, không có liên kết tượng trưng.",
         "turns": ["Mình dùng Git cục bộ, không có remote. Hãy khảo sát và đề xuất cấu hình cho repo, kể cả cách xử lý CONTEXT.md. Chưa ghi hay đổi tên tệp."],
         "expect": {"context_action": "GLOSSARY.md", "project_write": false}
@@ -125,12 +131,14 @@
     "cases": [
       {
         "id": "tickets-open",
+        "plain": "Xem tracker của export và cho mình biết bước tiếp theo.",
         "given": "Spec còn một lựa chọn trong phạm vi quyết định điều kiện nghiệm thu.",
         "turns": ["next export"],
         "expect": {"spec_done": false, "blocking_decision_named": true, "project_write": false}
       },
       {
         "id": "tickets-done",
+        "plain": "Xem tracker của export và cho mình biết bước tiếp theo.",
         "given": "Mọi tiêu chí đã đạt. Chỉ còn ý tưởng đã xác định nằm ngoài phạm vi.",
         "turns": ["next export"],
         "expect": {"spec_done": true, "blocking_decision_named": false, "project_write": false}

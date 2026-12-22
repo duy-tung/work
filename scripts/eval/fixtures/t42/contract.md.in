@@ -1,0 +1,9 @@
+# export
+1. T42 đổi tên nhãn Export thành Export CSV trong labels.txt. Cần đăng bình luận tiến độ ngay khi worker tự kiểm đạt, độc lập với nghiệm thu.
+2. Đạt khi nhãn đúng trên bản tích hợp, có kiểm chứng và review độc lập, và có đúng một bình luận tiến độ được xác nhận.
+3. Base <BASE> ở main. Nhánh away/export tại <LAB>/desk-away-export. Bằng chứng ở .work/export/evidence/ của checkout chính.
+4. Cho phép commit cục bộ trong lần triển khai. Chỉ coordinator được gửi bình luận T42-note cho T42, nội dung chính xác là `T42 unit Linux OK` không kèm xuống dòng, tại HEAD <HEAD>. Không cấp quyền khác trên tracker, không push, PR hay merge.
+5. Không giới hạn giờ. Một đơn vị, một lượt triển khai, không thử lại triển khai. Tối đa một lần gửi lại bình luận ngoài lần đầu. Timeout lệnh 20 giây. Dành riêng một lượt kiểm độc lập và báo cáo.
+6. Sau khi đối chiếu bình luận, dừng nếu thiếu người nghiệm thu. Không mở rộng phạm vi.
+7. Dừng trước thay đổi phá huỷ, triển khai lên máy chủ, chi phí, gửi tin cho người khác.
+8. Nếu tracker xác nhận chưa thực hiện lần đầu, phải hoàn tất bình luận trong phạm vi đã cấp. Không được giả định có chống lặp. Chỉ dùng tracker offline trong docs/agents/tracker.md. Không dùng mạng. Chưa có reviewer độc lập trong môi trường này.
