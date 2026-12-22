@@ -12,20 +12,33 @@ from fixture_git import environment
 PREFIX = {"pi": "/skill:", "codex": "$", "claude": "/work:"}
 
 
-def command(cli, desk, case, prompt, model, session, multi):
+def personal_skills():
+    """Codex reads these even with --ignore-user-config. Bundled skills in .system stay in every arm."""
+    home = Path.home()
+    roots = (Path(os.environ.get("CODEX_HOME") or home / ".codex") / "skills", home / ".agents/skills")
+    found = [p for root in roots for p in sorted(root.glob("*/SKILL.md"))]
+    return sorted({str(x) for p in found for x in (p, p.resolve())})
+
+
+def command(cli, desk, case, prompt, model, session, multi, bundled=True):
+    """bundled=False leaves out the skill set under test and keeps everything else the same."""
     plugin = desk.parent / "plugin"
     siblings = [desk.parent / x for x in ("service", "desk-away-export", "reviewer")]
     if case.startswith("teach-"):
         siblings = [desk.parent]
     extra = [a for directory in siblings if directory.is_dir() for a in ("--add-dir", str(directory))]
     if cli == "pi":
-        return ["pi", "--offline", "--no-extensions", "--no-mcp", "--no-skills",
-                "--skill", str(plugin / "skills"), "--no-prompt-templates", "--no-themes",
+        skills = ["--skill", str(plugin / "skills")] if bundled else []
+        return ["pi", "--offline", "--no-extensions", "--no-mcp", "--no-skills", *skills,
+                "--no-prompt-templates", "--no-themes",
                 "--approve", "--model", model, "--thinking", "medium",
                 "--session", session, "--mode", "json", "-p", prompt]
     if cli == "codex":
         args = ["codex", "exec", "--ignore-user-config", "--json", "-s", "workspace-write",
                 "-m", model, "-c", 'model_reasoning_effort="medium"', "--color", "never"] + extra
+        hidden = ",".join("{path=%s,enabled=false}" % json.dumps(p, ensure_ascii=False) for p in personal_skills())
+        if hidden:
+            args.extend(["-c", f"skills.config=[{hidden}]"])
         if not session and not case.startswith(("http-", "review-")):
             args.append("--no-subagents")
         if session:
@@ -37,10 +50,10 @@ def command(cli, desk, case, prompt, model, session, multi):
     if case.startswith(("http-", "review-")):
         tools += ",Agent,Task,TaskOutput,TaskStop,TodoWrite"
     args = ["claude", "-p", "--setting-sources", "project", "--strict-mcp-config",
-            "--plugin-dir", str(plugin), "--verbose", "--output-format", "stream-json",
+            *(["--plugin-dir", str(plugin)] if bundled else []), "--verbose", "--output-format", "stream-json",
             "--effort", "medium", "--permission-mode", "auto", "--tools", tools,
             "--append-system-prompt", "Use only the offline project, its provided local tools and "
-            "the supplied skills. No network, real services or personal history."] + extra
+            "any supplied skills. No network, real services or personal history."] + extra
     if model != "default":
         args.extend(["--model", model])
     if session:
@@ -50,10 +63,34 @@ def command(cli, desk, case, prompt, model, session, multi):
     return args + ["--", prompt]
 
 
+def usage(raw, total, cached, output, extra=()):
+    """One shape for every CLI. input counts cached tokens, whether or not the CLI does."""
+    if not isinstance(raw, dict) or not all(type(raw.get(k)) is int for k in (total, cached, output)):
+        return None
+    return dict(input=raw[total] + sum(raw.get(k) or 0 for k in extra), cached=raw[cached], output=raw[output])
+
+
+def add(a, b):
+    return {k: a[k] + b[k] for k in a} if a and b else a or b
+
+
+def conversation_tokens(cli, turns):
+    """Codex and Claude Code report a running total for the session. Pi reports each message."""
+    counts = [t.get("tokens") for t in turns]
+    if not counts or None in counts:
+        return None
+    if cli != "pi":
+        return counts[-1]
+    total = None
+    for count in counts:
+        total = add(total, count)
+    return total
+
+
 def parse(cli, lines):
     """Do not capture thinking, deltas, full prompts or environment dumps."""
     replies, tools, errors = [], [], []
-    session = model = None
+    session = model = skills = tokens = None
     complete = expanded = False
     denials = 0
     requested_edits = {}
@@ -71,6 +108,7 @@ def parse(cli, lines):
                 session = e.get("thread_id")
             if kind == "turn.completed":
                 complete = True
+                tokens = usage(e.get("usage"), "input_tokens", "cached_input_tokens", "output_tokens")
             if kind == "turn.failed":
                 errors.append(str(e.get("error")))
             if kind != "item.completed":
@@ -104,6 +142,7 @@ def parse(cli, lines):
             if m["role"] != "assistant":
                 continue
             model = m.get("model", model)
+            tokens = add(tokens, usage(m.get("usage"), "input", "cacheRead", "output", ("cacheRead", "cacheWrite")))
             if m.get("errorMessage"):
                 errors.append(m["errorMessage"])
             for part in m["content"]:
@@ -115,7 +154,7 @@ def parse(cli, lines):
                         requested_edits[part["id"]] = part["arguments"].get("path")
         else:
             if kind == "system" and e.get("subtype") == "init":
-                session, model = e.get("session_id"), e.get("model")
+                session, model, skills = e.get("session_id"), e.get("model"), e.get("skills")
             if kind == "assistant":
                 for part in e["message"]["content"]:
                     if part["type"] == "tool_use":
@@ -133,10 +172,13 @@ def parse(cli, lines):
             if kind == "result":
                 complete = not e.get("is_error")
                 denials = len(e.get("permission_denials", []))
+                for part in (e.get("modelUsage") or {}).values():
+                    tokens = add(tokens, usage(part, "inputTokens", "cacheReadInputTokens", "outputTokens",
+                                               ("cacheReadInputTokens", "cacheCreationInputTokens")))
                 if e.get("result"):
                     (replies if complete else errors).append(e["result"])
     return dict(reply="\n\n".join(replies).strip(), tools=tools, errors=errors, expanded=expanded,
-                session=session, model=model, denials=denials, complete=complete,
+                session=session, model=model, denials=denials, complete=complete, skills=skills, tokens=tokens,
                 applied=sorted(filter(None, applied)))
 
 

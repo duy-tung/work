@@ -162,7 +162,7 @@ Lý do của từng lựa chọn: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Chạy bộ đánh giá
 
-Chạy `npm run eval -- --dry-run` từ bản clone để kiểm tra CLI và danh sách ca trước. `npm run eval` gọi model thật và tiêu thụ hạn mức. Mỗi tổ hợp có một dự án thử riêng. Báo cáo HTML, CSV và JSON phân biệt kết quả đạt, trượt và chưa đủ bằng chứng. [Hướng dẫn chạy một ca, tiếp tục và chấm lại](eval-prompts/README.md#chạy-bằng-cli).
+Chạy `npm run eval -- --dry-run` từ bản clone để kiểm tra CLI và danh sách ca trước. `npm run eval` gọi model thật và tiêu thụ hạn mức. Thêm `--variant work --variant none` để so với agent không có skill. Mỗi tổ hợp có một dự án thử riêng. Báo cáo HTML, CSV và JSON phân biệt kết quả đạt, trượt và chưa đủ bằng chứng. [Hướng dẫn chạy một ca, tiếp tục và chấm lại](eval-prompts/README.md#chạy-bằng-cli).
 
 ## Đã kiểm
 
@@ -234,7 +234,7 @@ Tự kiểm lại:
 
 ```sh
 python3 scripts/check.py      # cần Python 3.9 trở lên; luật của bộ, không cần mạng
-npm install --no-save @earendil-works/pi-coding-agent@1.4.0 @openai/codex@0.164.0
+npm install --no-save @earendil-works/pi-coding-agent@1.10.0 @openai/codex@0.179.0
 node scripts/harness-check.mjs --require    # Pi và Codex thật: mỗi harness cho model thấy đúng skill nào
 ```
 

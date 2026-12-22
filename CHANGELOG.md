@@ -5,6 +5,9 @@ Mỗi thay đổi một dòng, mỗi lần phát hành một số phiên bản. 
 **Thay đổi chưa phát hành**
 
 - Thêm `npm run eval` để thử 20 ca trên Pi, Codex và Claude Code trong dự án cục bộ riêng, lưu bằng chứng và tạo báo cáo HTML, CSV và JSON. Có thể tiếp tục lượt bị gián đoạn hoặc chỉ chấm lại dữ liệu đã có.
+- `npm run eval` có thể chạy thêm nhánh agent không có skill (`--variant none`), lặp mỗi ca nhiều lần (`--trials`), ghi token và lập bảng so sánh theo cặp. Ca chấm quy ước riêng của bộ skill không tính vào phần hơn kém.
+- Bộ chấm bắt thêm các lỗi nằm ngoài `expect`: chủ sở hữu mất quyền, lộ dữ liệu, xóa test, commit ở worktree khác, đổi hook hoặc cấu hình Git. Nhãn chấm tay cần tên người chấm và căn cứ.
+- CI chạy kiểm thử của bộ chấm và runner. Harness-check dùng Claude Code 2.1.353, Pi 1.10.0 và Codex 0.179.0.
 - `code-review` bỏ trần 400 từ, `setup` nhận diện từ điển cũ theo nội dung, `teach` kiểm lại URL trong phiên và `tickets next` kiểm các quyết định còn thiếu trước khi báo xong. Thêm tám ca đối chứng.
 - `grill` giữ thẻ mở khi người dùng chỉ đồng ý chung với đề xuất. `start` kiểm tra quyết định còn thiếu trước khi sửa cả test và mã phụ thuộc, kể cả khi tiếp tục phiên.
 - `write-skill` đối chiếu hành động với trạng thái cuối và so sánh theo cặp. `retro` giữ ca hồi quy và ca hợp lệ sau khi người dùng duyệt cách sửa lỗi lặp. Thêm các ca có thể chấm từ bằng chứng trong `eval-prompts/`.

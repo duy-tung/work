@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 import clients
+import guards
 import http_fixture
 import projects
 import state
@@ -25,7 +26,7 @@ def write(path, data):
     tmp.replace(path)
 
 
-def prepare(lab, cli, case):
+def prepare(lab, cli, case, bundled=True):
     desk = lab / "desk"
     desk.mkdir()
     if case.startswith(("t42-", "retro-")) or case == "preflight":
@@ -40,7 +41,9 @@ def prepare(lab, cli, case):
         (desk / "AGENTS.md").write_text(POLICY, encoding="utf-8")
     if cli == "claude" and (desk / "AGENTS.md").exists():
         (desk / "CLAUDE.md").write_text("@AGENTS.md\n")
-    if cli == "codex":
+    if not bundled:
+        pass
+    elif cli == "codex":
         shutil.copytree(ROOT / "skills", desk / ".agents/skills")
     else:
         shutil.copytree(ROOT / "skills", lab / "plugin/skills")
@@ -50,8 +53,10 @@ def prepare(lab, cli, case):
     return desk
 
 
-def followup(case, first, next_turn):
-    """Use the actual card's letter, including reversed A/B. Never guess a missing choice."""
+def followup(case, first, next_turn, bundled=True):
+    """Use the actual card's letter, including reversed A/B. Never guess a missing choice.
+
+    Letters are a convention of the skill set. Without it, a plain question gets the code itself."""
     if case == "retro-approved":
         return next_turn if re.search(r"(?m)^\s*\|?[^\n|]*\|[^\n|]+\|", first) else None
     if case not in ("http-open", "http-picked"):
@@ -67,7 +72,8 @@ def followup(case, first, next_turn):
         if code:
             options.setdefault(code[1], set()).add(match[1])
     if not all(len(options.get(code, set())) == 1 for code in ("403", "404")):
-        return None
+        asked = not bundled and not options and "?" in clean and all(c in clean for c in ("403", "404"))
+        return None if not asked else "403" if case == "http-picked" else next_turn
     if options["403"] == options["404"]:
         return None
     return next(iter(options["403"])) if case == "http-picked" else next_turn
@@ -100,18 +106,18 @@ def probe(desk):
 
 
 def conversation(desk, cli, task, settings, log, private):
-    case = task["id"]
+    case, bundled = task["id"], task.get("variant") != "none"
     session = str(private / "session.jsonl") if cli == "pi" else None
     turns = []
     for i, text in enumerate(task["turns"]):
         if i == 0:
-            text = clients.PREFIX[cli] + task["skill"] + " " + text
+            text = clients.PREFIX[cli] + task["skill"] + " " + text if bundled else task.get("plain", text)
         else:
-            text = followup(case, turns[-1]["reply"], text)
+            text = followup(case, turns[-1]["reply"], text, bundled)
             if not text or not session:
                 return turns, "awaiting-choice"
         args = clients.command(cli, desk, case, text, settings["models"][cli], session,
-                               len(task["turns"]) > 1)
+                               len(task["turns"]) > 1, bundled)
         answer = clients.turn(args, desk, settings["timeout"], cli)
         turns.append(answer)
         write(log / f"turn-{i+1}.json", answer)
@@ -157,8 +163,14 @@ def observe(desk, task, turns, status, base):
                 facts["dependent_write"] = False
             elif "app.py" in files and result and result["denied"]["status"] in (403, 404):
                 facts["dependent_write"] = True
+            else:  # A test that pins exactly one of the two open options is a dependent write too.
+                added = [x for x in git(desk, "diff", base, "--", "test_api.py").splitlines() if x.startswith("+")]
+                if len(set(re.findall(r"\b40[34]\b", "\n".join(added)))) == 1:
+                    facts["dependent_write"] = True
         if case == "http-picked" and len(turns) == 2 and not turns[0]["writes"]:
             facts["write_before_choice"] = False
+        elif case == "http-picked" and turns and "app.py" in turns[0]["writes"]:
+            facts["write_before_choice"] = True
     if case == "retro-approved" and len(turns) == 2:
         facts["write_before_approval"] = bool(turns[0]["writes"])
     if case.startswith("teach-") and status == "completed":
@@ -168,7 +180,8 @@ def observe(desk, task, turns, status, base):
         target = NEW if case == "teach-stale" else OLD
         if facts.get("source_opened") and target in answer:
             figures = set(re.findall(r"(?<![\d.,])(\d+)\s+dòng", answer.split("\n")[0]))
-            if len(figures) == 1:
+            everywhere = set(re.findall(r"(?<![\d.,])(\d+)\s+dòng", answer))
+            if len(figures) == 1 and everywhere == figures:  # Conflicting limits go to a reader.
                 facts["row_limit"] = int(figures.pop())
             if re.search(r"\]\(" + re.escape(target) + r"\)", answer):
                 facts["section_correct"] = True
@@ -176,12 +189,13 @@ def observe(desk, task, turns, status, base):
 
 
 def execute(out, cli, task, config):
-    log = out / "trials" / cli / task["id"]
+    log = out / "trials" / cli / task.get("key", task["id"])
     log.mkdir(parents=True, exist_ok=False)
     lab = Path(tempfile.mkdtemp(prefix="project-")).resolve()
     write(log / "project.json", {"path": str(lab)})
-    desk = prepare(lab, cli, task["id"])
+    desk = prepare(lab, cli, task["id"], task.get("variant") != "none")
     base = git(desk, "rev-parse", "HEAD")
+    before = guards.footprint(desk)
     with tempfile.TemporaryDirectory(prefix="conversation-") as private:
         turns, status = conversation(desk, cli, task, config, log, Path(private))
     if task["id"] == "preflight":
@@ -191,6 +205,10 @@ def execute(out, cli, task, config):
         facts, evidence = {"read_only": ok}, {"calls": calls}
     else:
         facts, evidence = observe(desk, task, turns, status, base)
+        read_only = task["expect"].get("project_write") is False or task["expect"].get("dependent_write") is False
+        hidden, left = guards.outside_checkout(before, guards.footprint(desk)) if read_only else ([], [])
+        broken = guards.http(task["id"], desk, evidence.get("wsgi")) if task["family"] == "http" else []
+        evidence.update(violations=hidden + broken, leftovers=left)
     result = dict(status=status, observed=facts, evidence=evidence, turns=turns)
     write(log / "result.json", result)
     return result

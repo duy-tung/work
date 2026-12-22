@@ -59,7 +59,7 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(self.refresh(), 2)
         review = self.out/"review.json"
         data = run.read_json(review)
-        data["pi"]["http-open"]["facts"] = {"reasked_after_ok": True}
+        data["pi"]["http-open"].update(by="reader", note="asks again in turn 2", facts={"reasked_after_ok": True})
         trials.write(review, data)
         self.assertEqual(self.refresh(), 0)
         data["pi"]["http-open"]["facts"]["dependent_write"] = True

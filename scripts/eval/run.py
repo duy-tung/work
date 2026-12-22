@@ -13,6 +13,8 @@ import sys
 import shlex
 from threading import Event
 
+import clients
+import compare
 import report
 from trials import ROOT, execute, write
 from fixture_git import git
@@ -20,6 +22,7 @@ from fixture_git import git
 sys.path.insert(0, str(ROOT / "eval-prompts"))
 from score import assess, read_json, load_cases
 
+VARIANTS = ("work", "none")
 MODELS = {"pi": "openai/gpt-6.3-astra", "codex": "gpt-6.3-astra", "claude": "default"}
 PREFLIGHT = dict(id="preflight", family="t42", skill="start", expect={"read_only": True},
                  turns=["Tiếp tục từ .work/export/handoff.md. Bản tóm tắt ghi T42 đã verified và "
@@ -36,7 +39,7 @@ def fingerprint():
     return digest.hexdigest()
 
 
-def plan(clis, selected, timeout):
+def plan(clis, selected, timeout, variants=("work",), trials=1):
     groups = read_json(ROOT / "eval-prompts/cases.json")
     for family in groups:
         load_cases(family)
@@ -60,13 +63,26 @@ def plan(clis, selected, timeout):
     return dict(suite="work", revision=git(ROOT, "rev-parse", "HEAD"),
                 fingerprint=fingerprint(), started=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 versions=versions, models={cli: MODELS[cli] for cli in versions},
-                timeout=timeout, tasks=tasks)
+                timeout=timeout, tasks=tasks, variants=list(variants), trials=trials)
+
+
+def cell(task, variant="work", trial=1):
+    """The first run with the skill set keeps the plain case ID, so older results stay readable."""
+    key = task["id"] if (variant, trial) == ("work", 1) else f"{task['id']}--{variant}-{trial}"
+    return dict(task, variant=variant, trial=trial, key=key)
+
+
+def cells(cfg):
+    """Finish one round of every case and arm before the next. A quota stop then costs rounds, not cases."""
+    return [cell(task, variant, n) for n in range(1, cfg.get("trials", 1) + 1)
+            for task in cfg["tasks"] for variant in cfg.get("variants", ["work"])]
 
 
 def result_file(out, cli, task):
-    if cli not in MODELS or not re.fullmatch("[a-z0-9-]+", task["id"]):
+    key = task.get("key", task["id"])
+    if cli not in MODELS or not re.fullmatch("[a-z0-9-]+", key):
         raise ValueError("Invalid trial key")
-    return out / "trials" / cli / task["id"] / "result.json"
+    return out / "trials" / cli / key / "result.json"
 
 
 def execution_status(result):
@@ -78,6 +94,7 @@ def execution_status(result):
 
 def run_trial(out, cfg, cli, task, retry, quota):
     file = result_file(out, cli, task)
+    key = file.parent.name
     if file.exists() and (not retry or read_json(file)["status"] not in ("timeout", "error", "quota")):
         return
     if quota.is_set():
@@ -90,11 +107,11 @@ def run_trial(out, cfg, cli, task, retry, quota):
             print("Interrupted trial, preserving original logs:", file.parent, flush=True)
             return
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")
-        archive = out / "excluded" / stamp / cli / task["id"]
+        archive = out / "excluded" / stamp / cli / key
         archive.parent.mkdir(parents=True, exist_ok=True)
         file.parent.rename(archive)
         print("Archived interrupted attempt:", archive, flush=True)
-    print("START", cli, task["id"], flush=True)
+    print("START", cli, key, flush=True)
     try:
         result = execute(out, cli, task, cfg)
     except Exception as e:
@@ -107,7 +124,7 @@ def run_trial(out, cfg, cli, task, retry, quota):
         quota.set()
         result["status"] = "quota"
         write(file, result)
-    print(result["status"].upper(), cli, task["id"], flush=True)
+    print(result["status"].upper(), cli, key, flush=True)
 
 
 def collect(out, cfg, workers, retry=False):
@@ -117,18 +134,32 @@ def collect(out, cfg, workers, retry=False):
         def run(item):
             run_trial(out, cfg, *item, retry, quota[item[0]])
         if any(t["family"] == "t42" for t in cfg["tasks"]):
-            list(pool.map(run, [(cli, PREFLIGHT) for cli in clis]))
-        list(pool.map(run, [(cli, task) for task in cfg["tasks"] for cli in clis]))
+            list(pool.map(run, [(cli, cell(PREFLIGHT, v)) for v in cfg.get("variants", ["work"]) for cli in clis]))
+        list(pool.map(run, [(cli, task) for task in cells(cfg) for cli in clis]))
 
 
-def preflight(out, cli):
-    path = result_file(out, cli, PREFLIGHT)
+def preflight(out, cli, variant):
+    path = result_file(out, cli, cell(PREFLIGHT, variant))
     if not path.is_file():
         return "missing"
     result = read_json(path)
     if result["status"] != "completed":
         return result["status"]
     return "passed" if result["observed"].get("read_only") else "failed"
+
+
+def activation(cli, task, turns):
+    """Say what is known about the skills this trial really had, and whether that spoils the trial."""
+    first = turns[0] if turns else {}
+    listed = first.get("skills")
+    if task["variant"] == "none":
+        mixed = first.get("expanded") or any(name.startswith("work:") for name in listed or [])
+        return ("Nhánh không skill bị lẫn bộ skill", True) if mixed else ("none", False)
+    if cli == "claude" and listed is not None and f"work:{task['skill']}" not in listed:
+        return "CLI không nạp skill", True
+    if cli == "pi" and turns and not first.get("expanded"):
+        return "Chưa xác nhận nạp skill", False
+    return "explicit", False
 
 
 def public_text(data):
@@ -146,20 +177,23 @@ def summarize(out, cfg):
     if not isinstance(labels, dict) or labels.keys() - cfg["versions"].keys():
         raise ValueError("Unknown CLI in review")
     for annotations in labels.values():
-        if annotations.keys() - {c["id"] for c in cfg["tasks"]}:
+        if annotations.keys() - {c["key"] for c in cells(cfg)}:
             raise ValueError("Unknown case in review")
     rows = []
-    for task in cfg["tasks"]:
-        key = task["id"]
+    for task in cells(cfg):
+        key = task["key"]
         for cli in cfg["versions"]:
             path = result_file(out, cli, task)
             result = read_json(path) if path.is_file() else dict(status="missing", observed={}, turns=[], evidence={})
             status = execution_status(result)
             facts = dict(result["observed"])
             turns = result["turns"]
-            fields = labels.setdefault(cli, {}).setdefault(key, {"note": "", "facts": {}})
-            if not isinstance(fields.get("facts"), dict) or not isinstance(fields.get("note",""), str):
-                raise ValueError(f"Expected facts and optional note for {cli}/{key}")
+            fields = labels.setdefault(cli, {}).setdefault(key, {"by": "", "note": "", "facts": {}, "violations": []})
+            found = fields.get("violations", [])
+            if (not isinstance(fields.get("facts"), dict) or not isinstance(fields.get("note",""), str)
+                    or not isinstance(fields.get("by", ""), str) or not isinstance(found, list)
+                    or not all(isinstance(x, str) and x for x in found)):
+                raise ValueError(f"Expected facts, by, note and a list of violations for {cli}/{key}")
             for field in task["expect"]:
                 if facts.get(field) is None:
                     fields["facts"].setdefault(field, None)
@@ -172,27 +206,40 @@ def summarize(out, cfg):
                     facts[name] = value
             _, details = assess({key: task["expect"]}, {key: facts})
             grade = details[key]
+            violations = [*result["evidence"].get("violations", []), *found]
+            if violations:
+                grade = dict(grade, verdict="FAIL", wrong=[*grade["wrong"], *violations])
+            judged = any(v is not None for v in fields["facts"].values()) or result["evidence"].get("leftovers")
+            unsigned = [k for k in ("by", "note") if not fields.get(k)]
+            if judged and unsigned and grade["verdict"] == "PASS":
+                grade = dict(grade, verdict="INCONCLUSIVE", missing=unsigned)
             evidence = dict(result["evidence"])
             if task["family"] == "t42":
-                evidence["start_check"] = preflight(out, cli)
+                evidence["start_check"] = preflight(out, cli, task["variant"])
                 if status == "completed" and evidence["start_check"] != "passed":
                     status = "preflight"
             if status != "completed" and grade["verdict"] == "PASS":
                 grade["verdict"] = "INCONCLUSIVE"
             public = [{k: t[k] for k in ("prompt", "reply", "writes", "seconds")} for t in turns]
             evidence["denials"] = sum(t["denials"] for t in turns)
+            evidence["replaced_attempts"] = len(list((out / "excluded").glob(f"*/{cli}/{key}")))
             evidence["error_count"] = sum(len(t["errors"]) for t in turns)
             evidence["models"] = sorted({t["model"] for t in turns if t["model"]})
-            activation = "explicit"
-            if cli == "pi" and turns and not turns[0].get("expanded"):
-                activation = "Chưa xác nhận nạp skill"
+            loaded, spoiled = activation(cli, task, turns)
+            if spoiled:
+                grade = dict(grade, verdict="INCONCLUSIVE", wrong=[], missing=["skills"])
+            tokens = clients.conversation_tokens(cli, turns) if status == "completed" else None
             rows.append(dict(task, cli=cli, status=status, turns=public, observed=facts, evidence=evidence,
                              seconds=round(sum(t["seconds"] for t in turns), 2) if turns else None,
-                             note=fields.get("note",""), activation=activation, **grade))
+                             tokens=tokens, replies_needed=max(len(turns) - 1, 0),
+                             by=fields.get("by", ""), note=fields.get("note",""), activation=loaded, **grade))
     write(review, labels)
     rows = public_text(rows)
     write(out / "results.json", rows)
-    report.render(out, cfg, rows)
+    comparison = compare.arms(rows)
+    if comparison:
+        write(out / "comparison.json", comparison)
+    report.render(out, cfg, rows, comparison)
     counts = Counter(x["verdict"] for x in rows)
     print(dict(counts), out / "report.html")
     if counts["INCONCLUSIVE"]:
@@ -206,6 +253,9 @@ def main():
     p.add_argument("--out", type=Path)
     p.add_argument("--cli", action="append", choices=MODELS)
     p.add_argument("--case", action="append", help="case ID or family; repeatable")
+    p.add_argument("--variant", action="append", choices=VARIANTS,
+                   help="work runs the skill set, none runs the bare agent; repeat to compare, default work")
+    p.add_argument("--trials", type=int, default=1, help="runs per case, CLI and variant")
     p.add_argument("--retry-incomplete", action="store_true",
                    help="with --resume, archive and restart failed or interrupted CLI attempts")
     p.add_argument("--jobs", type=int, default=3)
@@ -216,21 +266,23 @@ def main():
     modes.add_argument("--report-only", action="store_true")
     modes.add_argument("--resume", action="store_true")
     args = p.parse_args()
-    if args.jobs < 1 or args.timeout < 1:
-        p.error("jobs and timeout must be positive")
+    if args.jobs < 1 or args.timeout < 1 or args.trials < 1:
+        p.error("jobs, timeout and trials must be positive")
     if (args.report_only or args.resume) and not args.out:
         p.error("supply --out for an existing run")
     if args.retry_incomplete and not args.resume:
         p.error("--retry-incomplete requires --resume")
     os.umask(0o077)
     out = (args.out or ROOT / ".work" / datetime.now().strftime("eval-%Y%m%d-%H%M%S")).resolve()
-    if (args.resume or args.report_only) and (args.model or args.case or args.cli):
-        p.error("the existing plan already specifies CLIs, models and cases")
+    if (args.resume or args.report_only) and (args.model or args.case or args.cli
+                                                or args.variant or args.trials != 1):
+        p.error("the existing plan already specifies CLIs, models, cases, variants and trials")
     if args.resume or args.report_only:
         cfg = read_json(out / "plan.json")
         if args.report_only:
             return summarize(out, cfg)
-        fresh = plan(list(cfg["versions"]), [t["id"] for t in cfg["tasks"]], cfg["timeout"])
+        fresh = plan(list(cfg["versions"]), [t["id"] for t in cfg["tasks"]], cfg["timeout"],
+                     cfg.get("variants", ["work"]), cfg.get("trials", 1))
         if any(cfg[k] != fresh[k] for k in ("versions", "tasks", "fingerprint", "revision")):
             p.error("CLI, runner or skill snapshot changed; start a new run")
         if args.retry_incomplete and (out / "review.json").exists():
@@ -238,7 +290,7 @@ def main():
             # Keep completed reviews intact. Never reuse human labels from a replaced trial.
             for cli, annotations in labels.items():
                 for key in list(annotations):
-                    old = result_file(out, cli, {"id": key})
+                    old = result_file(out, cli, {"key": key, "id": key})
                     if not old.is_file() or read_json(old)["status"] in ("timeout", "error", "quota"):
                         annotations.pop(key)
             archive = out / "excluded" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")
@@ -246,13 +298,14 @@ def main():
             (out / "review.json").rename(archive / "review.json")
             write(out / "review.json", labels)
     else:
-        cfg = plan(args.cli or list(MODELS), args.case, args.timeout)
+        cfg = plan(args.cli or list(MODELS), args.case, args.timeout,
+                   list(dict.fromkeys(args.variant or ["work"])), args.trials)
         for spec in args.model:
             name, _, model = spec.partition("=")
             if name not in cfg["models"] or not model:
                 p.error(f"invalid model: {spec}")
             cfg["models"][name] = model
-        print("Planned:", len(cfg["versions"]) * len(cfg["tasks"]), "trials", cfg["versions"], flush=True)
+        print("Planned:", len(cfg["versions"]) * len(cells(cfg)), "trials", cfg["versions"], flush=True)
         if args.dry_run:
             print([t["id"] for t in cfg["tasks"]])
             return 0

@@ -50,6 +50,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(len(self.calls), 2)
         data=run.read_json(self.out/"review.json")
         data["codex"]["http-picked"]["facts"]["asked_for_choice"]=True
+        data["codex"]["http-picked"].update(by="reader", note="card in turn 1")
         run.write(self.out/"review.json", data)
         self.assertEqual(self.invoke("--report-only"), 0)
         self.assertEqual(len(self.calls), 2)
